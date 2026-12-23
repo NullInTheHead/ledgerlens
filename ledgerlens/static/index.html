@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens · Invoice review</title>
+<link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="#94e6be" stroke-width="3"><path d="M4 2v21h21 M10 3v14h14"/><circle cx="21" cy="8" r="5"/><path d="m25 12 4 4"/></svg>LedgerLens</div><span>Invoice review</span><small>Synthetic data · Local only</small><label class="upload">＋ Add invoice<input type="file" accept="application/pdf,image/png,image/jpeg" hidden></label></header>
+<div role="status" id="notice" hidden></div>
+<main>
+<aside>
+<div class="filters">
+<h1>Inbox <b id="count"></b></h1>
+<input id="search" placeholder="Search supplier or invoice" aria-label="Search">
+<div><select id="mode" aria-label="Queue"><option>Review</option><option>Shadow</option><option>History</option></select><select id="reason" aria-label="Filter by risk"><option value="">All reasons</option></select></div>
+</div>
+<nav id="list"></nav>
+</aside>
+<section id="source">
+<div class="bar"><span id="meta"></span><div><button id="prev" aria-label="Previous page">‹</button> <span id="page"></span> <button id="next" aria-label="Next page">›</button></div></div>
+<div class="paper"><img id="preview" alt="Select an invoice to view the original"><div id="mark" hidden></div></div>
+</section>
+<section id="details">
+<div id="inside"></div>
+<footer>
+<input id="actor" placeholder="Reviewer name" value="Demo reviewer" aria-label="Reviewer">
+<div id="actions"><button>Duplicate</button><button>Escalated</button><button>Rejected</button><button class="primary">Approved</button></div>
+</footer>
+</section>
+</main></body></html>

@@ -1,0 +1,51 @@
+from datetime import datetime, timezone, timedelta
+import sqlite3
+import random
+
+import pytest
+from fastapi.testclient import TestClient
+from ledgerlens import web
+from ledgerlens.synthetic import render, generate, build
+from ledgerlens.pipeline import analyze
+
+
+@pytest.fixture
+def api(tmp_path, monkeypatch):
+    monkeypatch.setattr(web, "DB", tmp_path / "test.sqlite")
+    monkeypatch.setattr(web, "dataset", lambda split: ([], []))
+    monkeypatch.chdir(tmp_path)
+    build("dev", n=3)
+    web.seed()
+    path = tmp_path / "demo.pdf"
+    path.write_bytes(render(generate(0, random.Random(42), "dev", []), 0))
+    case = analyze([path], [])[0]
+    with web.db() as con:
+        web.store(con, case)
+    with TestClient(web.app) as client:
+        yield client
+
+
+def test_review(api):
+    assert api.get("/queue").json()[0]["decision"] == "REVIEW"
+    assert api.get("/image/1/0").content.startswith(b"\x89PNG")
+    action = {
+        "actor": "Demo",
+        "action": "Approved",
+        "opened": (datetime.now(timezone.utc) - timedelta(seconds=8)).isoformat(),
+        "edits": {"total": "42000"},
+    }
+    assert api.post("/review/1", json=action).status_code == 200
+    assert api.post("/review/1", json=action).status_code == 409
+    assert "42000" in api.get("/audit/1").json()[-1]["payload"]
+    with web.db() as con, pytest.raises(sqlite3.IntegrityError):
+        con.execute("DELETE FROM audit")
+
+
+def test_origin_and_type(api):
+    assert (
+        api.post("/upload", files={"file": ("test.txt", b"hello")}).status_code == 415
+    )
+    assert (
+        api.post("/upload", headers={"origin": "https://example.com"}).status_code
+        == 403
+    )

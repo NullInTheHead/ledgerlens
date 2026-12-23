@@ -106,3 +106,42 @@ def test_junk():
 def test_skew():
     blob = render(generate(0, random.Random(2), "dev", []), 0)
     assert ingest(scan(blob, "skew")).spans
+
+
+@pytest.mark.parametrize(
+    "defect,expected",
+    [
+        ("D01", 9),
+        ("D02", 8),
+        ("D03", 2),
+        ("D04", 12),
+        ("D05", 1),
+        ("D06", 6),
+        ("D07", 5),
+        ("D08", 11),
+        ("D09", 15),
+        ("D10", 13),
+    ],
+)
+def test_planted(defect, expected):
+    from types import SimpleNamespace
+
+    rng = random.Random(703)
+    prior = generate(0, rng, "dev", [])
+    inv = generate(6, rng, "dev", [SimpleNamespace(invoice=prior)], defect)
+    doc = ingest(render(inv, 0))
+    assert f"V{expected:02}" in [
+        f.code for f in validate(extract(doc, "rules"), doc, [prior])
+    ]
+
+
+@pytest.mark.parametrize(
+    "field,number", [("taxable", 6), ("subtotal", 7), ("cgst", 8), ("total", 9)]
+)
+def test_rounding_boundary(field, number):
+    r, d = sample()
+    obj = r.invoice.items[0] if field == "taxable" else r.invoice
+    setattr(obj, field, getattr(obj, field) + 100)
+    assert f"V{number:02}" not in [f.code for f in validate(r, d)]
+    setattr(obj, field, getattr(obj, field) + 1)
+    assert f"V{number:02}" in [f.code for f in validate(r, d)]

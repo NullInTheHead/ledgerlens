@@ -1,0 +1,228 @@
+"""Loopback-only synthetic review console."""
+
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import io
+import json
+from pathlib import Path
+import sqlite3
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .pipeline import analyze, dataset, route
+from .extract import page_image
+from .models import Invoice, CONFIG
+from .synthetic import digest
+
+ROOT = Path(__file__).parent
+DB = Path("data/review.sqlite")
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(
+    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+)
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+
+
+@app.middleware("http")
+async def local_only(request: Request, call_next):
+    origin = request.headers.get("origin")
+    if (
+        request.method == "POST"
+        and origin
+        and origin != "http://" + request.headers.get("host", "")
+    ):
+        return Response(status_code=403)
+    if int(request.headers.get("content-length", 0)) > 6_100_000:
+        return Response(status_code=413)
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'"
+    )
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@contextmanager
+def db():
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    try:
+        with con:
+            yield con
+    finally:
+        con.close()
+
+
+def event(con, key, actor, action, payload):
+    con.execute(
+        "INSERT INTO audit(doc,actor,action,payload) VALUES (?,?,?,?)",
+        (key, actor, action, json.dumps(payload)),
+    )
+
+
+def store(con, case):
+    d = route(case, "Quality gate")
+    doc = case["doc"]
+    evidence = jsonable_encoder(
+        {
+            **d,
+            "mode": doc.mode,
+            "quality": doc.quality,
+            "pages": doc.pages,
+            "config": CONFIG,
+        }
+    )
+    row = con.execute(
+        "INSERT OR IGNORE INTO documents(sha,path,evidence) VALUES (?,?,?)",
+        (doc.sha, case["path"], json.dumps(evidence)),
+    )
+    if row.rowcount:
+        event(con, row.lastrowid, "LedgerLens", d["decision"], d["reasons"])
+    return con.execute("SELECT id FROM documents WHERE sha=?", (doc.sha,)).fetchone()[0]
+
+
+def seed():
+    records, bank = dataset("dev")
+    paths = [p for p, _ in records[:26]]
+    cases = analyze(paths, bank, Path("data/cache"))
+    with db() as con:
+        con.executescript((ROOT / "schema.sql").read_text())
+        for case in cases:
+            store(con, case)
+
+
+def get(con, key):
+    row = con.execute("SELECT * FROM documents WHERE id=?", (key,)).fetchone()
+    if not row:
+        raise HTTPException(404, "Unknown document")
+    return row
+
+
+@app.get("/")
+def index():
+    return FileResponse(ROOT / "static/index.html")
+
+
+@app.get("/queue")
+def queue():
+    with db() as con:
+        rows = con.execute(
+            """SELECT d.*, (SELECT action FROM audit WHERE doc=d.id AND actor!='LedgerLens' ORDER BY id DESC LIMIT 1) AS outcome FROM documents d"""
+        )
+        out = []
+        for row in rows:
+            payload = json.loads(row["evidence"])
+            out.append(dict(id=row["id"], outcome=row["outcome"], **payload))
+    return sorted(
+        out,
+        key=lambda r: (
+            bool(r["outcome"]),
+            -len(r["reasons"]),
+            -len(r["findings"]),
+            r["id"],
+        ),
+    )
+
+
+@app.get("/image/{key}/{page}")
+def preview(key: int, page: int):
+    with db() as con:
+        row = get(con, key)
+    if not 0 <= page < json.loads(row["evidence"])["pages"]:
+        raise HTTPException(404)
+    blob = Path(row["path"]).read_bytes()
+    if digest(blob) != row["sha"]:
+        raise HTTPException(409, "Source changed")
+    stream = io.BytesIO()
+    page_image(blob, page).save(stream, format="PNG")
+    return Response(stream.getvalue(), media_type="image/png")
+
+
+@app.post("/upload")
+def upload(file: UploadFile):
+    blob = file.file.read(6_000_001)
+    if not 0 < len(blob) <= 6_000_000:
+        raise HTTPException(413)
+    if not blob.startswith((b"%PDF", b"\x89PNG", b"\xff\xd8")):
+        raise HTTPException(415)
+    path = Path("data/uploads") / digest(blob)
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(blob)
+    _, bank = dataset("dev")
+    try:
+        case = analyze([path], bank, Path("data/cache"))[0]
+    except Exception as exc:
+        raise HTTPException(422, "Unable to read document") from exc
+    with db() as con:
+        return {"id": store(con, case)}
+
+
+class Action(BaseModel):
+    actor: str = Field(min_length=1, max_length=60)
+    action: Literal["Approved", "Rejected", "Duplicate", "Escalated"]
+    edits: dict[str, str] = Field(default_factory=dict, max_length=12)
+    opened: datetime
+
+
+@app.post("/review/{key}")
+def review(key: int, body: Action):
+    now = datetime.now(timezone.utc)
+    if (
+        body.opened.tzinfo is None
+        or body.opened > now
+        or not body.actor.strip()
+        or body.actor.strip() == "LedgerLens"
+    ):
+        raise HTTPException(422, "Invalid reviewer or start time")
+    with db() as con:
+        con.execute("BEGIN IMMEDIATE")
+        row = get(con, key)
+        if con.execute(
+            "SELECT 1 FROM audit WHERE doc=? AND actor!='LedgerLens'", (key,)
+        ).fetchone():
+            raise HTTPException(409, "Already reviewed")
+        before = json.loads(row["evidence"])["result"]["invoice"]
+        if not set(body.edits) <= set(
+            ["number", "issued", "supplier", "gstin", "total", "cgst", "sgst", "igst"]
+        ):
+            raise HTTPException(422)
+        try:
+            after = Invoice.model_validate(
+                before | {k: v or None for k, v in body.edits.items()}
+            ).model_dump(mode="json")
+        except ValueError as exc:
+            raise HTTPException(
+                422, "Date must be ISO and amounts must be integer paise"
+            ) from exc
+        event(
+            con,
+            key,
+            body.actor.strip(),
+            body.action,
+            dict(
+                opened=body.opened.isoformat(),
+                seconds=(now - body.opened).total_seconds(),
+                before=before,
+                after=after,
+            ),
+        )
+    return {"ok": True}
+
+
+@app.get("/audit/{key}")
+def audit(key: int):
+    with db() as con:
+        return [
+            dict(r)
+            for r in con.execute("SELECT * FROM audit WHERE doc=? ORDER BY id", (key,))
+        ]
+
+
+if __name__ == "__main__":
+    seed()
