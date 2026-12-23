@@ -1,0 +1,2452 @@
+[
+  {
+    "name": "000.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.03637479100143537,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "001.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.007149125973228365,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "002.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.005930290964897722,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "003.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 4.361920874973293,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "004.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.018452624964993447,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "005.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011452042032033205,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "006.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009142292954493314,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "007.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012205166975036263,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "008.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010218583978712559,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "009.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010273915948346257,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "010.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009520124993287027,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "011.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015033251023851335,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "012.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014237792987842113,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "013.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 2.5019809999503195,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "014.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012296791945118457,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "015.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010536374989897013,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "016.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011411749990656972,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "017.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012029165984131396,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "018.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011332458059769124,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "019.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012574957974720746,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "020.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.024206957081332803,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "021.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011235539976041764,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "022.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012538542971014977,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "023.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.57551275100559,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "024.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01291891693836078,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "025.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013709208986256272,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "026.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01472179201664403,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "027.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.022623166965786368,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "028.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010745417035650462,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "029.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01167908194474876,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "030.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013000290957279503,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "031.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014295791974291205,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "032.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01097145798848942,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "033.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 4.86722745798761,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "034.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013280208047945052,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "035.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012438584002666175,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "036.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010874750034417957,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "037.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01098283304600045,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "038.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013807624927721918,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "039.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009405832912307233,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "040.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D09",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013210417004302144,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "041.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.019681041012518108,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "042.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010799958952702582,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "043.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 2.8321682079695165,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "044.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D10",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.02525362599408254,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "045.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015499668021220714,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "046.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.021823209070134908,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "047.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009832126030232757,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "048.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010481375036761165,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "049.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.008744125021621585,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "050.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.02033675101120025,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "051.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010575041989795864,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "052.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011154540930874646,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "053.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 4.806742833985481,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "054.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010504084057174623,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "055.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.016435626021120697,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "056.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010779500007629395,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "057.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011747917043976486,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "058.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010608915996272117,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "059.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.02362541703041643,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "060.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009792208962608129,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "061.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009119292022660375,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "062.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.02127820800524205,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "063.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.850919667049311,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "064.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.008852541039232165,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "065.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.0080869160592556,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "066.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015150667924899608,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "067.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.00632425001822412,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "068.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.00565187499159947,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "069.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.005039373994804919,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "070.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.006053250981494784,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "071.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013310874986927956,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "072.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.008874333987478167,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "073.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.33070587500697,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "074.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014492000103928149,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "075.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013056333002168685,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "076.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013203374925069511,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "077.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011760291003156453,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "078.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010934292047750205,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "079.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009821000043302774,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "080.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D09",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011225168011151254,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "081.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.016027834033593535,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "082.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009821042011026293,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "083.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.097774999041576,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "084.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D10",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013219207990914583,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "085.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015407125989440829,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "086.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013121249969117343,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "087.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014591709012165666,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "088.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009237833030056208,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "089.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009699376008938998,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "090.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009064957965165377,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "091.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010468167020007968,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "092.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012882708047982305,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "093.jpg",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.0383606259711087,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "094.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.03294758207630366,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "095.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "gstin",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.023185874975752085,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "096.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011956040980294347,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "097.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012119042105041444,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "098.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.019374792056623846,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "099.pdf",
+    "accepted": false,
+    "fields": [
+      "number",
+      "issued",
+      "total",
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01258420804515481,
+    "backend": "rules",
+    "reasons": [
+      "R_DUPLICATE_SUSPECT",
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  }
+]

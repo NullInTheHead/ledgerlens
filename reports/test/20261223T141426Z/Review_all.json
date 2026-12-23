@@ -1,0 +1,1788 @@
+[
+  {
+    "name": "000.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.08877799898618832,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "001.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.011491625977214426,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "002.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01844304200494662,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "003.jpg",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 4.368674665922299,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "004.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.019551542005501688,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "005.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01327541604405269,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "006.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.011445793032180518,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "007.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013690626015886664,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "008.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012722624989692122,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "009.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01166595792165026,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "010.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010403333988506347,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "011.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016193041985388845,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "012.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015380666998680681,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "013.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 2.504616249992978,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "014.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01519191695842892,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "015.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012630166951566935,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "016.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012107582995668054,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "017.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014330876001622528,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "018.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012689460010733455,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "019.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01458587497472763,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "020.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.02468924905406311,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "021.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01312304096063599,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "022.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013752958970144391,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "023.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 3.577963958028704,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "024.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013690291962120682,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "025.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015219290915410966,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "026.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.017807749973144382,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "027.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.02405716694192961,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "028.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012929833959788084,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "029.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013770375051535666,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "030.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014580207993276417,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "031.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016132833960000426,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "032.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013826290960423648,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "033.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 4.870049791934434,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "034.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014824750018306077,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "035.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01476275100139901,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "036.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011020792066119611,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "037.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012571748986374587,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "038.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015897498989943415,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "039.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013462250004522502,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "040.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D09",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014146542001981288,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "041.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.020865375001449138,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "042.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014102499932050705,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "043.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 2.8347836239263415,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "044.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D10",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.026577082986477762,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "045.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016117250954266638,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "046.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.022610625077504665,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "047.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013361626013647765,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "048.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012619625020306557,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "049.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01239166798768565,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "050.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.02161220897687599,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "051.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013634126051329076,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "052.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012138498947024345,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "053.jpg",
+    "accepted": false,
+    "fields": [
+      "gstin"
+    ],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 4.808129958983045,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "054.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013336999982129782,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "055.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01766279205912724,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "056.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01146224996773526,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "057.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01640929200220853,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "058.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013044125982560217,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "059.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.024909417028538883,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "060.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013133749947883189,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "061.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01162058295449242,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "062.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.022091083985287696,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "063.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.8534173750667833,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "064.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.009473084064666182,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "065.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.009555333002936095,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "066.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015771707985550165,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "067.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.009532666997984052,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "068.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.008582209004089236,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "069.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010106500005349517,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "070.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.007914585003163666,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "071.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014037123997695744,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "072.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.00943308399291709,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "073.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 3.3330232079606503,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "074.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01687795901671052,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "075.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014374916965607554,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "076.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013440666894894093,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "077.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013413831999059767,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "078.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.011729584017302841,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "079.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012759250006638467,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "080.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D09",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012885208008810878,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "081.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.0166620840318501,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "082.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010843042051419616,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "083.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.099967789952643,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "084.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D10",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014792249072343111,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "085.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015935292991343886,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "086.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013952666020486504,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "087.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015905709005892277,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "088.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011462708003818989,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "089.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01108216808643192,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "090.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010651334014255553,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "091.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012572793057188392,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "092.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013851208030246198,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "093.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 3.04036958393408,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "094.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.03348720900248736,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "095.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.023294792976230383,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "096.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012333457940258086,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "097.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01620333403116092,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "098.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.020058040972799063,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  },
+  {
+    "name": "099.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015706082980614156,
+    "backend": "local",
+    "reasons": [
+      "R_SHADOW"
+    ]
+  }
+]

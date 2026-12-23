@@ -1,0 +1,305 @@
+{
+  "Review all": {
+    "accepted": 0,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.0,
+    "aer": null,
+    "upper_three": null,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.0,
+        0.0
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 42,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 41,
+      "OCR": 2
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.06493506493506493,
+    "match_precision": 1.0,
+    "match_recall": 0.5670103092783505,
+    "latency_ms": [
+      14.069811964873224,
+      3345.2702454640526
+    ],
+    "paired_vs_local": [
+      [
+        -0.47,
+        -0.29
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Rules": {
+    "accepted": 0,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.0,
+    "aer": null,
+    "upper_three": null,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.0,
+        0.0
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "number": 100,
+      "gstin": 47,
+      "total": 100,
+      "settlement": 97,
+      "issued": 52
+    },
+    "failures_by_mode": {
+      "PDF": 90,
+      "OCR": 10
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 1.0,
+    "match_precision": null,
+    "match_recall": 0.0,
+    "latency_ms": [
+      12.367687973892316,
+      3342.9462188069
+    ],
+    "paired_vs_local": [
+      [
+        -0.47,
+        -0.29
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Local": {
+    "accepted": 38,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.38,
+    "aer": 0.0,
+    "upper_three": 0.07894736842105263,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.29,
+        0.47
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 42,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 41,
+      "OCR": 2
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.06493506493506493,
+    "match_precision": 1.0,
+    "match_recall": 0.5670103092783505,
+    "latency_ms": [
+      14.069811964873224,
+      3345.2702454640526
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Fallback": {
+    "accepted": 38,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.38,
+    "aer": 0.0,
+    "upper_three": 0.07894736842105263,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.29,
+        0.47
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 42,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 41,
+      "OCR": 2
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.06493506493506493,
+    "match_precision": 1.0,
+    "match_recall": 0.5670103092783505,
+    "latency_ms": [
+      14.436146448133513,
+      3345.7163374900115
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Consensus": {
+    "accepted": 0,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.0,
+    "aer": null,
+    "upper_three": null,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.0,
+        0.0
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 42,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 41,
+      "OCR": 2
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.06493506493506493,
+    "match_precision": 1.0,
+    "match_recall": 0.5670103092783505,
+    "latency_ms": [
+      14.436146448133513,
+      3345.7163374900115
+    ],
+    "paired_vs_local": [
+      [
+        -0.47,
+        -0.29
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Quality gate": {
+    "accepted": 38,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.38,
+    "aer": 0.0,
+    "upper_three": 0.07894736842105263,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.29,
+        0.47
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 42,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 41,
+      "OCR": 2
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.06493506493506493,
+    "match_precision": 1.0,
+    "match_recall": 0.5670103092783505,
+    "latency_ms": [
+      14.069811964873224,
+      3345.2702454640526
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}
