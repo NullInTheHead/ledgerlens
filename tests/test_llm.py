@@ -1,0 +1,76 @@
+"""Do not start a model or use the network in CI."""
+
+import json
+from collections import Counter
+
+import pytest
+
+from ledgerlens.llm_challenge import LABELS, SCHEMA, fixture, infer, measure, parse_ids, reasons
+from ledgerlens.llm_runtime import exclusive
+
+
+def test_fresh_strata_and_perfect_pointer_oracle():
+    examples = [fixture(index) for index in range(20)]
+    assert len({item.prompt() for item in examples}) == 20
+    assert Counter(item.kind for item in examples) == dict.fromkeys(
+        ["plain", "aliases", "decoys", "missing", "bad_sum"], 4
+    )
+    for item in examples:
+        assert parse_ids(json.dumps(item.truth), len(item.lines)) == item.truth
+        result = measure(item, json.dumps(item.truth))
+        assert result["gemma"]["errors"] == []
+        assert bool(result["gemma"]["review"]) == (item.kind in ("missing", "bad_sum"))
+        assert not result["gemma"]["unsafe"]
+        if item.kind == "aliases":
+            assert result["rules"]["review"] and not result["fallback"]["review"]
+
+
+def test_adversarial_pointers():
+    example = fixture(2)
+    buyer = next(n for n, text in enumerate(example.lines, 1) if text.startswith("Buyer GSTIN"))
+    ids = example.truth | {"supplier": buyer}
+    result = measure(example, json.dumps(ids))
+    # A valid checksum alone cannot tell a seller from its customer.
+    assert result["gemma"]["unsafe"]
+    assert result["gemma"]["errors"] == ["supplier"]
+    assert not result["fallback"]["unsafe"]
+    assert reasons(example.lines, ids | {"tax": ids["total"]}) == ["reused_line"]
+
+
+@pytest.mark.parametrize("raw", ["null", "[]", "{}", "not-json", '{"tax":0,"tax":1}'])
+def test_invalid_schema_routes_to_review(raw):
+    result = measure(fixture(1), raw)
+    assert result["gemma"]["review"] == ["invalid_output"]
+    assert result["fallback"]["review"] == ["invalid_output"]
+
+
+@pytest.mark.parametrize("value", [True, "1", 3.1, -1, 7])
+def test_invalid_pointers(value):
+    with pytest.raises(ValueError, match="pointer"):
+        parse_ids(json.dumps(dict.fromkeys(LABELS, value)), 6)
+
+
+def test_schema_request_and_timeout():
+    item = fixture(0)
+
+    def fake(prompt, schema):
+        assert schema == SCHEMA
+        assert item.lines[0] in prompt
+        return {"content": json.dumps(item.truth), "tokens_evaluated": 128, "tokens_predicted": 39}
+
+    assert infer(item, fake)["prompt_tokens"] == 128
+
+    def slow(*args):
+        raise TimeoutError
+
+    result = infer(item, slow)
+    assert result["error"] == "TimeoutError"
+    assert measure(item, result["raw"])["gemma"]["review"]
+
+
+def test_lock_released_after_error(tmp_path):
+    path = tmp_path / "lock"
+    with exclusive(path), pytest.raises(TimeoutError), exclusive(path, timeout=0):
+        pytest.fail("lock acquired twice")
+    with exclusive(path, timeout=0):
+        assert path.is_file()
