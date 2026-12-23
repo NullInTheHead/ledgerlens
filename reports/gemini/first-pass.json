@@ -1,0 +1,220 @@
+{
+  "fingerprint": "4344262b8f75929e5eb6ea57dc8bbbd1c3ef331974451306f2cd83cd0922102b",
+  "rows": [
+    {
+      "id": "S01",
+      "raw": "{\n  \"number\": 6,\n  \"issued\": 5,\n  \"supplier\": 4,\n  \"subtotal\": 2,\n  \"tax\": 3,\n  \"total\": 1\n}",
+      "error": null,
+      "seconds": 2.723,
+      "prompt_tokens": 172,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S02",
+      "raw": "{\n  \"number\": 4,\n  \"issued\": 3,\n  \"supplier\": 2,\n  \"subtotal\": 6,\n  \"tax\": 1,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 4.428,
+      "prompt_tokens": 170,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S03",
+      "raw": "{\n  \"number\": 8,\n  \"issued\": 5,\n  \"supplier\": 9,\n  \"subtotal\": 1,\n  \"tax\": 7,\n  \"total\": 2\n}",
+      "error": null,
+      "seconds": 1.684,
+      "prompt_tokens": 223,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S04",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 2,\n  \"subtotal\": 4,\n  \"tax\": 0,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 4.503,
+      "prompt_tokens": 159,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S05",
+      "raw": "{\n  \"number\": 5,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 6,\n  \"tax\": 1,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 1.68,
+      "prompt_tokens": 172,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S06",
+      "raw": "{\n  \"number\": 5,\n  \"issued\": 1,\n  \"supplier\": 4,\n  \"subtotal\": 2,\n  \"tax\": 6,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 5.435,
+      "prompt_tokens": 172,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S07",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 6,\n  \"subtotal\": 3,\n  \"tax\": 2,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 1.345,
+      "prompt_tokens": 171,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S08",
+      "raw": "{\n  \"number\": 4,\n  \"issued\": 3,\n  \"supplier\": 1,\n  \"subtotal\": 2,\n  \"tax\": 9,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 2.729,
+      "prompt_tokens": 223,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S09",
+      "raw": "{\n  \"number\": 3,\n  \"issued\": 4,\n  \"supplier\": 0,\n  \"subtotal\": 2,\n  \"tax\": 5,\n  \"total\": 1\n}",
+      "error": null,
+      "seconds": 1.118,
+      "prompt_tokens": 152,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S10",
+      "raw": "{\n  \"number\": 5,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 3,\n  \"tax\": 6,\n  \"total\": 1\n}",
+      "error": null,
+      "seconds": 5.107,
+      "prompt_tokens": 170,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S11",
+      "raw": "{\n  \"number\": 4,\n  \"issued\": 5,\n  \"supplier\": 2,\n  \"subtotal\": 1,\n  \"tax\": 6,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 1.181,
+      "prompt_tokens": 172,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S12",
+      "raw": "{\n  \"number\": 3,\n  \"issued\": 1,\n  \"supplier\": 4,\n  \"subtotal\": 6,\n  \"tax\": 2,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 1.339,
+      "prompt_tokens": 170,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S13",
+      "raw": "{\n  \"number\": 3,\n  \"issued\": 7,\n  \"supplier\": 9,\n  \"subtotal\": 2,\n  \"tax\": 6,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 4.891,
+      "prompt_tokens": 223,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S14",
+      "raw": "{\n  \"number\": 3,\n  \"issued\": 0,\n  \"supplier\": 1,\n  \"subtotal\": 2,\n  \"tax\": 5,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 2.656,
+      "prompt_tokens": 152,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S15",
+      "raw": "{\n  \"number\": 2,\n  \"issued\": 6,\n  \"supplier\": 5,\n  \"subtotal\": 1,\n  \"tax\": 3,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 1.483,
+      "prompt_tokens": 173,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S16",
+      "raw": "{\n  \"number\": 4,\n  \"issued\": 1,\n  \"supplier\": 5,\n  \"subtotal\": 6,\n  \"tax\": 3,\n  \"total\": 2\n}",
+      "error": null,
+      "seconds": 1.631,
+      "prompt_tokens": 170,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S17",
+      "raw": "{\n  \"number\": 6,\n  \"issued\": 2,\n  \"supplier\": 1,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 2.565,
+      "prompt_tokens": 171,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S18",
+      "raw": "{\n  \"number\": 4,\n  \"issued\": 6,\n  \"supplier\": 7,\n  \"subtotal\": 8,\n  \"tax\": 3,\n  \"total\": 2\n}",
+      "error": null,
+      "seconds": 1.056,
+      "prompt_tokens": 224,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    },
+    {
+      "id": "S19",
+      "raw": "{\n  \"number\": 5,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 3,\n  \"tax\": 1,\n  \"total\": 0\n}",
+      "error": null,
+      "seconds": 0.928,
+      "prompt_tokens": 157,
+      "output_tokens": 51,
+      "version": "gemini-3.5-flash-lite",
+      "finish": "STOP",
+      "thoughts": 0
+    }
+  ],
+  "rejections": [
+    {
+      "id": "S20",
+      "status": 503
+    }
+  ]
+}

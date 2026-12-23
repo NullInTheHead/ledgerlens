@@ -54,6 +54,7 @@ python -m pytest
 python -m ledgerlens.check_reports
 python -m ledgerlens.llm_report --check
 python -m ledgerlens.llm_comparison --check
+python -m ledgerlens.gemini_report --check
 ```
 
 ## Reproduce the experiments
@@ -82,6 +83,15 @@ Use a local llama.cpp server binary and the pinned GGUF weights. No cloud accoun
 python -m ledgerlens.llm_challenge --run-local
 python -m ledgerlens.llm_report --predictions data/llm/*/predictions.json
 ```
+
+## Hosted comparison
+
+The [Gemini 3.5 Flash-Lite follow-up](reports/gemini/report.md) used only the same
+20 synthetic text excerpts. It recovered 114 of 120 field positions, including all 24
+renamed fields. Nineteen requests succeeded. The last returned HTTP 503 and counts
+as six misses. Twelve documents passed validation, compared with eight from exact labels.
+This is a small extraction experiment. The [protocol](docs/gemini.md) keeps hosted inference
+separate from the local review desk.
 
 ## Run locally with Docker
 

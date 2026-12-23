@@ -24,3 +24,17 @@ python -m ledgerlens.gemini --run-synthetic
 
 Checkpoint files are under the ignored directory `data/gemini/`. Only the model's field
 pointers, timing, token counts and response status are needed for offline analysis.
+
+## First pass
+
+Commit `204a61e` fixed this protocol before the first call. The service returned 19
+complete responses and then rejected S20 with HTTP 503. The runner stopped before writing
+a result for that request. The [first-pass record](../reports/gemini/first-pass.json)
+preserves the status separately from the 19 model answers. The [report](../reports/gemini/report.md)
+counts the failed attempt as six missed fields and no proposal. Its latency summary includes
+only completed requests. Any later retry belongs in a separate analysis.
+
+Run `python -m ledgerlens.gemini_report --check` to recompute the table offline. No API
+key is needed for verification. The hosted route identified all 24 aliased positions on
+these four examples. This is an observation on deliberately chosen cases. It does not
+establish that sending a real invoice to a hosted model would be appropriate.

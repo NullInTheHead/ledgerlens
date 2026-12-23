@@ -65,3 +65,16 @@ def test_incomplete_response_is_not_a_prediction(monkeypatch):
     row = gemini.record(fixture(1), "test")
     assert row["raw"] == ""
     assert row["finish"] == "MAX_TOKENS"
+
+
+def test_first_attempt_counts_an_unanswered_request_as_review():
+    from ledgerlens.gemini_report import RESULTS, first_pass
+
+    saved = json.loads((RESULTS / "first-pass.json").read_text())
+    answers = first_pass(saved)
+    assert len(answers) == 20
+    assert len(answers[-1][1]["gemini"]["errors"]) == 6
+    assert answers[-1][1]["gemini"]["review"] == ["invalid_output"]
+    saved["rejections"][0]["id"] = "S01"
+    with pytest.raises(ValueError, match="one outcome"):
+        first_pass(saved)

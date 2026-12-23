@@ -24,3 +24,5 @@ jobs:
         run: python -m ledgerlens.llm_report --check
       - name: Verify Qwen and Gemma against the paired synthetic cases
         run: python -m ledgerlens.llm_comparison --check
+      - name: Recompute first-attempt Gemini results offline
+        run: python -m ledgerlens.gemini_report --check
