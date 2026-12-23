@@ -352,4 +352,5 @@ if __name__ == "__main__":
         path = Path(f"docs/{split}.json")
         if path.exists() and json.loads(path.read_text()) != manifest:
             raise RuntimeError("Dataset differs from frozen manifest")
-        path.write_text(json.dumps(manifest, indent=2) + "\n")
+        if not path.exists():
+            path.write_text(json.dumps(manifest, indent=2) + "\n")
