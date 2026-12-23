@@ -58,7 +58,7 @@ def exclusive(path: Path, timeout=900):
 
 
 @contextmanager
-def runtime(server: Path, gguf: Path, log: Path):
+def runtime(server: Path, gguf: Path, log: Path, settings=SETTINGS):
     """Keep the model alive for one small batch, then always terminate the process."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -112,7 +112,7 @@ def runtime(server: Path, gguf: Path, log: Path):
                 return request(
                     port,
                     "/completion",
-                    {**SETTINGS, "prompt": prompt, "json_schema": schema},
+                    {**settings, "prompt": prompt, "json_schema": schema},
                     key=key,
                 )
 

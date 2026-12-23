@@ -42,6 +42,38 @@ tax = combined GST; total = amount payable.
 </invoice><end_of_turn>
 <start_of_turn>model
 """
+# Preserve the original user content byte for byte. Only the role markers,
+# official default system message, and model-specific stop string differ.
+TASK = PROMPT.removeprefix("<start_of_turn>user\n").removesuffix(
+    "<end_of_turn>\n<start_of_turn>model\n"
+)
+QWEN_PROMPT = (
+    "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+    "<|im_end|>\n<|im_start|>user\n" + TASK + "<|im_end|>\n<|im_start|>assistant\n"
+)
+
+
+@dataclass(frozen=True)
+class Model:
+    name: str
+    gguf: Path
+    digest: str
+    prompt: str
+    settings: dict
+    cache: Path
+
+
+GEMMA = Model("gemma", GGUF, WEIGHTS, PROMPT, SETTINGS, Path("data/llm"))
+QWEN = Model(
+    "qwen",
+    Path("data/models/qwen2.5-1.5b-instruct-q4_k_m.gguf"),
+    "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    QWEN_PROMPT,
+    SETTINGS | {"stop": ["<|im_end|>"]},
+    Path("data/qwen"),
+)
+MODELS = {m.name: m for m in (GEMMA, QWEN)}
+
 SCHEMA = {
     "type": "object",
     "properties": {k: {"type": "integer", "enum": list(range(10))} for k in LABELS},
@@ -57,9 +89,9 @@ class Example:
     lines: list[str]
     truth: dict[str, int]
 
-    def prompt(self):
+    def prompt(self, model=GEMMA):
         body = "\n".join(f"{n}. {line}" for n, line in enumerate(self.lines, 1))
-        return PROMPT.format(body=body)
+        return model.prompt.format(body=body)
 
 
 def fixture(index: int) -> Example:
@@ -152,7 +184,7 @@ def reasons(lines, ids):
     return problems
 
 
-def measure(item, raw):
+def measure(item, raw, model=GEMMA):
     try:
         local = parse_ids(raw, len(item.lines))
     except ValueError:
@@ -161,7 +193,7 @@ def measure(item, raw):
     results = {}
     for name, ids in (
         ("rules", rules),
-        ("gemma", local),
+        (model.name, local),
         ("fallback", rules if not reasons(item.lines, rules) else local),
     ):
         issues = reasons(item.lines, ids)
@@ -174,10 +206,10 @@ def measure(item, raw):
     return results
 
 
-def infer(item, generate):
+def infer(item, generate, model=GEMMA):
     start = time.monotonic()
     try:
-        response = generate(item.prompt(), SCHEMA)
+        response = generate(item.prompt(model), SCHEMA)
         raw = response.get("content", "")
         if (
             not isinstance(raw, str)
@@ -200,31 +232,34 @@ def infer(item, generate):
     }
 
 
-def fingerprint(items):
+def fingerprint(items, model=GEMMA):
     config = {
         "items": [asdict(i) for i in items],
-        "prompt": PROMPT,
-        "settings": SETTINGS,
+        "prompt": model.prompt,
+        "settings": model.settings,
         "schema": SCHEMA,
-        "weights": WEIGHTS,
+        "weights": model.digest,
     }
     return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
 
 
-def run(server, gguf, lock):
+def run(server, gguf, lock, model=GEMMA):
     items = [fixture(i) for i in range(20)]
-    cache = Path("data/llm") / fingerprint(items)
+    cache = model.cache / fingerprint(items, model)
     cache.mkdir(parents=True, exist_ok=True)
     with gguf.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != WEIGHTS:
-            raise ValueError("Expected pinned Gemma 3 1B Q4_K_M blob")
+        if hashlib.file_digest(f, "sha256").hexdigest() != model.digest:
+            raise ValueError(f"Expected pinned {model.name} GGUF")
     for start in range(0, len(items), 4):
         missing = [i for i in items[start : start + 4] if not (cache / f"{i.key}.json").exists()]
         if not missing:
             continue
-        with exclusive(lock), runtime(server, gguf, cache / "runtime.log") as generate:
+        with (
+            exclusive(lock),
+            runtime(server, gguf, cache / "runtime.log", model.settings) as generate,
+        ):
             for item in missing:
-                row = infer(item, generate)
+                row = infer(item, generate, model)
                 tmp = cache / f"{item.key}.tmp"
                 tmp.write_text(json.dumps(row, indent=2))
                 tmp.replace(cache / f"{item.key}.json")
@@ -243,7 +278,7 @@ def run(server, gguf, lock):
         )
     output = cache / "predictions.json"
     output.write_text(
-        json.dumps({"fingerprint": fingerprint(items), "rows": rows}, indent=2) + "\n"
+        json.dumps({"fingerprint": fingerprint(items, model), "rows": rows}, indent=2) + "\n"
     )
     print(output)
 
@@ -252,7 +287,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-local", action="store_true", required=True)
     parser.add_argument("--server", type=Path, default=SERVER)
-    parser.add_argument("--gguf", type=Path, default=GGUF)
+    parser.add_argument("--gguf", type=Path)
+    parser.add_argument("--model", choices=MODELS, default="gemma")
     parser.add_argument("--lock", type=Path, default=Path("data/llm.lock"))
     args = parser.parse_args()
-    run(args.server, args.gguf, args.lock)
+    chosen = MODELS[args.model]
+    run(args.server, args.gguf or chosen.gguf, args.lock, chosen)

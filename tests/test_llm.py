@@ -149,3 +149,18 @@ def test_runtime_is_local_bounded_and_closed_if_inference_raises(monkeypatch, tm
     ):
         generate("synthetic", SCHEMA)
     assert process.closed
+
+
+def test_comparison_changes_only_role_wrapping_and_model():
+    from ledgerlens.llm_challenge import GEMMA, QWEN, fingerprint
+
+    cases = [fixture(n) for n in range(20)]
+    assert fingerprint(cases, GEMMA) != fingerprint(cases, QWEN)
+    assert QWEN.settings == GEMMA.settings | {"stop": ["<|im_end|>"]}
+    for case in cases:
+        original = case.prompt().split("<start_of_turn>user\n")[1].split("<end_of_turn>")[0]
+        followup = case.prompt(QWEN).split("<|im_start|>user\n")[1].split("<|im_end|>")[0]
+        assert original == followup
+        assert case.prompt(QWEN).endswith("<|im_start|>assistant\n")
+        answer = json.dumps(case.truth)
+        assert measure(case, answer, QWEN)["qwen"] == measure(case, answer)["gemma"]
