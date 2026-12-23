@@ -7,7 +7,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from .llm_challenge import KINDS, LABELS, fingerprint, fixture, measure
+from .llm_challenge import GEMMA, KINDS, LABELS, fingerprint, fixture, measure
 
 PUBLISHED = Path("reports/llm")
 POLICIES = {"rules": "Exact labels", "gemma": "Gemma 3 1B", "fallback": "Rules then Gemma"}
@@ -25,9 +25,9 @@ def proportion(successes: int, n: int) -> str:
     return f"{successes}/{n} [{max(0, center - half):.0%}, {min(1, center + half):.0%}]"
 
 
-def score(saved: dict):
+def score(saved: dict, model=GEMMA):
     items = [fixture(i) for i in range(20)]
-    if saved["fingerprint"] != fingerprint(items):
+    if saved["fingerprint"] != fingerprint(items, model):
         raise ValueError("Challenge prompt, data or configuration changed")
     if [row["id"] for row in saved["rows"]] != [item.key for item in items]:
         raise ValueError("Expected all 20 ordered cases exactly once")
@@ -39,7 +39,7 @@ def score(saved: dict):
             raise ValueError("Invalid elapsed time")
         if (row["output_tokens"] or 0) > 80:
             raise ValueError("Output exceeded the decoding budget")
-        results.append((item, measure(item, row["raw"])))
+        results.append((item, measure(item, row["raw"], model)))
     return results
 
 

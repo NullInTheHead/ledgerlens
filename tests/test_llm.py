@@ -164,3 +164,20 @@ def test_comparison_changes_only_role_wrapping_and_model():
         assert case.prompt(QWEN).endswith("<|im_start|>assistant\n")
         answer = json.dumps(case.truth)
         assert measure(case, answer, QWEN)["qwen"] == measure(case, answer)["gemma"]
+
+
+def test_followup_rejects_model_substitution():
+    from ledgerlens.llm_challenge import GEMMA, QWEN, fingerprint
+    from ledgerlens.llm_comparison import comparison
+
+    examples = [fixture(i) for i in range(20)]
+    rows = [
+        dict(id=case.key, raw=json.dumps(case.truth), seconds=1, error=None, output_tokens=42)
+        for case in examples
+    ]
+    first = dict(fingerprint=fingerprint(examples, GEMMA), rows=rows)
+    second = dict(fingerprint=fingerprint(examples, QWEN), rows=rows)
+    report = comparison(first, second)
+    assert "| Qwen2.5 1.5B | 120/120 | 20/20" in report
+    with pytest.raises(ValueError, match="configuration changed"):
+        comparison(first, first)

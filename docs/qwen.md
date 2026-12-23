@@ -17,3 +17,15 @@ python -m ledgerlens.llm_challenge --run-local --model qwen
 ```
 
 The runtime uses the same single CPU thread and temporary localhost server as Gemma. Pass `--server /path/to/llama-server` if the executable is elsewhere. Cache files and checkpoints live under `data/qwen/<fingerprint>/`. The original Gemma answers and report are independent of this directory.
+
+## Replay
+
+The [follow-up implementation](https://github.com/NullInTheHead/ledgerlens/tree/d0169f4) was committed before starting Qwen inference. See [the original report](../reports/llm/report.md) for the earlier experiment. Both runs used an Apple M3 laptop and the llama.cpp binary packaged with Ollama 0.33.3. Simultaneous work on the laptop makes latency comparisons approximate.
+
+```sh
+python -m ledgerlens.llm_comparison --predictions data/qwen/*/predictions.json
+```
+
+The scorer verifies each model's own configuration fingerprint, checks that cases align, then recomputes all positions from the saved answers. A failed call stays in the denominator. A failure receives no credit for any field and always goes to review. Missing means that the field is absent from the source and zero is the correct pointer. A field-level success requires its exact reference position. A correct proposal requires all six positions and no planted source defect.
+
+Each invoice contributes six correlated fields. The report uses raw counts for fields and Wilson intervals at document level. The model-specific fallback replays the answer it would have requested only if rules failed. It cannot recover a proposal that passed the rules with a wrong field. Neither experimental model is connected to the review desk.
