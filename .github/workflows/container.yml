@@ -24,5 +24,12 @@ jobs:
         run: |
           docker run -d --name demo -p 127.0.0.1:8764:8764 ledgerlens:demo
           trap 'docker logs demo; docker rm -f demo' EXIT
-          curl -fsS --retry 12 --retry-delay 3 --retry-connrefused http://127.0.0.1:8764/queue \
-            | python -c "import json, sys; assert len(json.load(sys.stdin)) == 26"
+          for attempt in {1..30}; do
+            status=$(docker inspect -f '{{.State.Health.Status}}' demo)
+            if [ "$status" = healthy ]; then break; fi
+            if [ "$status" = unhealthy ]; then exit 1; fi
+            sleep 3
+          done
+          test "$status" = healthy
+          curl -fsS http://127.0.0.1:8764/queue -o inbox.json
+          python -c "import json; assert len(json.load(open('inbox.json'))) == 26"
