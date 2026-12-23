@@ -1,0 +1,31 @@
+{
+  "commit": "b203764c7ee78e594921dcd8f8e92e91c0f52614",
+  "dataset": "f673260e8f485bc87a0b37c00b36aa3286a563ba915ca2a8643f5c4a15a8ec47",
+  "config": {
+    "version": "synthetic-v1",
+    "as_of": "2026-12-23",
+    "rates": [
+      5,
+      12,
+      18
+    ],
+    "states": [
+      "07",
+      "09",
+      "19",
+      "24",
+      "27",
+      "29",
+      "33",
+      "36"
+    ],
+    "tolerance": 100,
+    "match_window": 90,
+    "margin": 0.1,
+    "min_score": 0.8,
+    "quality": 0.88
+  },
+  "backend": "RapidOCR PP-OCRv6 + TF-IDF cosine 1NN / exact header rules",
+  "timestamp": "20261223T141215Z",
+  "seed": 187
+}

@@ -1,0 +1,2072 @@
+[
+  {
+    "name": "000.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.04399762494722381,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "001.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014532667002640665,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "002.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.022901207965333015,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "003.jpg",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 10.702059250033926,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "004.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.04314291599439457,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "005.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015697667025960982,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "006.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.017305165936704725,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "007.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01310887496219948,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "008.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012940624903421849,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "009.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012332916958257556,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "010.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01781270804349333,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "011.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.019217416003812104,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "012.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015987541992217302,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "013.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 6.832547624944709,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "014.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.02015833300538361,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "015.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01728133304277435,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "016.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.013268332986626774,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "017.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.018960874993354082,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "018.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01956116606015712,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "019.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013730874983593822,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "020.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01478791597764939,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_DUPLICATE_SUSPECT"
+    ]
+  },
+  {
+    "name": "021.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01569308404577896,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "022.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013915832038037479,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "023.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.2118143750121817,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "024.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011188374017365277,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "025.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013847624009940773,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "026.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016615415923297405,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "027.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013402373995631933,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "028.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014164082007482648,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "029.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01429220795398578,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "030.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013853915967047215,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "031.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.011007291032001376,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "032.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011534333985764533,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "033.jpg",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 4.189471624966245,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "034.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.036702167068142444,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "035.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.025182623998261988,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "036.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.021786042023450136,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "037.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.037818915967363864,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "038.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.1341627499787137,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "039.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.05899216601392254,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "040.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D09",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01682195795001462,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "041.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01530233200173825,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "042.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012060125940479338,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "043.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 4.304739415994845,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "044.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D10",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.017979209020268172,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "045.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.011454874998889863,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "046.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012016083986964077,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "047.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.021942458115518093,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "048.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.010602374968584627,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "049.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010530916973948479,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "050.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010899415996391326,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "051.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.009155417035799474,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "052.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.018635042069945484,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "053.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 8.199331209005322,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "054.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.023553875042125583,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "055.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016047708049882203,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "056.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011641417047940195,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "057.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01569287496386096,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "058.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016266832943074405,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "059.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01775408402318135,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "060.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011751084006391466,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_DUPLICATE_SUSPECT"
+    ]
+  },
+  {
+    "name": "061.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012277125963009894,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "062.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013660292024724185,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "063.jpg",
+    "accepted": false,
+    "fields": [
+      "gstin"
+    ],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 3.140165542019531,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "064.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.0436678760452196,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "065.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.019608749949838966,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "066.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.021538291941396892,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "067.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013428126054350287,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "068.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.015952916000969708,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "069.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013025125954300165,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "070.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014299415983259678,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "071.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.018820708035491407,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "072.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.014751168026123196,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "073.jpg",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 6.802540207980201,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "074.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.0848467510077171,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "075.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.03531508398009464,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "076.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.02723887498723343,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "077.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.023776376037858427,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "078.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.02366687502944842,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "079.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.017269625037442893,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "080.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D09",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.03044479200616479,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "081.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.020539250050205737,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "082.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016462417028378695,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "083.jpg",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 11.57402004202595,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "084.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D10",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.13528191699879244,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "085.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.03248324996093288,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "086.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.024885334016289562,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "087.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.019951916998252273,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "088.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D01",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.01975479192333296,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "089.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.017070792033337057,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "090.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.0203553750179708,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "091.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.016976416984107345,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "092.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D02",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.022606374928727746,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "093.jpg",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 5.45511278999038,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "094.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.2518422080902383,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "095.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.024643374956212938,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "096.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D03",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.012159208999946713,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "097.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.023510001017712057,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "098.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014008373953402042,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "099.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.023175832990091294,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "100.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D04",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.0247641250025481,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_DUPLICATE_SUSPECT"
+    ]
+  },
+  {
+    "name": "101.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.01626783300889656,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "102.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014922459027729928,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "103.jpg",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "OCR",
+    "seconds": 10.844253584044054,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "104.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": "D05",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.04890120797790587,
+    "backend": "rules",
+    "reasons": [
+      "R_MISSING_FIELD",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "105.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": false,
+    "high": false,
+    "correct_link": false,
+    "linked": false,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.013773083046544343,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "106.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014074041973799467,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "107.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.012268416059669107,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "108.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D06",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011104166973382235,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "109.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.015370249922852963,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "110.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014729707967489958,
+    "backend": "rules",
+    "reasons": [
+      "R_NO_MATCH"
+    ]
+  },
+  {
+    "name": "111.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.0105987080023624,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "112.pdf",
+    "accepted": false,
+    "fields": [],
+    "unsafe": true,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": "D07",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.011802459077443928,
+    "backend": "rules",
+    "reasons": [
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "113.jpg",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": true,
+    "mode": "OCR",
+    "seconds": 2.1827857920434326,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_MISSING_FIELD",
+      "R_VALIDATION_ERROR"
+    ]
+  },
+  {
+    "name": "114.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.010077541985083371,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "115.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.014167416957207024,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "116.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": "D08",
+    "flagged": true,
+    "mode": "PDF",
+    "seconds": 0.008636166981887072,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_VALIDATION_WARN"
+    ]
+  },
+  {
+    "name": "117.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.008744874969124794,
+    "backend": "rules",
+    "reasons": []
+  },
+  {
+    "name": "118.pdf",
+    "accepted": false,
+    "fields": [
+      "settlement"
+    ],
+    "unsafe": true,
+    "high": false,
+    "correct_link": false,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.009765249968040735,
+    "backend": "rules",
+    "reasons": [
+      "R_AMBIGUOUS_MATCH"
+    ]
+  },
+  {
+    "name": "119.pdf",
+    "accepted": true,
+    "fields": [],
+    "unsafe": false,
+    "high": true,
+    "correct_link": true,
+    "linked": true,
+    "defect": null,
+    "flagged": false,
+    "mode": "PDF",
+    "seconds": 0.009978207934182137,
+    "backend": "rules",
+    "reasons": []
+  }
+]

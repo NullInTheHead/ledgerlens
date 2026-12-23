@@ -1,0 +1,314 @@
+{
+  "Review all": {
+    "accepted": 0,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.0,
+    "aer": null,
+    "upper_three": null,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.0,
+        0.0
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 45,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 42,
+      "OCR": 4
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.09782608695652174,
+    "match_precision": 1.0,
+    "match_recall": 0.6017699115044248,
+    "latency_ms": [
+      16.877812508028,
+      5507.521373694177
+    ],
+    "paired_vs_local": [
+      [
+        -0.4583333333333333,
+        -0.2833333333333333
+      ],
+      null,
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Rules": {
+    "accepted": 44,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.36666666666666664,
+    "aer": 0.0,
+    "upper_three": 0.06818181818181818,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.2833333333333333,
+        0.4583333333333333
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 45,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 42,
+      "OCR": 4
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.09782608695652174,
+    "match_precision": 1.0,
+    "match_recall": 0.6017699115044248,
+    "latency_ms": [
+      16.899187467060983,
+      5522.484160889867
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Local": {
+    "accepted": 44,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.36666666666666664,
+    "aer": 0.0,
+    "upper_three": 0.06818181818181818,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.2833333333333333,
+        0.4583333333333333
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 45,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 42,
+      "OCR": 4
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.09782608695652174,
+    "match_precision": 1.0,
+    "match_recall": 0.6017699115044248,
+    "latency_ms": [
+      16.877812508028,
+      5507.521373694177
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Fallback": {
+    "accepted": 44,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.36666666666666664,
+    "aer": 0.0,
+    "upper_three": 0.06818181818181818,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.2833333333333333,
+        0.4583333333333333
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 45,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 42,
+      "OCR": 4
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.09782608695652174,
+    "match_precision": 1.0,
+    "match_recall": 0.6017699115044248,
+    "latency_ms": [
+      17.627417051699013,
+      5525.834493560246
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Consensus": {
+    "accepted": 44,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.36666666666666664,
+    "aer": 0.0,
+    "upper_three": 0.06818181818181818,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.2833333333333333,
+        0.4583333333333333
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 45,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 42,
+      "OCR": 4
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.09782608695652174,
+    "match_precision": 1.0,
+    "match_recall": 0.6017699115044248,
+    "latency_ms": [
+      18.559082498541102,
+      5525.916024812609
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "Quality gate": {
+    "accepted": 44,
+    "unsafe": 0,
+    "wrong_fields": 0,
+    "coverage": 0.36666666666666664,
+    "aer": 0.0,
+    "upper_three": 0.06818181818181818,
+    "per_1000": 0.0,
+    "intervals": [
+      [
+        0.2833333333333333,
+        0.4583333333333333
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "misses": {
+      "settlement": 45,
+      "gstin": 1
+    },
+    "failures_by_mode": {
+      "PDF": 42,
+      "OCR": 4
+    },
+    "defect_recall": 1.0,
+    "false_alarm": 0.09782608695652174,
+    "match_precision": 1.0,
+    "match_recall": 0.6017699115044248,
+    "latency_ms": [
+      16.877812508028,
+      5507.521373694177
+    ],
+    "paired_vs_local": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}
