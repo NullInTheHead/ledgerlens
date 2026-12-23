@@ -30,7 +30,22 @@ def coverage(truth, quotes):
     }
 
 
-def evaluate():
+def compact_input(blob):
+    """Prepare a bounded model input in memory for the opt-in size diagnostic."""
+    import io
+
+    from PIL import Image
+
+    with Image.open(io.BytesIO(blob), formats=["PNG"]) as image:
+        if image.width * image.height > 16_000_000:
+            raise ValueError("Input exceeds the research limit")
+        image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        image.convert("RGB").save(buf, format="JPEG", quality=90)
+        return buf.getvalue()
+
+
+def evaluate(oversize=False):
     import pyarrow.parquet as pq
 
     from .extract import ingest
@@ -42,16 +57,18 @@ def evaluate():
     data = pq.ParquetFile(path)
     if data.metadata.num_rows != 100:
         raise ValueError("Expected 100 receipts")
-    cache = ROOT / "records"
+    cache = ROOT / ("oversize" if oversize else "records")
     cache.mkdir(exist_ok=True)
     rows = []
-    for batch in data.iter_batches(batch_size=1, use_threads=False):
-        index = len(rows)
+    for index, batch in enumerate(data.iter_batches(batch_size=1, use_threads=False)):
         target = cache / f"{index:03d}.json"
         if not target.exists():
             example = batch.to_pylist()[0]
+            blob = example["image"]["bytes"]
+            if oversize and len(blob) <= 6_000_000:
+                continue
             try:
-                doc = ingest(example["image"]["bytes"])
+                doc = ingest(compact_input(blob) if oversize else blob)
                 quotes = [span.quote for span in doc.spans]
                 error = None
             except (ValueError, RuntimeError, OSError) as exc:
@@ -59,6 +76,8 @@ def evaluate():
                 quotes = []
             result = coverage(json.loads(example["ground_truth"]), quotes)
             record = dict(index=index, error=error, **result)
+            if oversize:
+                record["original_bytes"] = len(blob)
             tmp = target.with_suffix(".tmp")
             tmp.write_text(json.dumps(record))
             tmp.replace(target)
@@ -71,5 +90,7 @@ def evaluate():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evaluate", action="store_true", required=True)
-    parser.parse_args()
-    (ROOT / "counts.json").write_text(json.dumps(evaluate(), indent=2) + "\n")
+    parser.add_argument("--oversize", action="store_true")
+    args = parser.parse_args()
+    dest = ROOT / ("oversize.json" if args.oversize else "counts.json")
+    dest.write_text(json.dumps(evaluate(args.oversize), indent=2) + "\n")

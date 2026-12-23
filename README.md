@@ -4,9 +4,14 @@
 
 [![container](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml)
 
-**Which invoices can safely skip manual review?** LedgerLens reads invoices on a laptop, checks their arithmetic and looks for matching debits. A reviewer can inspect the original evidence, correct values and leave a decision in an append-only audit trail. Every invoice and transaction in this project is synthetic. The software never pays or posts anything.
+**Which invoices can safely skip manual review?** LedgerLens reads invoices on a laptop, checks their arithmetic and looks for matching debits. A reviewer can inspect the original evidence, correct values and leave a decision in an append-only audit trail. The review desk and settlement benchmark use synthetic invoices and transactions. The software never pays or posts anything.
 
 On a frozen set of 100 synthetic invoices from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29%–47%). No unsafe proposals were observed among those 38. The sample is small enough that a true error rate around **7.9%** remains plausible under the rule of three. Real-world accuracy and review time are unknown.
+
+A [separate test on public documents](reports/public/report.md) found a large layout
+effect. An experimental context classifier scored **94.7% exact-span F1** on held-out
+documents from familiar layouts and **5.1%** when entire invoice layouts were unseen.
+The report also measures OCR coverage on 100 Indonesian receipts.
 
 ![Synthetic invoice with the selected total highlighted, validation findings and bank evidence](docs/review.png)
 
@@ -55,6 +60,7 @@ python -m ledgerlens.check_reports
 python -m ledgerlens.llm_report --check
 python -m ledgerlens.llm_comparison --check
 python -m ledgerlens.gemini_report --check
+python -m ledgerlens.public_report --check
 ```
 
 ## Reproduce the experiments

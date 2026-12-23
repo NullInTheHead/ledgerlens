@@ -1,0 +1,227 @@
+{
+  "audit": {
+    "files": 708,
+    "invalid_tags": 41,
+    "conflicting_files": 4,
+    "duplicates": 22,
+    "documents": 682
+  },
+  "rows": [
+    {
+      "model": "shape",
+      "layout": "Layout1",
+      "documents": 194,
+      "counts": {
+        "INV_NO": [
+          0,
+          88,
+          194
+        ],
+        "INV_DT": [
+          0,
+          0,
+          192
+        ],
+        "SUPP_G": [
+          0,
+          49,
+          194
+        ],
+        "GT_AMT": [
+          17,
+          0,
+          177
+        ]
+      }
+    },
+    {
+      "model": "shape",
+      "layout": "Layout2",
+      "documents": 29,
+      "counts": {
+        "INV_NO": [
+          0,
+          0,
+          29
+        ],
+        "INV_DT": [
+          0,
+          0,
+          29
+        ],
+        "SUPP_G": [
+          0,
+          0,
+          29
+        ],
+        "GT_AMT": [
+          25,
+          430,
+          1
+        ]
+      }
+    },
+    {
+      "model": "shape",
+      "layout": "Layout3",
+      "documents": 16,
+      "counts": {
+        "INV_NO": [
+          0,
+          0,
+          16
+        ],
+        "INV_DT": [
+          0,
+          0,
+          16
+        ],
+        "SUPP_G": [
+          0,
+          0,
+          17
+        ],
+        "GT_AMT": [
+          14,
+          14,
+          2
+        ]
+      }
+    },
+    {
+      "model": "shape",
+      "layout": "Layout4",
+      "documents": 443,
+      "counts": {
+        "INV_NO": [
+          0,
+          23,
+          437
+        ],
+        "INV_DT": [
+          0,
+          0,
+          441
+        ],
+        "SUPP_G": [
+          0,
+          344,
+          426
+        ],
+        "GT_AMT": [
+          0,
+          0,
+          349
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Layout1",
+      "documents": 194,
+      "counts": {
+        "INV_NO": [
+          1,
+          4,
+          193
+        ],
+        "INV_DT": [
+          18,
+          0,
+          174
+        ],
+        "SUPP_G": [
+          0,
+          0,
+          194
+        ],
+        "GT_AMT": [
+          12,
+          0,
+          182
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Layout2",
+      "documents": 29,
+      "counts": {
+        "INV_NO": [
+          0,
+          0,
+          29
+        ],
+        "INV_DT": [
+          0,
+          0,
+          29
+        ],
+        "SUPP_G": [
+          0,
+          2,
+          29
+        ],
+        "GT_AMT": [
+          13,
+          53,
+          13
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Layout3",
+      "documents": 16,
+      "counts": {
+        "INV_NO": [
+          0,
+          0,
+          16
+        ],
+        "INV_DT": [
+          15,
+          0,
+          1
+        ],
+        "SUPP_G": [
+          0,
+          0,
+          17
+        ],
+        "GT_AMT": [
+          11,
+          22,
+          5
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Layout4",
+      "documents": 443,
+      "counts": {
+        "INV_NO": [
+          0,
+          0,
+          437
+        ],
+        "INV_DT": [
+          0,
+          1,
+          441
+        ],
+        "SUPP_G": [
+          0,
+          0,
+          426
+        ],
+        "GT_AMT": [
+          1,
+          0,
+          348
+        ]
+      }
+    }
+  ]
+}

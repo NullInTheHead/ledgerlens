@@ -26,3 +26,5 @@ jobs:
         run: python -m ledgerlens.llm_comparison --check
       - name: Recompute first-attempt Gemini results offline
         run: python -m ledgerlens.gemini_report --check
+      - name: Check held-out layouts and public OCR results offline
+        run: python -m ledgerlens.public_report --check

@@ -1,0 +1,119 @@
+{
+  "audit": {
+    "files": 708,
+    "invalid_tags": 41,
+    "conflicting_files": 4,
+    "duplicates": 22,
+    "documents": 682
+  },
+  "rows": [
+    {
+      "model": "context",
+      "layout": "Fold1",
+      "documents": 171,
+      "counts": {
+        "INV_NO": [
+          165,
+          2,
+          5
+        ],
+        "INV_DT": [
+          157,
+          0,
+          14
+        ],
+        "SUPP_G": [
+          158,
+          39,
+          8
+        ],
+        "GT_AMT": [
+          139,
+          1,
+          7
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Fold2",
+      "documents": 171,
+      "counts": {
+        "INV_NO": [
+          159,
+          6,
+          12
+        ],
+        "INV_DT": [
+          163,
+          0,
+          9
+        ],
+        "SUPP_G": [
+          163,
+          31,
+          6
+        ],
+        "GT_AMT": [
+          134,
+          3,
+          11
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Fold3",
+      "documents": 170,
+      "counts": {
+        "INV_NO": [
+          160,
+          6,
+          7
+        ],
+        "INV_DT": [
+          161,
+          4,
+          7
+        ],
+        "SUPP_G": [
+          157,
+          19,
+          8
+        ],
+        "GT_AMT": [
+          137,
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "model": "context",
+      "layout": "Fold4",
+      "documents": 170,
+      "counts": {
+        "INV_NO": [
+          159,
+          9,
+          9
+        ],
+        "INV_DT": [
+          161,
+          3,
+          6
+        ],
+        "SUPP_G": [
+          146,
+          9,
+          20
+        ],
+        "GT_AMT": [
+          143,
+          1,
+          6
+        ]
+      }
+    }
+  ]
+}

@@ -48,3 +48,14 @@ Training and inference run locally. The experiment never sends these tokens to a
 Only aggregate counts are published. Keep the original tokens, identifiers and any trained
 models out of source control. The result measures agreement with the available annotations.
 It cannot establish payment safety or accuracy on a new supplier population.
+
+## Exploratory control with familiar layouts
+
+After seeing the held-out results, we added a control using the same context features,
+classifier, labels and retained streams. Run `python -m ledgerlens.midd_control`.
+Four shuffled folds stratified by layout (seed 42) let the model see other documents
+from all four suppliers during training. Each entire stream contributes to exactly
+one test fold. Pool the out-of-fold predictions and compare them with the matching
+held-out-layout totals. Training sizes and composition differ. This comparison
+cannot isolate the causal effect of familiarity, and the easier split cannot be
+used to estimate performance on a new layout.

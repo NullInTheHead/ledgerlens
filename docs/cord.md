@@ -31,3 +31,12 @@ mkdir -p data/cord
 curl -fL https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/test-00000-of-00001-9c204eb3f4e11791.parquet -o data/cord/test.parquet
 python -m ledgerlens.cord --evaluate
 ```
+
+## Separate diagnostic on oversized inputs
+
+The standard run rejected ten test images larger than the application's six-megabyte limit.
+After observing that failure, we added `python -m ledgerlens.cord --evaluate --oversize`.
+On this pinned test split only, we reduce those PNGs in memory to a maximum side of
+1,600 pixels, encode as JPEG at quality 90, and run the same ingestion function again.
+We cap the original at 16 megapixels for this experiment. The web application and original
+results are unchanged. This follow-up is an exploratory intervention on failed inputs.
