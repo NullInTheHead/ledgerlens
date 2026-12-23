@@ -74,3 +74,29 @@ def test_lock_released_after_error(tmp_path):
         pytest.fail("lock acquired twice")
     with exclusive(path, timeout=0):
         assert path.is_file()
+
+
+def test_report_rejects_challenge_drift_and_repeated_rows():
+    from ledgerlens.llm_challenge import fingerprint
+    from ledgerlens.llm_report import markdown, score
+
+    items = [fixture(i) for i in range(20)]
+    rows = [
+        dict(id=i.key, error=None, raw=json.dumps(i.truth), seconds=1, output_tokens=48)
+        for i in items
+    ]
+    saved = {"fingerprint": fingerprint(items), "rows": rows}
+    assert "| Gemma 3 1B | 120/120 | 20/20" in markdown(saved)
+    with pytest.raises(ValueError, match="configuration changed"):
+        score(saved | {"fingerprint": "altered"})
+    with pytest.raises(ValueError, match="ordered"):
+        score(saved | {"rows": rows[1:] + rows[:1]})
+
+
+def test_truncated_response_is_not_scored_as_a_valid_answer():
+    item = fixture(0)
+
+    def deliberately_truncated(prompt, schema):
+        return {"content": json.dumps(item.truth), "truncated": True}
+
+    assert infer(item, deliberately_truncated)["raw"] == ""

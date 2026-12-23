@@ -66,6 +66,17 @@ The [frozen evaluation](reports/test/20261223T141426Z/run.json) used commit `775
 
 The MIT license applies to the code in this repository. Third-party dependencies and model weights retain their own licenses.
 
+## Optional local language model experiment
+
+The [Gemma 3 1B challenge](docs/llm-protocol.md) tests extraction of six source positions from 20 new synthetic invoice excerpts. It compares an exact-label parser, a local model and a rules-first fallback. Each field must point to evidence, and inconsistent amounts force review. This is separate from the 100-document estimate above. The web console never sends uploads to an LLM.
+
+Use a local llama.cpp server binary and the pinned GGUF weights. No cloud account or metered API is involved. The runner handles startup and teardown, uses one CPU thread, and checkpoints each response under `data/llm/`.
+
+```sh
+python -m ledgerlens.llm_challenge --run-local
+python -m ledgerlens.llm_report --predictions data/llm/*/predictions.json
+```
+
 ## Run locally with Docker
 
 Docker needs network access while building the image to install dependencies. Only application code, pinned requirements and fixture manifests enter the build. The build regenerates synthetic examples and seeds the demo as an unprivileged user. Do not mount personal documents into this container.

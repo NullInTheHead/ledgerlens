@@ -21,3 +21,9 @@ python -m ledgerlens.llm_challenge --run-local
 On another POSIX installation pass `--server /path/to/llama-server --gguf /path/to/the/pinned.gguf`. The runner verifies the weight digest, temporarily serves only on loopback with a random API key, disables GPU offload, sets one thread, limits context to 512 tokens and caps generation at 80 tokens. The connection timeout is 90 seconds and the startup deadline is 150 seconds. The runner closes the server between groups of four. Pass `--lock /existing/directory/job.lock` for cooperative scheduling with other local jobs.
 
 Completed requests, including failures, are cached under `data/llm/<fingerprint>/`. The fingerprint covers generated examples, prompt, schema, decoding settings and weights. Rerun the same command after an interruption to resume missing rows. Start in a fresh checkout for an independent replication. No hosted model or paid service is involved.
+
+## Scoring
+
+Run `python -m ledgerlens.llm_report --predictions PATH` on the completed predictions file reported by the runner. It checks the fingerprint and example order before comparing references to the generated gold positions. The scorer reports field counts, exact-document counts, proposed acceptances, unsafe proposals and two-sided Wilson intervals for document proportions. The intervals assume independent documents and cannot capture uncertainty about layout selection. Each condition has only four observations. Request timing excludes startup, lock contention and model loading.
+
+The model is intentionally restricted to a tiny, already available checkpoint. This measures one quantization, one prompt and one synthetic layout family. It is neither an OCR comparison nor a selection trial between generative models. The fallback reuses the same recorded model answers. Its call count is counterfactual. No human workload or savings were measured.
