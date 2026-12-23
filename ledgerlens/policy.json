@@ -1,0 +1,11 @@
+{
+  "version":"synthetic-v1",
+  "as_of":"2026-12-23",
+  "rates":[5,12,18],
+  "states":["07","09","19","24","27","29","33","36"],
+  "tolerance":100,
+  "match_window":90,
+  "margin":0.10,
+  "min_score":0.8,
+  "quality":0.88
+}
