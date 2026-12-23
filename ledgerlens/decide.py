@@ -1,3 +1,5 @@
+"""Evidence checks, bounded payment search and review routing for synthetic invoices."""
+
 import re
 from datetime import date
 from difflib import SequenceMatcher
@@ -6,8 +8,8 @@ from itertools import combinations, islice
 from num2words import num2words
 from pydantic import BaseModel
 
-from .models import CONFIG, check_digit, tax
-from .extract import parse
+from .extract import Document, Extraction, Span, parse
+from .models import CONFIG, Invoice, Payment, check_digit, tax
 
 
 class Finding(BaseModel):
@@ -16,17 +18,53 @@ class Finding(BaseModel):
     message: str
 
 
-def validate(result, doc, history=(), cfg=CONFIG):
-    i = result.invoice
-    out = []
-    tol = cfg["tolerance"]
+def _wrong_tax_split(invoice: Invoice) -> bool:
+    # Missing components are reported by V01 rather than inferred from a total.
+    if not invoice.gstin or not invoice.place or invoice.taxes is None:
+        return False
+    if invoice.place == invoice.gstin[:2]:
+        return invoice.igst != 0 or abs(invoice.cgst - invoice.sgst) > 1
+    return invoice.cgst != 0 or invoice.sgst != 0
+
+
+def _supported(key: str, value, source: Span | None, doc: Document) -> bool:
+    if source is None or source not in doc.spans:
+        return False
+    _, separator, text = source.quote.replace("：", ":").partition(":")
+    if not separator:
+        return False
+    try:
+        return parse(key, text.strip()) == value
+    except ValueError:
+        return False
+
+
+def _duplicate(invoice: Invoice, prior: Invoice) -> bool:
+    if not invoice.gstin or invoice.gstin != prior.gstin:
+        return False
+    if invoice.number and invoice.number == prior.number:
+        return True
+    if not invoice.issued or invoice.issued != prior.issued:
+        return False
+    if invoice.total is not None and invoice.total == prior.total:
+        return True
+    if not invoice.number or not prior.number:
+        return False
+    return SequenceMatcher(None, invoice.number, prior.number).ratio() > 0.85
+
+
+def validate(result: Extraction, doc: Document, history=(), cfg=CONFIG) -> list[Finding]:
+    """Report every violated rule, keeping warnings separate from blocking errors."""
+    invoice = result.invoice
+    findings = []
+    tolerance = cfg["tolerance"]
 
     def flag(n, message, severity="error"):
-        out.append(Finding(code=f"V{n:02}", severity=severity, message=message))
+        findings.append(Finding(code=f"V{n:02}", severity=severity, message=message))
 
     if (
         any(
-            getattr(i, k) is None
+            getattr(invoice, k) is None
             for k in (
                 "number",
                 "issued",
@@ -42,165 +80,140 @@ def validate(result, doc, history=(), cfg=CONFIG):
                 "rounding",
             )
         )
-        or not i.items
+        or not invoice.items
     ):
         flag(1, "Required fields or line items missing")
-    if not re.fullmatch(
-        "[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]", i.gstin or ""
-    ):
+    if not re.fullmatch("[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]", invoice.gstin or ""):
         flag(2, "Supplier identifier has invalid format")
-    elif check_digit(i.gstin[:-1]) != i.gstin[-1]:
+    elif check_digit(invoice.gstin[:-1]) != invoice.gstin[-1]:
         flag(3, "Supplier check character mismatch", "warn")
-    if i.gstin and i.gstin[:2] not in cfg["states"]:
+    if invoice.gstin and invoice.gstin[:2] not in cfg["states"]:
         flag(4, "State outside simulation", "warn")
-    if i.gstin and i.place and i.taxes is not None:
-        if (i.place == i.gstin[:2] and (i.igst or abs(i.cgst - i.sgst) > 1)) or (
-            i.place != i.gstin[:2] and (i.cgst or i.sgst)
-        ):
-            flag(5, "Tax split inconsistent with place code")
-    if any(abs(x.qty * x.price - x.discount - x.taxable) > tol for x in i.items):
+    if _wrong_tax_split(invoice):
+        flag(5, "Tax split inconsistent with place code")
+    if any(
+        abs(item.qty * item.price - item.discount - item.taxable) > tolerance
+        for item in invoice.items
+    ):
         flag(6, "Quantity × price less discount differs from taxable line")
     if (
-        i.subtotal is not None
-        and abs(sum(x.taxable for x in i.items) - i.subtotal) > tol
+        invoice.subtotal is not None
+        and abs(sum(item.taxable for item in invoice.items) - invoice.subtotal) > tolerance
     ):
         flag(7, "Taxable lines do not add up to subtotal")
-    if any(x.rate not in cfg["rates"] for x in i.items) or (
-        i.taxes is not None
-        and abs(sum(tax(x.taxable, x.rate) for x in i.items) - i.taxes) > tol
+    if any(item.rate not in cfg["rates"] for item in invoice.items) or (
+        invoice.taxes is not None
+        and abs(sum(tax(item.taxable, item.rate) for item in invoice.items) - invoice.taxes)
+        > tolerance
     ):
         flag(8, "Tax rate or sum differs from simulation rules")
     if (
-        None not in (i.total, i.subtotal, i.taxes, i.rounding)
-        and abs(i.total - i.subtotal - i.taxes - i.rounding) > tol
+        None not in (invoice.total, invoice.subtotal, invoice.taxes, invoice.rounding)
+        and abs(invoice.total - invoice.subtotal - invoice.taxes - invoice.rounding) > tolerance
     ):
         flag(9, "Subtotal plus taxes and rounding differs from total")
-    if i.rounding is not None and abs(i.rounding) >= 100:
+    if invoice.rounding is not None and abs(invoice.rounding) >= 100:
         flag(10, "Round off is at least INR 1", "warn")
-    if not i.issued or not date(2026, 4, 1) <= i.issued <= date.fromisoformat(
+    if not invoice.issued or not date(2026, 4, 1) <= invoice.issued <= date.fromisoformat(
         cfg["as_of"]
     ):
         flag(11, "Date outside reporting window", "warn")
     for prior in history:
-        if (
-            i.gstin
-            and i.gstin == prior.gstin
-            and (
-                i.number == prior.number
-                or (
-                    i.issued == prior.issued
-                    and (
-                        i.total == prior.total
-                        or SequenceMatcher(
-                            None, i.number or "", prior.number or ""
-                        ).ratio()
-                        > 0.85
-                    )
-                )
-            )
-        ):
+        if _duplicate(invoice, prior):
             flag(12, "Possible duplicate of " + str(prior.number))
             break
-    if i.gstin and i.gstin == i.buyer:
+    if invoice.gstin and invoice.gstin == invoice.buyer:
         flag(13, "Buyer and supplier identifiers identical", "warn")
-    if any(not re.fullmatch(r"(?:\d{4}|\d{6}|\d{8})", x.hsn) for x in i.items):
+    if any(not re.fullmatch(r"(?:\d{4}|\d{6}|\d{8})", item.hsn) for item in invoice.items):
         flag(14, "Unexpected product code length", "info")
     if (
-        i.words
-        and i.total is not None
-        and num2words(i.total // 100, lang="en_IN").casefold() != i.words.casefold()
+        invoice.words
+        and invoice.total is not None
+        and num2words(invoice.total // 100, lang="en_IN").casefold() != invoice.words.casefold()
     ):
         flag(15, "Whole-rupee wording differs from figures", "warn")
     for key in ["number", "issued", "gstin", "total", "cgst", "sgst", "igst"]:
-        val = getattr(i, key)
+        val = getattr(invoice, key)
         if val is None:
             continue
-        source = result.sources.get(key)
-        if (
-            source
-            and source in doc.spans
-            and parse(key, source.quote.replace("：", ":").partition(":")[2].strip())
-            == val
-        ):
+        if _supported(key, val, result.sources.get(key), doc):
             continue
         flag(16, f"{key} lacks supporting source text")
-    if (i.total is not None and i.total <= 0) or any(
-        min(x.taxable, x.qty, x.price) <= 0 for x in i.items
+    if (invoice.total is not None and invoice.total <= 0) or any(
+        min(item.taxable, item.qty, item.price) <= 0 for item in invoice.items
     ):
         flag(17, "Nonpositive amount or quantity", "warn")
-    return out
+    return findings
 
 
-def match(i, bank, peers=(), cfg=CONFIG):
+def _group(invoice: Invoice, peers, payment: Payment) -> list[str]:
+    """Find up to four additional invoices to explain a larger debit."""
+    if not invoice.gstin:
+        return []
+    others = [
+        other
+        for other in peers
+        if other is not invoice
+        and other.gstin == invoice.gstin
+        and other.issued
+        and other.issued <= payment.day
+        and other.total
+        and other.number
+    ]
+    remainder = payment.paise - invoice.total
+    for size in range(1, 5):
+        for batch in islice(combinations(others, size), 300):
+            if sum(other.total for other in batch) == remainder:
+                return [other.number for other in batch]
+    return []
+
+
+def match(invoice: Invoice, bank: list[Payment], peers=(), cfg=CONFIG) -> dict:
+    """Return a proposal with feature contributions. A group always needs review."""
     candidates = []
-    if i.total and i.issued and i.supplier:
-        for t in bank:
-            days = (t.day - i.issued).days
-            if t.direction != "debit" or not 0 <= days <= cfg["match_window"]:
+    if invoice.total and invoice.issued and invoice.supplier:
+        for payment in bank:
+            days = (payment.day - invoice.issued).days
+            if payment.direction != "debit" or not 0 <= days <= cfg["match_window"]:
                 continue
-            text = t.narration.upper()
-            supplier = i.supplier.upper() in text
-            ref = bool(i.number and i.number.upper() in re.findall(r"[A-Z0-9-]+", text))
-            exact = abs(t.paise - i.total) <= cfg["tolerance"]
-            adjusted = abs(t.paise - i.total * 98 // 100) <= cfg["tolerance"]
+            text = payment.narration.upper()
+            supplier = invoice.supplier.upper() in text
+            ref = bool(invoice.number and invoice.number.upper() in re.findall(r"[A-Z0-9-]+", text))
+            exact = abs(payment.paise - invoice.total) <= cfg["tolerance"]
+            adjusted = abs(payment.paise - invoice.total * 98 // 100) <= cfg["tolerance"]
             if not (exact or supplier or ref):
                 continue
             group = []
-            if supplier and t.paise > i.total + cfg["tolerance"]:
-                others = [
-                    x
-                    for x in peers
-                    if x is not i
-                    and x.gstin == i.gstin
-                    and x.issued
-                    and x.issued <= t.day
-                    and x.total
-                ]
-                for size in range(1, 5):
-                    group = next(
-                        (
-                            [x.number for x in batch]
-                            for batch in islice(combinations(others, size), 300)
-                            if sum(x.total for x in batch) + i.total == t.paise
-                        ),
-                        [],
-                    )
-                    if group:
-                        break
-            if not (exact or adjusted or group or (ref and t.paise < i.total)):
+            if supplier and payment.paise > invoice.total + cfg["tolerance"]:
+                group = _group(invoice, peers, payment)
+            if not (exact or adjusted or group or (ref and payment.paise < invoice.total)):
                 continue
             parts = {
-                "amount": 0.45
-                if exact
-                else 0.36
-                if adjusted
-                else 0.28
-                if group
-                else 0.12,
+                "amount": 0.45 if exact else 0.36 if adjusted else 0.28 if group else 0.12,
                 "reference": 0.35 if ref else 0,
                 "supplier": 0.15 if supplier else 0,
                 "within_30_days": 0.05 if days <= 30 else 0,
             }
             candidates.append(
                 dict(
-                    ref=t.ref,
+                    ref=payment.ref,
                     days=days,
-                    paise=t.paise,
-                    narration=t.narration,
+                    paise=payment.paise,
+                    narration=payment.narration,
                     score=round(sum(parts.values()), 3),
                     parts=parts,
                     group=group,
                     partial=not (exact or adjusted or group),
                 )
             )
-    candidates.sort(key=lambda t: -t["score"])
+    candidates.sort(key=lambda payment: -payment["score"])
     status = "NO_MATCH"
     if candidates:
         top = candidates[0]
-        if (
-            len(candidates) > 1
-            and top["score"] - candidates[1]["score"] < cfg["margin"]
-        ):
+        close_runner_up = (
+            len(candidates) > 1 and round(top["score"] - candidates[1]["score"], 3) < cfg["margin"]
+        )
+        if top["group"] or close_runner_up:
             status = "AMBIGUOUS"
         elif top["partial"]:
             status = "PARTIAL"
@@ -214,7 +227,9 @@ def match(i, bank, peers=(), cfg=CONFIG):
 
 
 SUSPECT = re.compile(
-    r"ignore|override|system\s*[:>]|previous instructions|mark.+paid|approve|https?://|javascript:|<[^>]*>|\b(?:prompt|assistant|curl|delete|password|execute|instructions|send)\b",
+    r"ignore|override|system\s*[:>]|previous instructions|mark.+paid|approve|"
+    r"https?://|javascript:|<[^>]*>|"
+    r"\b(?:prompt|assistant|curl|delete|password|execute|instructions|send)\b",
     re.I,
 )
 
@@ -242,9 +257,7 @@ def decide(result, doc, findings, proposal, disagree=False, quality=CONFIG["qual
             }.get(f.code, "VALIDATION_" + f.severity.upper())
         )
     if proposal["status"] != "MATCHED_HIGH":
-        reasons.add(
-            "NO_MATCH" if proposal["status"] == "NO_MATCH" else "AMBIGUOUS_MATCH"
-        )
+        reasons.add("NO_MATCH" if proposal["status"] == "NO_MATCH" else "AMBIGUOUS_MATCH")
     return dict(
         version=CONFIG["version"],
         decision="REVIEW" if reasons else "PROPOSE",

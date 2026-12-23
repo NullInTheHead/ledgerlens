@@ -1,11 +1,11 @@
 """Loopback-only synthetic review console."""
 
-from contextlib import contextmanager
-from datetime import datetime, timezone
 import io
 import json
-from pathlib import Path
 import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
@@ -15,17 +15,15 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .pipeline import analyze, dataset, route
 from .extract import page_image
-from .models import Invoice, CONFIG
+from .models import CONFIG, Invoice
+from .pipeline import analyze, dataset, route
 from .synthetic import digest
 
 ROOT = Path(__file__).parent
 DB = Path("data/review.sqlite")
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
@@ -42,7 +40,8 @@ async def local_only(request: Request, call_next):
         return Response(status_code=413)
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'"
+        "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; "
+        "frame-ancestors 'none'"
     )
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -113,7 +112,11 @@ def index():
 def queue():
     with db() as con:
         rows = con.execute(
-            """SELECT d.*, (SELECT action FROM audit WHERE doc=d.id AND actor!='LedgerLens' ORDER BY id DESC LIMIT 1) AS outcome FROM documents d"""
+            """SELECT d.*, (
+                SELECT action FROM audit
+                WHERE doc=d.id AND actor!='LedgerLens'
+                ORDER BY id DESC LIMIT 1
+            ) AS outcome FROM documents d"""
         )
         out = []
         for row in rows:
@@ -197,9 +200,7 @@ def review(key: int, body: Action):
                 before | {k: v or None for k, v in body.edits.items()}
             ).model_dump(mode="json")
         except ValueError as exc:
-            raise HTTPException(
-                422, "Date must be ISO and amounts must be integer paise"
-            ) from exc
+            raise HTTPException(422, "Date must be ISO and amounts must be integer paise") from exc
         event(
             con,
             key,
@@ -218,10 +219,7 @@ def review(key: int, body: Action):
 @app.get("/audit/{key}")
 def audit(key: int):
     with db() as con:
-        return [
-            dict(r)
-            for r in con.execute("SELECT * FROM audit WHERE doc=? ORDER BY id", (key,))
-        ]
+        return [dict(r) for r in con.execute("SELECT * FROM audit WHERE doc=? ORDER BY id", (key,))]
 
 
 if __name__ == "__main__":

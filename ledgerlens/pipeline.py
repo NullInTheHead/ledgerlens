@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from .decide import match, validate, decide
+from .decide import decide, match, validate
 from .extract import extract, ingest
-from .models import Payment, Label, CONFIG
+from .models import CONFIG, Label, Payment
 from .synthetic import digest
 
 POLICIES = ["Review all", "Rules", "Local", "Fallback", "Consensus", "Quality gate"]
@@ -35,54 +35,48 @@ def dataset(split, root=Path("data"), allow_test=False):
 
 def analyze(paths, bank, cache=None):
     cases = []
-    for p in paths:
+    for path in paths:
         start = perf_counter()
-        doc = ingest(p.read_bytes(), cache)
+        doc = ingest(path.read_bytes(), cache)
         read_time = perf_counter() - start
-        case = dict(path=str(p), doc=doc, read_time=read_time)
+        case = dict(path=str(path), doc=doc, read_time=read_time)
         for backend in ["rules", "local"]:
             start = perf_counter()
             extraction = extract(doc, backend)
             case[backend] = dict(result=extraction, seconds=perf_counter() - start)
         cases.append(case)
     for backend in ["rules", "local"]:
-        invoices = [c[backend]["result"].invoice for c in cases]
-        for n, c in enumerate(cases):
+        invoices = [case[backend]["result"].invoice for case in cases]
+        for index, case in enumerate(cases):
             start = perf_counter()
-            r = c[backend]
-            proposal = match(invoices[n], bank, invoices)
-            findings = validate(r["result"], c["doc"], invoices[:n])
-            r.update(proposal=proposal, findings=findings)
-            r["seconds"] += perf_counter() - start
+            candidate = case[backend]
+            proposal = match(invoices[index], bank, invoices)
+            findings = validate(candidate["result"], case["doc"], invoices[:index])
+            candidate.update(proposal=proposal, findings=findings)
+            candidate["seconds"] += perf_counter() - start
     return cases
 
 
-def route(c, policy="Fallback", quality=CONFIG["quality"]):
+def route(case, policy="Fallback", quality=CONFIG["quality"]):
     if policy not in POLICIES:
         raise ValueError(policy)
 
     def decision(data, disagree=False, q=0):
-        return decide(
-            data["result"], c["doc"], data["findings"], data["proposal"], disagree, q
-        )
+        return decide(data["result"], case["doc"], data["findings"], data["proposal"], disagree, q)
 
-    rules, local = c["rules"], c["local"]
+    rules, local = case["rules"], case["local"]
     choice = local
-    seconds = c["read_time"]
-    if policy == "Rules" or (
-        policy == "Fallback" and decision(rules)["decision"] == "PROPOSE"
-    ):
+    seconds = case["read_time"]
+    if policy == "Rules" or (policy == "Fallback" and decision(rules)["decision"] == "PROPOSE"):
         choice = rules
     if (policy == "Fallback" and choice is local) or policy == "Consensus":
         seconds += rules["seconds"]
-    inconsistent = (
-        rules["result"].invoice.critical() != local["result"].invoice.critical()
-    )
-    d = decision(
+    inconsistent = rules["result"].invoice.critical() != local["result"].invoice.critical()
+    outcome = decision(
         choice,
         policy == "Consensus" and inconsistent,
         quality if policy == "Quality gate" else 0,
     )
     if policy == "Review all":
-        d.update(decision="REVIEW", reasons=["R_SHADOW"])
-    return {**choice, **d, "policy": policy, "seconds": seconds + choice["seconds"]}
+        outcome.update(decision="REVIEW", reasons=["R_SHADOW"])
+    return {**choice, **outcome, "policy": policy, "seconds": seconds + choice["seconds"]}

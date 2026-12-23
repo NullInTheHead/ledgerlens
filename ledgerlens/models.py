@@ -1,7 +1,8 @@
 import json
-from pathlib import Path
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
+
 from pydantic import BaseModel, Field
 
 CONFIG = json.loads(Path(__file__).with_name("policy.json").read_text())

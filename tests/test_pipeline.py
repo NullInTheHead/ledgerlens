@@ -1,11 +1,12 @@
 import random
 from datetime import date
+
 import pytest
 
+from ledgerlens.decide import decide, match, validate
+from ledgerlens.extract import extract, ingest
 from ledgerlens.models import Payment
 from ledgerlens.synthetic import generate, render, scan
-from ledgerlens.extract import extract, ingest
-from ledgerlens.decide import decide, match, validate
 
 
 def sample(extra="", hidden=False):
@@ -80,9 +81,7 @@ def test_rules(n):
 )
 def test_injection(payload):
     r, d = sample(payload, True)
-    assert (
-        "R_INJECTION_SUSPECT" in decide(r, d, [], {"status": "MATCHED_HIGH"})["reasons"]
-    )
+    assert "R_INJECTION_SUSPECT" in decide(r, d, [], {"status": "MATCHED_HIGH"})["reasons"]
 
 
 def test_matches():
@@ -130,9 +129,7 @@ def test_planted(defect, expected):
     prior = generate(0, rng, "dev", [])
     inv = generate(6, rng, "dev", [SimpleNamespace(invoice=prior)], defect)
     doc = ingest(render(inv, 0))
-    assert f"V{expected:02}" in [
-        f.code for f in validate(extract(doc, "rules"), doc, [prior])
-    ]
+    assert f"V{expected:02}" in [f.code for f in validate(extract(doc, "rules"), doc, [prior])]
 
 
 @pytest.mark.parametrize(
@@ -145,3 +142,56 @@ def test_rounding_boundary(field, number):
     assert f"V{number:02}" not in [f.code for f in validate(r, d)]
     setattr(obj, field, getattr(obj, field) + 1)
     assert f"V{number:02}" in [f.code for f in validate(r, d)]
+
+
+def test_malformed_source_needs_review():
+    result, doc = sample()
+    result.sources["total"].quote = "Grand total: illegible"
+    findings = validate(result, doc)
+    assert any(f.code == "V16" for f in findings)
+    decision = decide(result, doc, findings, {"status": "MATCHED_HIGH"})
+    assert "R_UNGROUNDED_VALUE" in decision["reasons"]
+
+
+def test_group_with_reference_is_not_single_settlement():
+    result, _ = sample()
+    invoice = result.invoice
+    other = invoice.model_copy(update={"number": "INV-OTHER", "total": 12_300})
+    payment = Payment(
+        ref="BATCH",
+        day=invoice.issued,
+        paise=invoice.total + other.total,
+        narration=f"NEFT/{invoice.supplier}/{invoice.number}",
+    )
+    proposal = match(invoice, [payment], [invoice, other])
+    assert proposal["status"] == "AMBIGUOUS"
+    assert proposal["candidates"][0]["group"] == ["INV-OTHER"]
+
+
+@pytest.mark.parametrize("offset,direction", [(-1, "debit"), (91, "debit"), (10, "credit")])
+def test_bank_window_and_direction(offset, direction):
+    from datetime import timedelta
+
+    result, _ = sample()
+    invoice = result.invoice
+    payment = Payment(
+        ref="X",
+        day=invoice.issued + timedelta(days=offset),
+        paise=invoice.total,
+        narration=invoice.number,
+        direction=direction,
+    )
+    assert match(invoice, [payment])["status"] == "NO_MATCH"
+
+
+def test_unrelated_omissions_do_not_imply_duplicate():
+    result, doc = sample()
+    result.invoice.number = None
+    prior = result.invoice.model_copy(update={"issued": date(2026, 5, 12)})
+    assert "V12" not in [f.code for f in validate(result, doc, [prior])]
+
+
+def test_conflicting_total_forces_review():
+    result, doc = sample("Grand total: 99999.00")
+    assert "total" in result.conflicts
+    assert "R_MODEL_DISAGREE" in decide(result, doc, [], {"status": "MATCHED_HIGH"})["reasons"]

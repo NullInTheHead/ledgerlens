@@ -2,9 +2,11 @@
 
 [![tests](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml)
 
+[![container](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml)
+
 **Which invoices can safely skip manual review?** LedgerLens reads invoices on a laptop, checks their arithmetic and looks for matching debits. A reviewer can inspect the original evidence, correct values and leave a decision in an append-only audit trail. Every invoice and transaction in this project is synthetic. The software never pays or posts anything.
 
-On a frozen set of 100 synthetic invoices from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29–47%). No unsafe proposals were observed among those 38. The sample is small enough that a true error rate around **7.9%** remains plausible under the rule of three. Real-world accuracy and review time are unknown.
+On a frozen set of 100 synthetic invoices from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29%–47%). No unsafe proposals were observed among those 38. The sample is small enough that a true error rate around **7.9%** remains plausible under the rule of three. Real-world accuracy and review time are unknown.
 
 ![Synthetic invoice with the selected total highlighted, validation findings and bank evidence](docs/review.png)
 
@@ -26,7 +28,7 @@ python -m uvicorn ledgerlens.web:app --host 127.0.0.1 --port 8764
 Open [localhost:8764](http://127.0.0.1:8764/). The first launch can take time while it reads scanned samples. The seed command inserts the first 26 development invoices and preserves existing decisions. Try these examples.
 
 * Select **INV-2303**. Click Total to highlight OCR evidence on the skewed scan. Compare the read quality with the failed table checks.
-* Search **INV-2314**. Filter for duplicate suspects and compare the two records.
+* Search **INV-2314**. Compare the two records, then filter for duplicate suspects to isolate the later invoice.
 * Choose **Shadow** to include proposed acceptances. Search **INV-2301**, inspect the matched debit and approve the synthetic invoice. The **History** filter shows the recorded action. Alt+1 through Alt+4 select duplicate, escalate, reject and approve.
 * Add a locally generated PDF, JPEG or PNG from the development set, up to 6 MB. New uploads are scored individually against the demo statement. They lack the batch's cross-document checks.
 
@@ -34,22 +36,33 @@ Use only trusted synthetic examples. Run on loopback. There is no authentication
 
 ## How a decision is made
 
-1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each extracted field retains a page, bounding box and source quote.
+1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each parsed header and total retains a page, bounding box and source quote.
 2. **Assign labels** with exact development headers or a character TF-IDF nearest-neighbour classifier. Parse amounts as integer paise. Keep absent fields null. The classifier only learns header vocabulary. Table parsing is deterministic.
 3. **Validate** against seventeen checks, including duplicate suspicion, per-line arithmetic, totals, supplier identifier format and support in the source. The rate list, state subset, date and tolerances in [policy.json](ledgerlens/policy.json) are simulation parameters.
 4. **Match** against debits within 90 days. Show contributions from amount, reference, supplier and timing. Exact amounts alone cannot pass. Ambiguous, partial and grouped payments go to review.
 5. **Route** to proposed acceptance or review. The UI uses the quality gate. SQLite stores the initial evidence and append-only review actions. Corrected values are logged separately and do not rerun the policy.
 
+## Verify the results
+
+Run the same checks as CI. The report checker rebuilds the two Markdown tables, SVG figures, confidence intervals, paired differences and headline figures from saved per-document predictions. It never opens the frozen test invoices or runs OCR.
+
+```sh
+python -m pip install ruff==0.17.8
+ruff check .
+ruff format --check .
+python -m pytest
+python -m ledgerlens.check_reports
+```
+
 ## Reproduce the experiments
 
 ```sh
-python -m pytest -q
 python -m ledgerlens.evaluate
 ```
 
 The generator recreates 120 development and 100 test examples. It checks the bytes of documents, labels and statements against committed manifests. PDF rendering and JPEG encoding may differ between library versions or platforms. Investigate a manifest mismatch before evaluating.
 
-To replicate the frozen evaluation, run `python -m ledgerlens.evaluate --split test --allow-test`. This deliberately appends a line to [the test log](docs/test-runs.log). A run folder contains config and commit metadata, per-document predictions, timing, intervals, paired comparisons and a figure. Use development data for tuning.
+The [frozen evaluation](reports/test/20261223T141426Z/run.json) used commit `7759e9d`. Current code also routes grouped transactions with explicit invoice references to review and handles missing duplicate identifiers more conservatively. To replicate the original experiment use a separate checkout at that commit and run `python -m ledgerlens.evaluate --split test --allow-test`. This deliberately appends a line to [the test log](docs/test-runs.log). A run folder contains config and commit metadata, per-document error flags and routing decisions, timing, intervals, paired comparisons and a figure. Use development data for tuning.
 
 The MIT license applies to the code in this repository. Third-party dependencies and model weights retain their own licenses.
 
@@ -64,4 +77,4 @@ docker run --rm --name ledgerlens-demo -p 127.0.0.1:8764:8764 ledgerlens:demo
 
 Visit [the loopback review desk](http://127.0.0.1:8764/). The process listens on the container interface to allow Docker port forwarding. Keep the host mapping bound to 127.0.0.1. The container has no public authentication layer. Closing the process removes the container, including any reviews entered during that session. The native Python option preserves the local database.
 
-The development Mac had no Docker installation. The [container smoke test](.github/workflows/container.yml) checks the Linux image on GitHub Actions. An ARM image build on macOS has not been tested.
+The [container smoke test](.github/workflows/container.yml) builds a Linux image on GitHub Actions, waits for a healthy service and checks all 26 inbox records. The development Mac had no Docker installation, so the ARM image remains untested.

@@ -1,6 +1,6 @@
 # Why an exact-label parser failed after a layout change
 
-On the development split, both extractors proposed 44 of 120 invoices. On the frozen test split, the exact-label rules proposed none. All 100 invoice numbers and totals failed because the two new formats renamed those headers. Requiring agreement with the rules therefore also stopped every proposal.
+These findings describe the recorded [frozen run](../reports/test/20261223T141426Z/run.json). On the development split, both extractors proposed 44 of 120 invoices. On the frozen test split, the exact-label rules proposed none. All 100 invoice numbers and totals failed because the two new formats renamed those headers. Requiring agreement with the rules therefore also stopped every proposal.
 
 The local extractor fits a nearest-neighbour index over normalized label strings from clean development templates. It compares character n-grams of length 2 through 4 using cosine distance. This handles shared fragments such as “Invoice” in “Invoice ref” and “Invoice number”. The labels come from template definitions. This is a controlled vocabulary-shift experiment, and the test layouts were authored by the same generator.
 
@@ -22,7 +22,7 @@ For proposals, the combined error definition includes an incorrect consequential
 * **Settlement drove most exceptions.** The local route triggered 34 ambiguous-match and 11 no-match reasons. Reasons can co-occur. It found 55 correct high-confidence links among 97 invoices with links and no incorrect high-confidence links. Recall was 56.7%. Missing a link still counts against settlement accuracy even when review was the intended action.
 * **Read quality missed table failures.** The classifier missed one supplier GSTIN and no other consequential scalar fields in the generated sample. Five of ten scanned invoices were proposed. Five scans and 57 text PDFs went to review. A high OCR score does not guarantee complete rows.
 * **Validation traded recall for review.** At least one finding occurred on 23/23 planted defects and 5/77 clean documents. This is document-level detection. A finding can be unrelated to the planted defect. Separate unit tests check all ten defect codes against their expected rule.
-* **Latency was uneven.** The local route's median was 14.1 ms with a 3.35 s p95 on a shared Apple M3 laptop. The timing includes document ingestion and the selected extraction and matching stages. Startup, caching and concurrent load affect these numbers. There was no metered model usage.
+* **Latency was uneven.** The local route's median was 14.1 ms with a 3.35 s p95 on a shared Apple M3 laptop. The timing adds document ingestion to the measured extraction, validation and matching stages selected for each route. Both extractors actually ran in the shared evaluation harness. The review-all row includes local preprocessing and excludes reviewer time. Startup, caching and concurrent load affect these numbers. There was no metered model usage.
 
 ## Scope
 

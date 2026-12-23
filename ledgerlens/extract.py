@@ -16,7 +16,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neighbors import KNeighborsClassifier
 
 from .models import Invoice, Item
-from .synthetic import LABELS, ALIASES, digest
+from .synthetic import ALIASES, LABELS, digest
 
 
 class Span(BaseModel):
@@ -58,13 +58,9 @@ def ocr(image, page):
     if not result.txts:
         return []
     spans = []
-    for text, box, score in zip(result.txts, result.boxes, result.scores):
+    for text, box, score in zip(result.txts, result.boxes, result.scores, strict=True):
         points = box / np.array(image.size)
-        spans.append(
-            Span(
-                page=page, box=[*points.min(0), *points.max(0)], quote=text, score=score
-            )
-        )
+        spans.append(Span(page=page, box=[*points.min(0), *points.max(0)], quote=text, score=score))
     # OCR sees separate table cells. Join cells of item rows, but keep header columns separate.
     joined = []
     for anchor in [s for s in spans if s.quote.strip().lower() == "item"]:
@@ -155,26 +151,18 @@ def norm(label):
 
 
 # Header supervision comes only from the three development layouts.
-DEV = {
-    norm(label): field
-    for alias in ALIASES[:3]
-    for field, label in (LABELS | alias).items()
-}
+DEV = {norm(label): field for alias in ALIASES[:3] for field, label in (LABELS | alias).items()}
 
 
 @functools.cache
 def train():
-    from collections import Counter
     import json
+    from collections import Counter
 
     counts = Counter()
     for path in Path("data/dev").glob("*.json"):
         record = json.loads(path.read_text())
-        if (
-            record["defect"] is None
-            and record["degradation"] == "clean"
-            and record["layout"] < 3
-        ):
+        if record["defect"] is None and record["degradation"] == "clean" and record["layout"] < 3:
             counts.update(
                 (norm(label), field)
                 for field, label in (LABELS | ALIASES[record["layout"]]).items()
@@ -182,7 +170,7 @@ def train():
             )
     if not counts:
         raise ValueError("Generate the development set first")
-    keys, values = zip(*counts)
+    keys, values = zip(*counts, strict=True)
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4))
     model = KNeighborsClassifier(n_neighbors=1, metric="cosine").fit(
         vec.fit_transform(keys), values

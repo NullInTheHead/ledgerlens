@@ -1,16 +1,16 @@
 """Deterministic fixtures. Ground truth is written separately from each document."""
 
 import csv
+import hashlib
 import io
 import json
 import random
-import hashlib
 from datetime import date, timedelta
 from pathlib import Path
 
 import pymupdf as pdf
-from PIL import Image, ImageFilter
 from num2words import num2words
+from PIL import Image, ImageFilter
 
 from .models import CONFIG, Invoice, Item, Label, Payment, check_digit, money, tax
 
@@ -125,9 +125,7 @@ def generate(i, rng, split, history, defect=None):
         igst=taxes - gst,
         rounding=total - base - taxes,
         total=total,
-        words=num2words(total // 100, lang="en_IN")
-        if i % 3 or defect == "D09"
-        else None,
+        words=num2words(total // 100, lang="en_IN") if i % 3 or defect == "D09" else None,
     )
     if defect == "D01":
         inv.total += 320
@@ -204,12 +202,14 @@ def render(inv, layout, extra="", hidden=False):
         )
         for item in inv.items[start : start + 12]:
             y += 19
-            row = f"Item   {item.description:<13} {item.hsn}    {item.qty:<3}   {money(item.price):<8} {money(item.discount):<10}  {money(item.taxable):<10}  {item.rate}"
+            row = (
+                f"Item   {item.description:<13} {item.hsn}    {item.qty:<3}   "
+                f"{money(item.price):<8} {money(item.discount):<10}  "
+                f"{money(item.taxable):<10}  {item.rate}"
+            )
             page.insert_text((36, y), row, fontsize=10, fontname="cour")
             if layout == 2:
-                page.draw_rect(
-                    (32, y - 14, 497, y + 5), color=(0.8, 0.8, 0.8), width=0.5
-                )
+                page.draw_rect((32, y - 14, 497, y + 5), color=(0.8, 0.8, 0.8), width=0.5)
         if start + 12 >= len(inv.items):
             y += 32
             page.draw_line((35, y - 16), (495, y - 16), color=color)
@@ -241,9 +241,7 @@ def render(inv, layout, extra="", hidden=False):
 
 
 def scan(blob, kind):
-    pix = pdf.open(stream=blob, filetype="pdf")[0].get_pixmap(
-        matrix=pdf.Matrix(1.9, 1.9)
-    )
+    pix = pdf.open(stream=blob, filetype="pdf")[0].get_pixmap(matrix=pdf.Matrix(1.9, 1.9))
     im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     if kind == "blur":
         im = im.filter(ImageFilter.GaussianBlur(1.1))
@@ -273,9 +271,7 @@ def build(split, root=Path("data"), n=None):
             if i % 10 == 3 and len(inv.items) <= 12
             else "clean"
         )
-        relation = rng.choice(
-            ["single"] * 10 + ["missing", "partial", "tds", "late", "ambiguous"]
-        )
+        relation = rng.choice(["single"] * 10 + ["missing", "partial", "tds", "late", "ambiguous"])
         lab = Label(
             invoice=inv,
             layout=layout,
@@ -290,9 +286,7 @@ def build(split, root=Path("data"), n=None):
                 relation, inv.total
             )
             mode = rng.choice(["UPI", "NEFT", "IMPS", "RTGS", "CHEQUE"])
-            day = inv.issued + timedelta(
-                days=112 if relation == "late" else rng.randint(1, 55)
-            )
+            day = inv.issued + timedelta(days=112 if relation == "late" else rng.randint(1, 55))
             name = inv.supplier[:7] if i % 7 == 0 else inv.supplier
             note = f"{mode}/{name}/" + ("" if i % 5 == 0 else inv.number)
             tx = Payment(ref=f"P{i:05}", day=day, paise=amount, narration=note)

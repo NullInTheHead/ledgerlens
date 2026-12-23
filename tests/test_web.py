@@ -1,12 +1,13 @@
-from datetime import datetime, timezone, timedelta
-import sqlite3
 import random
+import sqlite3
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
+
 from ledgerlens import web
-from ledgerlens.synthetic import render, generate, build
 from ledgerlens.pipeline import analyze
+from ledgerlens.synthetic import build, generate, render
 
 
 @pytest.fixture
@@ -42,10 +43,30 @@ def test_review(api):
 
 
 def test_origin_and_type(api):
-    assert (
-        api.post("/upload", files={"file": ("test.txt", b"hello")}).status_code == 415
+    assert api.post("/upload", files={"file": ("test.txt", b"hello")}).status_code == 415
+    assert api.post("/upload", headers={"origin": "https://example.com"}).status_code == 403
+
+
+def test_document_change_is_detected(api):
+    from pathlib import Path
+
+    Path("demo.pdf").write_bytes(b"different data")
+    assert api.get("/image/1/0").status_code == 409
+    assert api.get("/image/1/8").status_code == 404
+
+
+@pytest.mark.parametrize("edits", [{"items": "[]"}, {"issued": "2026-13-01"}, {"total": "10.05"}])
+def test_malformed_corrections_do_not_append_a_review(api, edits):
+    action = dict(
+        actor="Reviewer",
+        action="Approved",
+        opened=datetime.now(timezone.utc).isoformat(),
+        edits=edits,
     )
-    assert (
-        api.post("/upload", headers={"origin": "https://example.com"}).status_code
-        == 403
-    )
+    assert api.post("/review/1", json=action).status_code == 422
+    assert len(api.get("/audit/1").json()) == 1
+
+
+def test_corrupt_pdf_does_not_enter_queue(api):
+    assert api.post("/upload", files={"file": ("corrupt.pdf", b"%PDF invalid")}).status_code == 422
+    assert len(api.get("/queue").json()) == 1
