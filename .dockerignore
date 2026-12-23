@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!ledgerlens/
+!ledgerlens/**
+!docs/
+!docs/dev.json
+!docs/test.json
+**/__pycache__/
+**/*.pyc

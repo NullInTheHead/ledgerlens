@@ -1,0 +1,28 @@
+name: container
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/container.yml
+      - ledgerlens/**
+      - requirements.txt
+      - docs/dev.json
+      - docs/test.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ledgerlens:demo .
+      - name: Check the synthetic inbox over loopback
+        run: |
+          docker run -d --name demo -p 127.0.0.1:8764:8764 ledgerlens:demo
+          trap 'docker logs demo; docker rm -f demo' EXIT
+          curl -fsS --retry 12 --retry-delay 3 --retry-connrefused http://127.0.0.1:8764/queue \
+            | python -c "import json, sys; assert len(json.load(sys.stdin)) == 26"

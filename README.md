@@ -52,3 +52,16 @@ The generator recreates 120 development and 100 test examples. It checks the byt
 To replicate the frozen evaluation, run `python -m ledgerlens.evaluate --split test --allow-test`. This deliberately appends a line to [the test log](docs/test-runs.log). A run folder contains config and commit metadata, per-document predictions, timing, intervals, paired comparisons and a figure. Use development data for tuning.
 
 The MIT license applies to the code in this repository. Third-party dependencies and model weights retain their own licenses.
+
+## Run locally with Docker
+
+Docker needs network access while building the image to install dependencies. Only application code, pinned requirements and fixture manifests enter the build. The build regenerates synthetic examples and seeds the demo as an unprivileged user. Do not mount personal documents into this container.
+
+```sh
+docker build -t ledgerlens:demo .
+docker run --rm --name ledgerlens-demo -p 127.0.0.1:8764:8764 ledgerlens:demo
+```
+
+Visit [the loopback review desk](http://127.0.0.1:8764/). The process listens on the container interface to allow Docker port forwarding. Keep the host mapping bound to 127.0.0.1. The container has no public authentication layer. Closing the process removes the container, including any reviews entered during that session. The native Python option preserves the local database.
+
+The development Mac had no Docker installation. The [container smoke test](.github/workflows/container.yml) checks the Linux image on GitHub Actions. An ARM image build on macOS has not been tested.
