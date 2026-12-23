@@ -1,0 +1,54 @@
+# LedgerLens
+
+[![tests](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml)
+
+**Which invoices can safely skip manual review?** LedgerLens reads invoices on a laptop, checks their arithmetic and looks for matching debits. A reviewer can inspect the original evidence, correct values and leave a decision in an append-only audit trail. Every invoice and transaction in this project is synthetic. The software never pays or posts anything.
+
+On a frozen set of 100 synthetic invoices from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29–47%). No unsafe proposals were observed among those 38. The sample is small enough that a true error rate around **7.9%** remains plausible under the rule of three. Real-world accuracy and review time are unknown.
+
+![Synthetic invoice with the selected total highlighted, validation findings and bank evidence](docs/review.png)
+
+[Three-minute captioned walkthrough](docs/demo.mp4) · [Analysis](docs/results.md) · [Protocol](docs/protocol.md) · [Development report](reports/dev/20261223T141215Z/report.md) · [Frozen test report](reports/test/20261223T141426Z/report.md)
+
+## Run the review desk
+
+Tested on macOS with Python 3.13. Install the dependencies once. Local processing uses the ONNX models packaged with RapidOCR. No API key is required.
+
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m ledgerlens.synthetic
+python -m ledgerlens.web
+python -m uvicorn ledgerlens.web:app --host 127.0.0.1 --port 8764
+```
+
+Open [localhost:8764](http://127.0.0.1:8764/). The first launch can take time while it reads scanned samples. The seed command inserts the first 26 development invoices and preserves existing decisions. Try these examples.
+
+* Select **INV-2303**. Click Total to highlight OCR evidence on the skewed scan. Compare the read quality with the failed table checks.
+* Search **INV-2314**. Filter for duplicate suspects and compare the two records.
+* Choose **Shadow** to include proposed acceptances. Search **INV-2301**, inspect the matched debit and approve the synthetic invoice. The **History** filter shows the recorded action. Alt+1 through Alt+4 select duplicate, escalate, reject and approve.
+* Add a locally generated PDF, JPEG or PNG from the development set, up to 6 MB. New uploads are scored individually against the demo statement. They lack the batch's cross-document checks.
+
+Use only trusted synthetic examples. Run on loopback. There is no authentication, encryption or production sandbox. Inputs, cached OCR and reviewer edits remain in the ignored local data directory. The application displays a simulation of accounting checks. It cannot authenticate suppliers, assess tax compliance or certify that a payment settled an invoice.
+
+## How a decision is made
+
+1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each extracted field retains a page, bounding box and source quote.
+2. **Assign labels** with exact development headers or a character TF-IDF nearest-neighbour classifier. Parse amounts as integer paise. Keep absent fields null. The classifier only learns header vocabulary. Table parsing is deterministic.
+3. **Validate** against seventeen checks, including duplicate suspicion, per-line arithmetic, totals, supplier identifier format and support in the source. The rate list, state subset, date and tolerances in [policy.json](ledgerlens/policy.json) are simulation parameters.
+4. **Match** against debits within 90 days. Show contributions from amount, reference, supplier and timing. Exact amounts alone cannot pass. Ambiguous, partial and grouped payments go to review.
+5. **Route** to proposed acceptance or review. The UI uses the quality gate. SQLite stores the initial evidence and append-only review actions. Corrected values are logged separately and do not rerun the policy.
+
+## Reproduce the experiments
+
+```sh
+python -m pytest -q
+python -m ledgerlens.evaluate
+```
+
+The generator recreates 120 development and 100 test examples. It checks the bytes of documents, labels and statements against committed manifests. PDF rendering and JPEG encoding may differ between library versions or platforms. Investigate a manifest mismatch before evaluating.
+
+To replicate the frozen evaluation, run `python -m ledgerlens.evaluate --split test --allow-test`. This deliberately appends a line to [the test log](docs/test-runs.log). A run folder contains config and commit metadata, per-document predictions, timing, intervals, paired comparisons and a figure. Use development data for tuning.
+
+The MIT license applies to the code in this repository. Third-party dependencies and model weights retain their own licenses.
