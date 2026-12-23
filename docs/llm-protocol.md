@@ -27,3 +27,15 @@ Completed requests, including failures, are cached under `data/llm/<fingerprint>
 Run `python -m ledgerlens.llm_report --predictions PATH` on the completed predictions file reported by the runner. It checks the fingerprint and example order before comparing references to the generated gold positions. The scorer reports field counts, exact-document counts, proposed acceptances, unsafe proposals and two-sided Wilson intervals for document proportions. The intervals assume independent documents and cannot capture uncertainty about layout selection. Each condition has only four observations. Request timing excludes startup, lock contention and model loading.
 
 The model is intentionally restricted to a tiny, already available checkpoint. This measures one quantization, one prompt and one synthetic layout family. It is neither an OCR comparison nor a selection trial between generative models. The fallback reuses the same recorded model answers. Its call count is counterfactual. No human workload or savings were measured.
+
+## Recorded run
+
+[The published answers](../reports/llm/predictions.json) were generated on Apple M3 using the llama.cpp binary packaged with Ollama 0.33.3 and the existing Gemma 3 1B Q4_K_M weights. The runner verifies the exact blob using the SHA-256 digest in [llm_runtime.py](../ledgerlens/llm_runtime.py). Commit `12c1c65` fixed the examples, model, decoding, prompt and policy before inference. The 20-example experiment used a single model, a single prompt and one generation per document. Other tasks shared the laptop during inference, so the request timings should not be treated as isolated hardware benchmarks.
+
+Run `python -m ledgerlens.llm_report --check` to regenerate and compare the Markdown report in memory. This command uses the recorded model output without starting the server.
+
+## Interpretation
+
+Gemma selected 23 of the 120 expected positions. The model reused one line for multiple fields in 19 responses. On S14 the schema allowed integers up to nine because some excerpts have nine lines, but the model selected line nine from an excerpt with only five lines. The output parser rejected this answer. The model generated valid JSON throughout. That did not ensure accurate evidence.
+
+The exact parser retained all six correct positions in 16 of the 20 excerpts. Four of those documents omitted a field and four had a faulty total. The validator correctly requested review even though the extraction matched the printed text. Fallback replaced those correct extractions with uncertain model output and proposed no additional documents. The review desk therefore continues to use the earlier, separately evaluated header classifier. This experiment provides no evidence about larger models or alternative prompts.

@@ -20,3 +20,5 @@ jobs:
         run: python -m pytest
       - name: Verify published results against per-document predictions
         run: python -m ledgerlens.check_reports
+      - name: Recompute local model report from saved answers
+        run: python -m ledgerlens.llm_report --check

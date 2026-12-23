@@ -100,3 +100,52 @@ def test_truncated_response_is_not_scored_as_a_valid_answer():
         return {"content": json.dumps(item.truth), "truncated": True}
 
     assert infer(item, deliberately_truncated)["raw"] == ""
+
+
+def test_runtime_is_local_bounded_and_closed_if_inference_raises(monkeypatch, tmp_path):
+    from ledgerlens import llm_runtime as runtime
+
+    class FakeProcess:
+        closed = False
+
+        def poll(self):
+            return None if not self.closed else 0
+
+        def terminate(self):
+            self.closed = True
+
+        def wait(self, timeout):
+            assert self.closed and timeout == 5
+
+    process = FakeProcess()
+    sessions = []
+
+    def launch(args, **kwargs):
+        for flag, expected in {
+            "--device": "none",
+            "--gpu-layers": "0",
+            "--threads": "1",
+            "--threads-batch": "1",
+            "--ctx-size": "512",
+            "--host": "127.0.0.1",
+        }.items():
+            assert args[args.index(flag) + 1] == expected
+        sessions.append(args[args.index("--api-key") + 1])
+        return process
+
+    def offline(port, path, payload=None, *, key, timeout=90):
+        assert key and key == sessions[0]
+        if path == "/health":
+            return {"status": "ok"}
+        assert path == "/completion"
+        assert payload["n_predict"] == 80
+        raise TimeoutError("test timeout")
+
+    monkeypatch.setattr(runtime.subprocess, "Popen", launch)
+    monkeypatch.setattr(runtime, "request", offline)
+    with (
+        pytest.raises(TimeoutError),
+        runtime.runtime(tmp_path / "server", tmp_path / "weights", tmp_path / "log") as generate,
+    ):
+        generate("synthetic", SCHEMA)
+    assert process.closed

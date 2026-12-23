@@ -52,6 +52,7 @@ ruff check .
 ruff format --check .
 python -m pytest
 python -m ledgerlens.check_reports
+python -m ledgerlens.llm_report --check
 ```
 
 ## Reproduce the experiments
@@ -69,6 +70,8 @@ The MIT license applies to the code in this repository. Third-party dependencies
 ## Optional local language model experiment
 
 The [Gemma 3 1B challenge](docs/llm-protocol.md) tests extraction of six source positions from 20 new synthetic invoice excerpts. It compares an exact-label parser, a local model and a rules-first fallback. Each field must point to evidence, and inconsistent amounts force review. This is separate from the 100-document estimate above. The web console never sends uploads to an LLM.
+
+[The offline experiment](reports/llm/report.md) found no gain from the model. The exact parser recovered 96 of 120 positions, Gemma recovered 23, and the fallback recovered 65. Both exact labels and fallback proposed eight excerpts. Nineteen model responses assigned the same source line to multiple fields. One pointed past the end of the excerpt. This finding applies to this prompt, model and stress set.
 
 Use a local llama.cpp server binary and the pinned GGUF weights. No cloud account or metered API is involved. The runner handles startup and teardown, uses one CPU thread, and checkpoints each response under `data/llm/`.
 

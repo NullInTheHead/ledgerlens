@@ -87,6 +87,7 @@ def markdown(saved: dict) -> str:
         lines.append(f"| {kind} | " + " | ".join(f"{n}/{len(subset)}" for n in counts) + " |")
     misses = Counter(k for _, out in results for k in out["gemma"]["errors"])
     invalid = sum("invalid_output" in out["gemma"]["review"] for _, out in results)
+    reused = sum("reused_line" in out["gemma"]["review"] for _, out in results)
     calls = sum(bool(out["rules"]["review"]) for _, out in results)
     errors = sum(bool(row["error"]) for row in saved["rows"])
     times = [row["seconds"] for row in saved["rows"]]
@@ -101,8 +102,9 @@ def markdown(saved: dict) -> str:
             "|---|---:|",
             *(f"| {k} | {misses[k]}/20 |" for k in LABELS),
             "",
-            f"The runtime reported {errors} failed calls. The scorer counted {invalid} "
-            "invalid outputs including those failures. Every invalid response went to review.",
+            f"The runtime reported {errors} failed calls. Of 20 responses, {invalid} failed "
+            f"the output contract and {reused} reused a source line across fields. "
+            "Both conditions trigger review.",
             "",
             "## Cost and scope",
             "",
