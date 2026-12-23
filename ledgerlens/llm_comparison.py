@@ -90,7 +90,11 @@ def comparison(gemma: dict, qwen: dict) -> str:
     lines.extend(
         [
             "",
-            "Failed calls are included among invalid responses. Request time excludes loading "
+            "The invalid count includes failed calls and pointers outside the source. "
+            "The reused-line count only includes responses that pass that initial parsing "
+            "step. Other responses can fail a date, identifier or arithmetic check.",
+            "",
+            "Request time excludes loading "
             "and resource waits. Both runs shared a laptop with other jobs. The same single CPU "
             "thread limit applied to both models. No private invoices or cloud API were used.",
             "",

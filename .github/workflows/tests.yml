@@ -22,3 +22,5 @@ jobs:
         run: python -m ledgerlens.check_reports
       - name: Recompute local model report from saved answers
         run: python -m ledgerlens.llm_report --check
+      - name: Verify Qwen and Gemma against the paired synthetic cases
+        run: python -m ledgerlens.llm_comparison --check

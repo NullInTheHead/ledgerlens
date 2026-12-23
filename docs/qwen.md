@@ -29,3 +29,11 @@ python -m ledgerlens.llm_comparison --predictions data/qwen/*/predictions.json
 The scorer verifies each model's own configuration fingerprint, checks that cases align, then recomputes all positions from the saved answers. A failed call stays in the denominator. A failure receives no credit for any field and always goes to review. Missing means that the field is absent from the source and zero is the correct pointer. A field-level success requires its exact reference position. A correct proposal requires all six positions and no planted source defect.
 
 Each invoice contributes six correlated fields. The report uses raw counts for fields and Wilson intervals at document level. The model-specific fallback replays the answer it would have requested only if rules failed. It cannot recover a proposal that passed the rules with a wrong field. Neither experimental model is connected to the review desk.
+
+## Findings
+
+[The paired report](../reports/qwen/report.md) shows a three-position difference between Qwen (26/120) and Gemma (23/120). Neither produced one completely correct six-field extraction or a proposal. This small difference cannot establish a general model preference. The exact-label baseline remained the strongest on this challenge at 96/120, although it missed all 24 renamed fields.
+
+All 20 Qwen requests returned. Three failed initial output validation. Eleven more reused a line for multiple fields, and the remaining six failed checks on field content. A fallback policy using Qwen lost correct positions on missing-field and bad-sum cases, since a failed consistency check triggered replacement of an otherwise accurate extraction. It added no proposed acceptances. The original [Gemma answers](../reports/llm/predictions.json) are unchanged.
+
+Run `python -m ledgerlens.llm_comparison --check` to rebuild the comparison from the two published sets of responses without downloading weights or starting a model.
