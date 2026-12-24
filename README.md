@@ -72,7 +72,9 @@ For a local walkthrough, run `python -m ledgerlens.preview` and choose a tempora
 
 Select **View trace** beside a supplier in the local desk. Switch from **Active work** to **Elapsed** to see where a batch spent time between processing stages. Use **Save JSON** for a redacted snapshot. The [trace guide](docs/tracing.md) explains timing boundaries, privacy and compatibility with existing records.
 
-The [optional MicroInfer reader](docs/microinfer.md) exercises local C++ inference, bounded retries and source checks on three synthetic development documents. It runs separately from the desk and never changes the published benchmarks.
+## Try a native model backend
+
+The [optional MicroInfer reader](docs/microinfer.md) runs Qwen2.5-0.5B-Instruct INT8 through a C++ process with timeouts, bounded retries and source checks. After three development examples exposed schema and repeated-header failures, the revised reader recovered both invoice number and date on [20 additional synthetic text PDFs](reports/microinfer/report.md). Exact-label rules also recovered all 20 pairs. The model added no coverage on these familiar headers. Every case still required review. This separate command cannot change desk decisions or earlier benchmark results.
 
 ## How a decision is made
 
@@ -102,6 +104,7 @@ python -m ledgerlens.gemini_report --check
 python -m ledgerlens.header_report --check
 python -m ledgerlens.public_report --check
 python -m ledgerlens.diagnostics --check
+python -m ledgerlens.native_report --check
 python -m ledgerlens.routing --check
 ```
 

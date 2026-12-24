@@ -1,0 +1,552 @@
+{
+  "backend": "MicroInfer Qwen2.5-0.5B-Instruct INT8",
+  "prompt_sha": "e5df881986ece5368015568cde45d83edbbe8e6e956a8f79a490f3b781cdfd1b",
+  "threads": 2,
+  "timeout": 45,
+  "deadline": 480,
+  "max_attempts": 22,
+  "attempts": 20,
+  "token_cap": 40,
+  "rows": [
+    {
+      "fixture": "004",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 12428,
+          "prompt_tokens": 72,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "005",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 9076,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "006",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5117,
+          "prompt_tokens": 73,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "007",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5465,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "008",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 6246,
+          "prompt_tokens": 70,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "009",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 8776,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "010",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 10261,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "011",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5701,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "012",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 6127,
+          "prompt_tokens": 72,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "014",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5224,
+          "prompt_tokens": 70,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "015",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5053,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "016",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5007,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "017",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 4897,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "018",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5758,
+          "prompt_tokens": 73,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "019",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 4860,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "020",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5274,
+          "prompt_tokens": 70,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "021",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 4880,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "022",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 4839,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "024",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5672,
+          "prompt_tokens": 72,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "025",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5836,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    }
+  ]
+}

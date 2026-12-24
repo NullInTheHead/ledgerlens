@@ -9,12 +9,13 @@ from ledgerlens.decide import decide, match, validate
 from ledgerlens.extract import Extraction, ingest
 from ledgerlens.microinfer import FIELDS, PROMPT, grounded
 from ledgerlens.models import Invoice, Label
+from ledgerlens.native_report import comparison
 from ledgerlens.synthetic import build, digest
 
 ROOT = Path("reports/microinfer")
 
 
-@pytest.mark.parametrize("name", ["first", "headers"])
+@pytest.mark.parametrize("name", ["first", "headers", "additional"])
 def test_native_evidence(name, tmp_path):
     saved = json.loads((ROOT / f"{name}.json").read_text())
     expected = json.loads(Path("docs/dev.json").read_text())
@@ -65,3 +66,8 @@ def test_native_evidence(name, tmp_path):
         policy = decide(result, doc, validate(result, doc), match(result.invoice, [], []))
         assert policy["decision"] == row["decision"] == "REVIEW"
         assert policy["reasons"] == row["reasons"]
+
+
+def test_native_report_rebuilds_from_development_data(tmp_path):
+    saved = json.loads((ROOT / "additional.json").read_text())
+    assert comparison(saved, tmp_path) == (ROOT / "report.md").read_text()
