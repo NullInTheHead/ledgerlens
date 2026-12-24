@@ -1,0 +1,92 @@
+{
+  "backend": "MicroInfer Qwen2.5-0.5B-Instruct INT8",
+  "prompt_sha": "e5df881986ece5368015568cde45d83edbbe8e6e956a8f79a490f3b781cdfd1b",
+  "threads": 2,
+  "timeout": 45,
+  "deadline": 120,
+  "max_attempts": 4,
+  "attempts": 3,
+  "token_cap": 40,
+  "rows": [
+    {
+      "fixture": "000",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 5845,
+          "prompt_tokens": 72,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "001",
+      "source_indices": {
+        "number": 2,
+        "issued": 3
+      },
+      "attempts": [
+        {
+          "status": "grounded",
+          "duration_ms": 13872,
+          "prompt_tokens": 71,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "grounded",
+      "correct": {
+        "number": true,
+        "issued": true
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR"
+      ]
+    },
+    {
+      "fixture": "002",
+      "source_indices": {},
+      "attempts": [
+        {
+          "status": "unsupported",
+          "duration_ms": 5786,
+          "prompt_tokens": 70,
+          "generated_tokens": 34,
+          "envelope": "json_fence"
+        }
+      ],
+      "status": "unsupported",
+      "correct": {
+        "number": false,
+        "issued": false
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_MODEL_DISAGREE",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR",
+        "R_VALIDATION_WARN"
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from time import monotonic
 
+THREADS = 2
 MAX_TOKENS = 40
 MAX_BYTES = 16_384
 MAX_PROMPT = 1_536
@@ -88,7 +89,7 @@ def generate(engine: Path, prompt: str, timeout: float) -> Reply:
         with subprocess.Popen(
             COMMAND,
             cwd=engine,
-            env={"THREADS": "1", "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"},
+            env={"THREADS": str(THREADS), "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"},
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
