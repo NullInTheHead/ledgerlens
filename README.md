@@ -70,7 +70,7 @@ For a local walkthrough, run `python -m ledgerlens.preview` and choose a tempora
 
 ## Inspect a document trace
 
-Select **View trace** beside a supplier in the local desk. Switch from **Active work** to **Elapsed** to see where a batch spent time between processing stages. Use **Save JSON** for a redacted snapshot. The [trace guide](docs/tracing.md) explains timing boundaries, privacy and compatibility with existing records.
+Select **View trace** beside a supplier in the local desk. Switch from **Active work** to **Elapsed** to see where a batch spent time between processing stages. Use **Save JSON** for a redacted snapshot or **Save OTLP** for an offline OpenTelemetry file with fresh identifiers. The [trace guide](docs/tracing.md) explains timing boundaries, privacy and compatibility with existing records.
 
 ## Try a native model backend
 
@@ -93,7 +93,7 @@ When two debits had the same amount, choosing the first could pick the wrong sup
 Run the same checks as CI. The report checker rebuilds the two Markdown tables, SVG figures, confidence intervals, paired differences and headline figures from saved per-document predictions. It never opens the frozen test invoices or runs OCR.
 
 ```sh
-python -m pip install ruff==0.17.8
+python -m pip install ruff==0.17.8 opentelemetry-proto==1.46.2
 ruff check .
 ruff format --check .
 python -m pytest

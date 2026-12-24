@@ -23,6 +23,23 @@ The desk uses local structured spans. There is no external collector or automati
 
 The ordinary review endpoints and SQLite database still contain full evidence. Use trusted synthetic fixtures on loopback only. A redacted trace does not provide authentication, encryption or anonymization of the desk itself.
 
+## Export a timing-only OpenTelemetry file
+
+Choose **Save OTLP** on a newly processed record in the standard local desk. This explicit download uses `GET /trace/{key}/otlp` and creates `ledgerlens-otlp.json`. No collector, SDK, environment credentials or external network connection are used. The read-only preview, public walkthrough and older records do not offer this export.
+
+The file contains a single [OTLP/JSON](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding) `ExportTraceServiceRequest`. A root processing span and eight internal child spans follow the [OpenTelemetry trace schema](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/trace/v1/trace.proto). Each download generates fresh IDs and ignores incoming trace headers, request metadata and stored identifiers. It exports a fixed service name and fixed operation names. It excludes invoice content, decision and match results, counts, reviewer activity, paths and absolute timestamps from the desk.
+
+The root ends at download time. The exporter preserves measured offsets and durations, converting microseconds to nanoseconds. The root attribute `ledgerlens.clock.rebased` marks this shift. Use these times to compare stage durations within one journey. They cannot establish when the invoice was processed or correlate it with another system. A distinctive timing pattern may still make two exports linkable. Keep downloads local.
+
+An incomplete, out-of-order or overlapping trace returns HTTP 409. For a local schema check, install the optional test dependency and run
+
+```sh
+python -m pip install opentelemetry-proto==1.46.2
+python -m pytest tests/test_otlp.py
+```
+
+CI checks ID lengths, hex encoding, numeric enum values, timestamp strings, parentage and privacy. The schema test converts only the validated hex IDs to the byte representation expected by the generic Protobuf JSON parser. It then parses and round-trips the official trace service message without a collector.
+
 ## Verification
 
 `python -m pytest tests/test_web.py tests/test_intake.py` covers ordered spans, unknown attributes, the legacy fallback, duplicate replay, batch imports and reviewer redaction. The container smoke test compares the trace before review and after replacing the container.

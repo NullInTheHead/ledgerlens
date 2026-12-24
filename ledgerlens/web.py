@@ -13,7 +13,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -21,6 +21,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .extract import Extraction, ingest, page_image
 from .ingestion import Rejection, desk_run, parse, prepared_case
 from .models import CONFIG, Invoice
+from .otlp import export_request
 from .pipeline import assess, dataset, route
 from .synthetic import LABELS, digest
 from .tracing import Journey, project
@@ -220,6 +221,17 @@ def journey(key: int):
             return project(json.loads(row["evidence"]), action)
         except (ValueError, TypeError, KeyError, OverflowError, AttributeError):
             raise HTTPException(409, "Trace unavailable for this record") from None
+
+
+@app.get("/trace/{key}/otlp")
+def download_otlp(key: int):
+    try:
+        payload = export_request(journey(key).trace)
+    except ValueError:
+        raise HTTPException(409, "A complete trace is required for OTLP export") from None
+    return JSONResponse(
+        payload, headers={"Content-Disposition": 'attachment; filename="ledgerlens-otlp.json"'}
+    )
 
 
 @app.get("/image/{key}/{page}")

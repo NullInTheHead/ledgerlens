@@ -305,7 +305,16 @@ function renderTrace(data, key, body){
   const link=node('a','Save JSON');
   link.href='/trace/'+key;
   link.download='ledgerlens-trace.json';
-  bottom.append(info,link);
+  const downloads=node('div','','trace-links');
+  downloads.append(link);
+  if(t && !readOnly){
+    const otlp=node('a','Save OTLP');
+    otlp.href='/trace/'+key+'/otlp';
+    otlp.download='ledgerlens-otlp.json';
+    otlp.title='OpenTelemetry JSON with fresh IDs and rebased times';
+    downloads.append(otlp);
+  }
+  bottom.append(info,downloads);
   body.append(bottom);
 }
 
