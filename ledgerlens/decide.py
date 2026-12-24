@@ -168,6 +168,33 @@ def _group(invoice: Invoice, peers, payment: Payment) -> list[str]:
     return []
 
 
+def _party_evidence(invoice: Invoice, narration: str) -> str:
+    """Read the simulation's [mode/]supplier[/reference] format conservatively.
+
+    A reference can identify an invoice but cannot explain a different named supplier.
+    Do not treat a suffix, a shared word or a short prefix as proof of identity.
+    """
+    fields = [" ".join(part.upper().split()) for part in narration.split("/")]
+    if fields[0] in {"UPI", "NEFT", "IMPS", "RTGS", "CHEQUE"}:
+        fields.pop(0)
+    reference = (invoice.number or "").strip().upper()
+    if reference and fields == [reference]:
+        return "reference_only"
+    if len(fields) == 2 and fields[1] in ("", reference):
+        fields.pop()
+    if len(fields) != 1 or not fields[0]:
+        return "unknown"
+    supplied = fields[0]
+    expected = " ".join(invoice.supplier.upper().split())
+    if not expected:
+        return "unknown"
+    if supplied == expected or (reference and supplied == f"{expected} {reference}"):
+        return "exact"
+    if expected.startswith(supplied) or supplied == "".join(w[0] for w in expected.split()):
+        return "shortened"
+    return "conflict"
+
+
 def match(invoice: Invoice, bank: list[Payment], peers=(), cfg=CONFIG) -> dict:
     """Return a proposal with feature contributions. A group always needs review."""
     candidates = []
@@ -177,7 +204,8 @@ def match(invoice: Invoice, bank: list[Payment], peers=(), cfg=CONFIG) -> dict:
             if payment.direction != "debit" or not 0 <= days <= cfg["match_window"]:
                 continue
             text = payment.narration.upper()
-            supplier = invoice.supplier.upper() in text
+            party = _party_evidence(invoice, text)
+            supplier = party == "exact"
             ref = bool(invoice.number and invoice.number.upper() in re.findall(r"[A-Z0-9-]+", text))
             exact = abs(payment.paise - invoice.total) <= cfg["tolerance"]
             adjusted = abs(payment.paise - invoice.total * 98 // 100) <= cfg["tolerance"]
@@ -200,6 +228,7 @@ def match(invoice: Invoice, bank: list[Payment], peers=(), cfg=CONFIG) -> dict:
                     days=days,
                     paise=payment.paise,
                     narration=payment.narration,
+                    party_evidence=party,
                     score=round(sum(parts.values()), 3),
                     parts=parts,
                     group=group,
@@ -217,8 +246,10 @@ def match(invoice: Invoice, bank: list[Payment], peers=(), cfg=CONFIG) -> dict:
             status = "AMBIGUOUS"
         elif top["partial"]:
             status = "PARTIAL"
-        elif top["score"] >= cfg["min_score"] and (
-            top["parts"]["reference"] or top["parts"]["supplier"]
+        elif (
+            top["party_evidence"] in {"exact", "reference_only"}
+            and top["score"] >= cfg["min_score"]
+            and (top["parts"]["reference"] or top["parts"]["supplier"])
         ):
             status = "MATCHED_HIGH"
         else:
