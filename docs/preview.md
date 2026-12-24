@@ -21,3 +21,7 @@ The launcher binds to IPv4 loopback and disables proxy forwarding and HTTP acces
 ## Verification
 
 `python -m pytest tests/test_preview.py` checks synthetic-only setup, unauthorized reads, credential failures, host checks, cross-site requests and denial of writes with and without a valid passphrase.
+
+The Linux CI job also runs `python tests/smoke_preview.py` against the real interactive command. The harness opens a pseudo-terminal and waits for the prompt with echo disabled. It generates a one-use passphrase in memory and sends it only through that terminal. It checks the loopback address, anonymous challenges, authenticated invoice, image and trace reads, and denial of uploads and reviews. A pre-existing dummy desk in the temporary workspace must remain unchanged. The harness stops the subprocess and removes the workspace. Stop any existing preview on port 8765 before running this check locally.
+
+This verifies the local application on a clean runner. It does not test a remote host, TLS termination or shared accounts.

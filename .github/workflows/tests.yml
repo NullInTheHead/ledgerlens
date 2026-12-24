@@ -18,6 +18,8 @@ jobs:
           ruff format --check .
       - name: Run unit and integration tests
         run: python -m pytest
+      - name: Check the authenticated preview over loopback
+        run: python tests/smoke_preview.py
       - name: Verify published results against per-document predictions
         run: python -m ledgerlens.check_reports
       - name: Recompute local model report from saved answers
