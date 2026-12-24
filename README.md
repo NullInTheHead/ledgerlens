@@ -18,7 +18,7 @@ Open **Skewed scan**, select **Total** and inspect the highlighted source. Check
 
 ## When does it ask for help?
 
-On a [frozen set of 100 synthetic invoices](reports/test/20261223T141426Z/report.md) from unseen suppliers and layouts, the classifier proposed **38 for acceptance** and routed **62 to review**. The 95% bootstrap interval for coverage was 29%–47%. No unsafe proposals were observed among those 38. The approximate upper risk bound is still 7.9% by the rule of three. Real-world accuracy and review time are unknown.
+On a [frozen set of 100 synthetic invoices](reports/test/20261223T141426Z/report.md) from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29%–47%) and routed **62 to review**. No unsafe proposals were observed among those 38. The rule of three gives an approximate upper risk bound of **7.9%**. Real-world accuracy and review time are unknown.
 
 In a [separate full-invoice study](reports/routing/report.md), the fallback policy escalated all 100 documents. Gemini alone and all four fallback policies proposed the same 21 invoices. Twelve hosted requests failed. Adding Qwen raised estimated mean processing time from 7.67 to 16.95 seconds. Different cohorts prevent a direct comparison with the 38 proposals above.
 
