@@ -74,3 +74,19 @@ records alone, and pauses on three consecutive HTTP 5xx responses. Repeating
 the command resumes at the next missing case. Review the service status or
 quota before doing so. The default 20-case command still stops at any HTTP
 rejection.
+
+### Offline replay
+
+Use `python -m ledgerlens.header_report --check` once the follow-up has
+been published. Each model's complete 80-case prediction file lives in
+`reports/headers/` under the model name (`gemini.json`, `gemma.json`,
+`qwen.json`). To rebuild, copy the corresponding completed
+`predictions.json` from its configuration-specific cache and run
+`python -m ledgerlens.header_report --write`. The checker rejects partial
+batches, duplicate IDs and changed fingerprints.
+
+For each completed local model, also replay a sequential policy. Keep a
+proposal if the six fields pass validation. Otherwise, use the cached
+Gemini result for that same case if available. This secondary analysis
+measures possible changes to the number of hosted requests without sending
+any additional data. A fallback can change field accuracy in either direction.

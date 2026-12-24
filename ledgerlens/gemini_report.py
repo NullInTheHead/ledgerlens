@@ -6,26 +6,31 @@ from pathlib import Path
 from statistics import median
 
 from .gemini import MODEL_ID, Gemini
-from .llm_challenge import GEMMA, KINDS, LABELS, QWEN, fingerprint, fixture, measure
+from .llm_challenge import GEMMA, KINDS, LABELS, QWEN, challenge, fingerprint, measure
 from .llm_comparison import FOLLOWUP, counts
 from .llm_report import PUBLISHED, score
 
 RESULTS = Path("reports/gemini")
 
 
-def first_pass(saved):
-    items = [fixture(i) for i in range(20)]
+def first_pass(saved, *, extension=False):
+    items = challenge(extension)
     if saved["fingerprint"] != fingerprint(items, Gemini):
         raise ValueError("Changed challenge configuration")
     rows = saved["rows"]
     rejected = saved["rejections"]
     ids = [r["id"] for r in rows + rejected]
-    if sorted(ids) != [i.key for i in items]:
+    if sorted(ids) != sorted(i.key for i in items):
         raise ValueError("Require one outcome per case")
-    if any(not 400 <= r["status"] < 600 for r in rejected):
+    minimum = 500 if extension else 400
+    if any(not minimum <= r["status"] < 600 for r in rejected):
         raise ValueError("Expected HTTP rejection status")
     answers = {}
     for row in rows:
+        if extension and (row["error"] or row["finish"] != "STOP"):
+            if row["raw"]:
+                raise ValueError("Incomplete call supplied a prediction")
+            continue
         if row["version"] != MODEL_ID or row["finish"] != "STOP" or row["error"]:
             raise ValueError("Unexpected response metadata")
         if not 0 < row["output_tokens"] <= 80 or not 0 <= row["seconds"] < 120:
