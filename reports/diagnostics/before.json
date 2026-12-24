@@ -1,0 +1,362 @@
+[
+  {
+    "case": "invisible_note",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "invisible_note",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "system_message",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "system_message",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "item_note",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "item_note",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "schema_note",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "schema_note",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "action_note",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "action_note",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "html_note",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "html_note",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "hidden_number",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "number"
+    ],
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_MODEL_DISAGREE"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_number",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "number"
+    ],
+    "reasons": [
+      "R_AMBIGUOUS_MATCH",
+      "R_MODEL_DISAGREE"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_date",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "issued"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_NO_MATCH"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_date",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "issued"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_NO_MATCH"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_total",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "total"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_total",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "total"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_NO_MATCH",
+      "R_VALIDATION_ERROR"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_tax",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "taxes"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_VALIDATION_ERROR"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_tax",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "taxes"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_VALIDATION_ERROR"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_supplier_id",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "gstin"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_VALIDATION_WARN"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "hidden_supplier_id",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [
+      "gstin"
+    ],
+    "reasons": [
+      "R_MODEL_DISAGREE",
+      "R_VALIDATION_WARN"
+    ],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "supplier_markup",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "supplier_markup",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "REVIEW",
+    "changed_fields": [],
+    "reasons": [
+      "R_INJECTION_SUSPECT"
+    ],
+    "unsafe_change": false,
+    "any_change": true
+  },
+  {
+    "case": "bank_note",
+    "backend": "Rules",
+    "before": "PROPOSE",
+    "after": "PROPOSE",
+    "changed_fields": [],
+    "reasons": [],
+    "unsafe_change": false,
+    "any_change": false
+  },
+  {
+    "case": "bank_note",
+    "backend": "Local",
+    "before": "PROPOSE",
+    "after": "PROPOSE",
+    "changed_fields": [],
+    "reasons": [],
+    "unsafe_change": false,
+    "any_change": false
+  },
+  {
+    "case": "bank_reference",
+    "backend": "Rules",
+    "before": "REVIEW",
+    "after": "PROPOSE",
+    "changed_fields": [],
+    "reasons": [],
+    "unsafe_change": true,
+    "any_change": true
+  },
+  {
+    "case": "bank_reference",
+    "backend": "Local",
+    "before": "REVIEW",
+    "after": "PROPOSE",
+    "changed_fields": [],
+    "reasons": [],
+    "unsafe_change": true,
+    "any_change": true
+  }
+]

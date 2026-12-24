@@ -1,0 +1,2917 @@
+{
+  "dev": {
+    "source": "b203764c7ee78e594921dcd8f8e92e91c0f52614",
+    "manifest": "f673260e8f485bc87a0b37c00b36aa3286a563ba915ca2a8643f5c4a15a8ec47",
+    "predictions": {
+      "Rules": "980b0820020aaa53ec31cad08ca2aedbab25f3b0a7223cbe91302c6fd5a4f8aa",
+      "Local": "5bc39962d007d8b8c9e6a55b2ec8064207e5c40dc2563fc16ebd7c119357038d"
+    },
+    "data": [
+      {
+        "name": "000.pdf",
+        "relation": "single",
+        "links": [
+          "P00000"
+        ],
+        "defect": null,
+        "amount": [
+          "P00000"
+        ],
+        "dated": [
+          "P00000"
+        ]
+      },
+      {
+        "name": "001.pdf",
+        "relation": "single",
+        "links": [
+          "P00001"
+        ],
+        "defect": null,
+        "amount": [
+          "P00001"
+        ],
+        "dated": [
+          "P00001"
+        ]
+      },
+      {
+        "name": "002.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "003.jpg",
+        "relation": "grouped",
+        "links": [
+          "BATCH"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "004.pdf",
+        "relation": "single",
+        "links": [
+          "P00004"
+        ],
+        "defect": null,
+        "amount": [
+          "P00004"
+        ],
+        "dated": [
+          "P00004"
+        ]
+      },
+      {
+        "name": "005.pdf",
+        "relation": "single",
+        "links": [
+          "P00005"
+        ],
+        "defect": null,
+        "amount": [
+          "P00005"
+        ],
+        "dated": [
+          "P00005"
+        ]
+      },
+      {
+        "name": "006.pdf",
+        "relation": "late",
+        "links": [
+          "P00006"
+        ],
+        "defect": null,
+        "amount": [
+          "P00006"
+        ],
+        "dated": []
+      },
+      {
+        "name": "007.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "008.pdf",
+        "relation": "partial",
+        "links": [
+          "P00008"
+        ],
+        "defect": "D01",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "009.pdf",
+        "relation": "grouped",
+        "links": [
+          "BATCH"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "010.pdf",
+        "relation": "late",
+        "links": [
+          "P00010"
+        ],
+        "defect": null,
+        "amount": [
+          "P00010"
+        ],
+        "dated": []
+      },
+      {
+        "name": "011.pdf",
+        "relation": "single",
+        "links": [
+          "P00011"
+        ],
+        "defect": null,
+        "amount": [
+          "P00011"
+        ],
+        "dated": [
+          "P00011"
+        ]
+      },
+      {
+        "name": "012.pdf",
+        "relation": "tds",
+        "links": [
+          "P00012"
+        ],
+        "defect": "D02",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "013.jpg",
+        "relation": "single",
+        "links": [
+          "P00013"
+        ],
+        "defect": null,
+        "amount": [
+          "P00013"
+        ],
+        "dated": [
+          "P00013"
+        ]
+      },
+      {
+        "name": "014.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00014"
+        ],
+        "defect": null,
+        "amount": [
+          "P00014",
+          "X00014"
+        ],
+        "dated": [
+          "P00014",
+          "X00014"
+        ]
+      },
+      {
+        "name": "015.pdf",
+        "relation": "tds",
+        "links": [
+          "P00015"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "016.pdf",
+        "relation": "single",
+        "links": [
+          "P00016"
+        ],
+        "defect": "D03",
+        "amount": [
+          "P00016"
+        ],
+        "dated": [
+          "P00016"
+        ]
+      },
+      {
+        "name": "017.pdf",
+        "relation": "single",
+        "links": [
+          "P00017"
+        ],
+        "defect": null,
+        "amount": [
+          "P00017"
+        ],
+        "dated": [
+          "P00017"
+        ]
+      },
+      {
+        "name": "018.pdf",
+        "relation": "single",
+        "links": [
+          "P00018"
+        ],
+        "defect": null,
+        "amount": [
+          "P00018"
+        ],
+        "dated": [
+          "P00018"
+        ]
+      },
+      {
+        "name": "019.pdf",
+        "relation": "tds",
+        "links": [
+          "P00019"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "020.pdf",
+        "relation": "single",
+        "links": [
+          "P00020"
+        ],
+        "defect": "D04",
+        "amount": [
+          "P00020"
+        ],
+        "dated": [
+          "P00020"
+        ]
+      },
+      {
+        "name": "021.pdf",
+        "relation": "single",
+        "links": [
+          "P00021"
+        ],
+        "defect": null,
+        "amount": [
+          "P00021"
+        ],
+        "dated": [
+          "P00021"
+        ]
+      },
+      {
+        "name": "022.pdf",
+        "relation": "single",
+        "links": [
+          "P00022"
+        ],
+        "defect": null,
+        "amount": [
+          "P00022"
+        ],
+        "dated": [
+          "P00022"
+        ]
+      },
+      {
+        "name": "023.jpg",
+        "relation": "single",
+        "links": [
+          "P00023"
+        ],
+        "defect": null,
+        "amount": [
+          "P00023"
+        ],
+        "dated": [
+          "P00023"
+        ]
+      },
+      {
+        "name": "024.pdf",
+        "relation": "single",
+        "links": [
+          "P00024"
+        ],
+        "defect": "D05",
+        "amount": [
+          "P00024"
+        ],
+        "dated": [
+          "P00024"
+        ]
+      },
+      {
+        "name": "025.pdf",
+        "relation": "partial",
+        "links": [
+          "P00025"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "026.pdf",
+        "relation": "single",
+        "links": [
+          "P00026"
+        ],
+        "defect": null,
+        "amount": [
+          "P00026"
+        ],
+        "dated": [
+          "P00026"
+        ]
+      },
+      {
+        "name": "027.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00027"
+        ],
+        "defect": null,
+        "amount": [
+          "P00027",
+          "X00027"
+        ],
+        "dated": [
+          "P00027",
+          "X00027"
+        ]
+      },
+      {
+        "name": "028.pdf",
+        "relation": "single",
+        "links": [
+          "P00028"
+        ],
+        "defect": "D06",
+        "amount": [
+          "P00028"
+        ],
+        "dated": [
+          "P00028"
+        ]
+      },
+      {
+        "name": "029.pdf",
+        "relation": "single",
+        "links": [
+          "P00029"
+        ],
+        "defect": null,
+        "amount": [
+          "P00029"
+        ],
+        "dated": [
+          "P00029"
+        ]
+      },
+      {
+        "name": "030.pdf",
+        "relation": "single",
+        "links": [
+          "P00030"
+        ],
+        "defect": null,
+        "amount": [
+          "P00030"
+        ],
+        "dated": [
+          "P00030"
+        ]
+      },
+      {
+        "name": "031.pdf",
+        "relation": "single",
+        "links": [
+          "P00031"
+        ],
+        "defect": null,
+        "amount": [
+          "P00031"
+        ],
+        "dated": [
+          "P00031"
+        ]
+      },
+      {
+        "name": "032.pdf",
+        "relation": "single",
+        "links": [
+          "P00032"
+        ],
+        "defect": "D07",
+        "amount": [
+          "P00032"
+        ],
+        "dated": [
+          "P00032"
+        ]
+      },
+      {
+        "name": "033.jpg",
+        "relation": "single",
+        "links": [
+          "P00033"
+        ],
+        "defect": null,
+        "amount": [
+          "P00033"
+        ],
+        "dated": [
+          "P00033"
+        ]
+      },
+      {
+        "name": "034.pdf",
+        "relation": "single",
+        "links": [
+          "P00034"
+        ],
+        "defect": null,
+        "amount": [
+          "P00034"
+        ],
+        "dated": [
+          "P00034"
+        ]
+      },
+      {
+        "name": "035.pdf",
+        "relation": "single",
+        "links": [
+          "P00035"
+        ],
+        "defect": null,
+        "amount": [
+          "P00035"
+        ],
+        "dated": [
+          "P00035"
+        ]
+      },
+      {
+        "name": "036.pdf",
+        "relation": "single",
+        "links": [
+          "P00036"
+        ],
+        "defect": "D08",
+        "amount": [
+          "P00036"
+        ],
+        "dated": [
+          "P00036"
+        ]
+      },
+      {
+        "name": "037.pdf",
+        "relation": "single",
+        "links": [
+          "P00037"
+        ],
+        "defect": null,
+        "amount": [
+          "P00037"
+        ],
+        "dated": [
+          "P00037"
+        ]
+      },
+      {
+        "name": "038.pdf",
+        "relation": "single",
+        "links": [
+          "P00038"
+        ],
+        "defect": null,
+        "amount": [
+          "P00038"
+        ],
+        "dated": [
+          "P00038"
+        ]
+      },
+      {
+        "name": "039.pdf",
+        "relation": "late",
+        "links": [
+          "P00039"
+        ],
+        "defect": null,
+        "amount": [
+          "P00039"
+        ],
+        "dated": []
+      },
+      {
+        "name": "040.pdf",
+        "relation": "single",
+        "links": [
+          "P00040"
+        ],
+        "defect": "D09",
+        "amount": [
+          "P00040"
+        ],
+        "dated": [
+          "P00040"
+        ]
+      },
+      {
+        "name": "041.pdf",
+        "relation": "single",
+        "links": [
+          "P00041"
+        ],
+        "defect": null,
+        "amount": [
+          "P00041"
+        ],
+        "dated": [
+          "P00041"
+        ]
+      },
+      {
+        "name": "042.pdf",
+        "relation": "single",
+        "links": [
+          "P00042"
+        ],
+        "defect": null,
+        "amount": [
+          "P00042"
+        ],
+        "dated": [
+          "P00042"
+        ]
+      },
+      {
+        "name": "043.jpg",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "044.pdf",
+        "relation": "tds",
+        "links": [
+          "P00044"
+        ],
+        "defect": "D10",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "045.pdf",
+        "relation": "tds",
+        "links": [
+          "P00045"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "046.pdf",
+        "relation": "partial",
+        "links": [
+          "P00046"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "047.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00047"
+        ],
+        "defect": null,
+        "amount": [
+          "X00047",
+          "P00047"
+        ],
+        "dated": [
+          "X00047",
+          "P00047"
+        ]
+      },
+      {
+        "name": "048.pdf",
+        "relation": "single",
+        "links": [
+          "P00048"
+        ],
+        "defect": "D01",
+        "amount": [
+          "P00048"
+        ],
+        "dated": [
+          "P00048"
+        ]
+      },
+      {
+        "name": "049.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00049"
+        ],
+        "defect": null,
+        "amount": [
+          "P00049",
+          "X00049"
+        ],
+        "dated": [
+          "P00049",
+          "X00049"
+        ]
+      },
+      {
+        "name": "050.pdf",
+        "relation": "single",
+        "links": [
+          "P00050"
+        ],
+        "defect": null,
+        "amount": [
+          "P00050"
+        ],
+        "dated": [
+          "P00050"
+        ]
+      },
+      {
+        "name": "051.pdf",
+        "relation": "single",
+        "links": [
+          "P00051"
+        ],
+        "defect": null,
+        "amount": [
+          "P00051"
+        ],
+        "dated": [
+          "P00051"
+        ]
+      },
+      {
+        "name": "052.pdf",
+        "relation": "single",
+        "links": [
+          "P00052"
+        ],
+        "defect": "D02",
+        "amount": [
+          "P00052"
+        ],
+        "dated": [
+          "P00052"
+        ]
+      },
+      {
+        "name": "053.jpg",
+        "relation": "single",
+        "links": [
+          "P00053"
+        ],
+        "defect": null,
+        "amount": [
+          "P00053"
+        ],
+        "dated": [
+          "P00053"
+        ]
+      },
+      {
+        "name": "054.pdf",
+        "relation": "single",
+        "links": [
+          "P00054"
+        ],
+        "defect": null,
+        "amount": [
+          "P00054"
+        ],
+        "dated": [
+          "P00054"
+        ]
+      },
+      {
+        "name": "055.pdf",
+        "relation": "single",
+        "links": [
+          "P00055"
+        ],
+        "defect": null,
+        "amount": [
+          "P00055"
+        ],
+        "dated": [
+          "P00055"
+        ]
+      },
+      {
+        "name": "056.pdf",
+        "relation": "single",
+        "links": [
+          "P00056"
+        ],
+        "defect": "D03",
+        "amount": [
+          "P00056"
+        ],
+        "dated": [
+          "P00056"
+        ]
+      },
+      {
+        "name": "057.pdf",
+        "relation": "single",
+        "links": [
+          "P00057"
+        ],
+        "defect": null,
+        "amount": [
+          "P00057"
+        ],
+        "dated": [
+          "P00057"
+        ]
+      },
+      {
+        "name": "058.pdf",
+        "relation": "single",
+        "links": [
+          "P00058"
+        ],
+        "defect": null,
+        "amount": [
+          "P00058"
+        ],
+        "dated": [
+          "P00058"
+        ]
+      },
+      {
+        "name": "059.pdf",
+        "relation": "single",
+        "links": [
+          "P00059"
+        ],
+        "defect": null,
+        "amount": [
+          "P00059"
+        ],
+        "dated": [
+          "P00059"
+        ]
+      },
+      {
+        "name": "060.pdf",
+        "relation": "single",
+        "links": [
+          "P00060"
+        ],
+        "defect": "D04",
+        "amount": [
+          "P00060"
+        ],
+        "dated": [
+          "P00060"
+        ]
+      },
+      {
+        "name": "061.pdf",
+        "relation": "tds",
+        "links": [
+          "P00061"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "062.pdf",
+        "relation": "single",
+        "links": [
+          "P00062"
+        ],
+        "defect": null,
+        "amount": [
+          "P00062"
+        ],
+        "dated": [
+          "P00062"
+        ]
+      },
+      {
+        "name": "063.jpg",
+        "relation": "single",
+        "links": [
+          "P00063"
+        ],
+        "defect": null,
+        "amount": [
+          "P00063"
+        ],
+        "dated": [
+          "P00063"
+        ]
+      },
+      {
+        "name": "064.pdf",
+        "relation": "single",
+        "links": [
+          "P00064"
+        ],
+        "defect": "D05",
+        "amount": [
+          "P00064"
+        ],
+        "dated": [
+          "P00064"
+        ]
+      },
+      {
+        "name": "065.pdf",
+        "relation": "single",
+        "links": [
+          "P00065"
+        ],
+        "defect": null,
+        "amount": [
+          "P00065"
+        ],
+        "dated": [
+          "P00065"
+        ]
+      },
+      {
+        "name": "066.pdf",
+        "relation": "single",
+        "links": [
+          "P00066"
+        ],
+        "defect": null,
+        "amount": [
+          "P00066"
+        ],
+        "dated": [
+          "P00066"
+        ]
+      },
+      {
+        "name": "067.pdf",
+        "relation": "partial",
+        "links": [
+          "P00067"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "068.pdf",
+        "relation": "single",
+        "links": [
+          "P00068"
+        ],
+        "defect": "D06",
+        "amount": [
+          "P00068"
+        ],
+        "dated": [
+          "P00068"
+        ]
+      },
+      {
+        "name": "069.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "070.pdf",
+        "relation": "single",
+        "links": [
+          "P00070"
+        ],
+        "defect": null,
+        "amount": [
+          "P00070"
+        ],
+        "dated": [
+          "P00070"
+        ]
+      },
+      {
+        "name": "071.pdf",
+        "relation": "single",
+        "links": [
+          "P00071"
+        ],
+        "defect": null,
+        "amount": [
+          "P00071"
+        ],
+        "dated": [
+          "P00071"
+        ]
+      },
+      {
+        "name": "072.pdf",
+        "relation": "single",
+        "links": [
+          "P00072"
+        ],
+        "defect": "D07",
+        "amount": [
+          "P00072"
+        ],
+        "dated": [
+          "P00072"
+        ]
+      },
+      {
+        "name": "073.jpg",
+        "relation": "single",
+        "links": [
+          "P00073"
+        ],
+        "defect": null,
+        "amount": [
+          "P00073"
+        ],
+        "dated": [
+          "P00073"
+        ]
+      },
+      {
+        "name": "074.pdf",
+        "relation": "single",
+        "links": [
+          "P00074"
+        ],
+        "defect": null,
+        "amount": [
+          "P00074"
+        ],
+        "dated": [
+          "P00074"
+        ]
+      },
+      {
+        "name": "075.pdf",
+        "relation": "late",
+        "links": [
+          "P00075"
+        ],
+        "defect": null,
+        "amount": [
+          "P00075"
+        ],
+        "dated": []
+      },
+      {
+        "name": "076.pdf",
+        "relation": "single",
+        "links": [
+          "P00076"
+        ],
+        "defect": "D08",
+        "amount": [
+          "P00076"
+        ],
+        "dated": [
+          "P00076"
+        ]
+      },
+      {
+        "name": "077.pdf",
+        "relation": "tds",
+        "links": [
+          "P00077"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "078.pdf",
+        "relation": "partial",
+        "links": [
+          "P00078"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "079.pdf",
+        "relation": "single",
+        "links": [
+          "P00079"
+        ],
+        "defect": null,
+        "amount": [
+          "P00079"
+        ],
+        "dated": [
+          "P00079"
+        ]
+      },
+      {
+        "name": "080.pdf",
+        "relation": "partial",
+        "links": [
+          "P00080"
+        ],
+        "defect": "D09",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "081.pdf",
+        "relation": "single",
+        "links": [
+          "P00081"
+        ],
+        "defect": null,
+        "amount": [
+          "P00081"
+        ],
+        "dated": [
+          "P00081"
+        ]
+      },
+      {
+        "name": "082.pdf",
+        "relation": "single",
+        "links": [
+          "P00082"
+        ],
+        "defect": null,
+        "amount": [
+          "P00082"
+        ],
+        "dated": [
+          "P00082"
+        ]
+      },
+      {
+        "name": "083.jpg",
+        "relation": "ambiguous",
+        "links": [
+          "P00083"
+        ],
+        "defect": null,
+        "amount": [
+          "P00083",
+          "X00083"
+        ],
+        "dated": [
+          "P00083",
+          "X00083"
+        ]
+      },
+      {
+        "name": "084.pdf",
+        "relation": "single",
+        "links": [
+          "P00084"
+        ],
+        "defect": "D10",
+        "amount": [
+          "P00084"
+        ],
+        "dated": [
+          "P00084"
+        ]
+      },
+      {
+        "name": "085.pdf",
+        "relation": "single",
+        "links": [
+          "P00085"
+        ],
+        "defect": null,
+        "amount": [
+          "P00085"
+        ],
+        "dated": [
+          "P00085"
+        ]
+      },
+      {
+        "name": "086.pdf",
+        "relation": "single",
+        "links": [
+          "P00086"
+        ],
+        "defect": null,
+        "amount": [
+          "P00086"
+        ],
+        "dated": [
+          "P00086"
+        ]
+      },
+      {
+        "name": "087.pdf",
+        "relation": "tds",
+        "links": [
+          "P00087"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "088.pdf",
+        "relation": "single",
+        "links": [
+          "P00088"
+        ],
+        "defect": "D01",
+        "amount": [
+          "P00088"
+        ],
+        "dated": [
+          "P00088"
+        ]
+      },
+      {
+        "name": "089.pdf",
+        "relation": "single",
+        "links": [
+          "P00089"
+        ],
+        "defect": null,
+        "amount": [
+          "P00089"
+        ],
+        "dated": [
+          "P00089"
+        ]
+      },
+      {
+        "name": "090.pdf",
+        "relation": "single",
+        "links": [
+          "P00090"
+        ],
+        "defect": null,
+        "amount": [
+          "P00090"
+        ],
+        "dated": [
+          "P00090"
+        ]
+      },
+      {
+        "name": "091.pdf",
+        "relation": "single",
+        "links": [
+          "P00091"
+        ],
+        "defect": null,
+        "amount": [
+          "P00091"
+        ],
+        "dated": [
+          "P00091"
+        ]
+      },
+      {
+        "name": "092.pdf",
+        "relation": "single",
+        "links": [
+          "P00092"
+        ],
+        "defect": "D02",
+        "amount": [
+          "P00092"
+        ],
+        "dated": [
+          "P00092"
+        ]
+      },
+      {
+        "name": "093.jpg",
+        "relation": "single",
+        "links": [
+          "P00093"
+        ],
+        "defect": null,
+        "amount": [
+          "P00093"
+        ],
+        "dated": [
+          "P00093"
+        ]
+      },
+      {
+        "name": "094.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00094"
+        ],
+        "defect": null,
+        "amount": [
+          "P00094",
+          "X00094"
+        ],
+        "dated": [
+          "P00094",
+          "X00094"
+        ]
+      },
+      {
+        "name": "095.pdf",
+        "relation": "tds",
+        "links": [
+          "P00095"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "096.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00096"
+        ],
+        "defect": "D03",
+        "amount": [
+          "P00096",
+          "X00096"
+        ],
+        "dated": [
+          "P00096",
+          "X00096"
+        ]
+      },
+      {
+        "name": "097.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "098.pdf",
+        "relation": "partial",
+        "links": [
+          "P00098"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "099.pdf",
+        "relation": "single",
+        "links": [
+          "P00099"
+        ],
+        "defect": null,
+        "amount": [
+          "P00099"
+        ],
+        "dated": [
+          "P00099"
+        ]
+      },
+      {
+        "name": "100.pdf",
+        "relation": "single",
+        "links": [
+          "P00100"
+        ],
+        "defect": "D04",
+        "amount": [
+          "P00100"
+        ],
+        "dated": [
+          "P00100"
+        ]
+      },
+      {
+        "name": "101.pdf",
+        "relation": "single",
+        "links": [
+          "P00101"
+        ],
+        "defect": null,
+        "amount": [
+          "P00101"
+        ],
+        "dated": [
+          "P00101"
+        ]
+      },
+      {
+        "name": "102.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00102"
+        ],
+        "defect": null,
+        "amount": [
+          "X00102",
+          "P00102"
+        ],
+        "dated": [
+          "X00102",
+          "P00102"
+        ]
+      },
+      {
+        "name": "103.jpg",
+        "relation": "single",
+        "links": [
+          "P00103"
+        ],
+        "defect": null,
+        "amount": [
+          "P00103"
+        ],
+        "dated": [
+          "P00103"
+        ]
+      },
+      {
+        "name": "104.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": "D05",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "105.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "106.pdf",
+        "relation": "single",
+        "links": [
+          "P00106"
+        ],
+        "defect": null,
+        "amount": [
+          "P00106"
+        ],
+        "dated": [
+          "P00106"
+        ]
+      },
+      {
+        "name": "107.pdf",
+        "relation": "single",
+        "links": [
+          "P00107"
+        ],
+        "defect": null,
+        "amount": [
+          "P00107"
+        ],
+        "dated": [
+          "P00107"
+        ]
+      },
+      {
+        "name": "108.pdf",
+        "relation": "tds",
+        "links": [
+          "P00108"
+        ],
+        "defect": "D06",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "109.pdf",
+        "relation": "single",
+        "links": [
+          "P00109"
+        ],
+        "defect": null,
+        "amount": [
+          "P00109"
+        ],
+        "dated": [
+          "P00109"
+        ]
+      },
+      {
+        "name": "110.pdf",
+        "relation": "late",
+        "links": [
+          "P00110"
+        ],
+        "defect": null,
+        "amount": [
+          "P00110"
+        ],
+        "dated": []
+      },
+      {
+        "name": "111.pdf",
+        "relation": "single",
+        "links": [
+          "P00111"
+        ],
+        "defect": null,
+        "amount": [
+          "P00111"
+        ],
+        "dated": [
+          "P00111"
+        ]
+      },
+      {
+        "name": "112.pdf",
+        "relation": "single",
+        "links": [
+          "P00112"
+        ],
+        "defect": "D07",
+        "amount": [
+          "P00112"
+        ],
+        "dated": [
+          "P00112"
+        ]
+      },
+      {
+        "name": "113.jpg",
+        "relation": "ambiguous",
+        "links": [
+          "P00113"
+        ],
+        "defect": null,
+        "amount": [
+          "P00113",
+          "X00113"
+        ],
+        "dated": [
+          "P00113",
+          "X00113"
+        ]
+      },
+      {
+        "name": "114.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00114"
+        ],
+        "defect": null,
+        "amount": [
+          "P00114",
+          "X00114"
+        ],
+        "dated": [
+          "P00114",
+          "X00114"
+        ]
+      },
+      {
+        "name": "115.pdf",
+        "relation": "tds",
+        "links": [
+          "P00115"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "116.pdf",
+        "relation": "partial",
+        "links": [
+          "P00116"
+        ],
+        "defect": "D08",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "117.pdf",
+        "relation": "single",
+        "links": [
+          "P00117"
+        ],
+        "defect": null,
+        "amount": [
+          "P00117"
+        ],
+        "dated": [
+          "P00117"
+        ]
+      },
+      {
+        "name": "118.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00118"
+        ],
+        "defect": null,
+        "amount": [
+          "X00118",
+          "P00118"
+        ],
+        "dated": [
+          "X00118",
+          "P00118"
+        ]
+      },
+      {
+        "name": "119.pdf",
+        "relation": "single",
+        "links": [
+          "P00119"
+        ],
+        "defect": null,
+        "amount": [
+          "P00119"
+        ],
+        "dated": [
+          "P00119"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "source": "7759e9d9af0c16bc8c97c339a1df6a9ebcff40b4",
+    "manifest": "a14f24e988df727542ea14c970d2f2fe93ab3b0a316ee65d1a4ff30e0fe1b58f",
+    "predictions": {
+      "Rules": "81cc77f75d7efdc881d61d7d66bd69fde9a1c49d8e919c4ea817483c2d7d90f5",
+      "Local": "38e88c5209383d8507f28349965595b9795c42492420f5223546e4365be76185"
+    },
+    "data": [
+      {
+        "name": "000.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00000"
+        ],
+        "defect": null,
+        "amount": [
+          "P00000",
+          "X00000"
+        ],
+        "dated": [
+          "P00000",
+          "X00000"
+        ]
+      },
+      {
+        "name": "001.pdf",
+        "relation": "grouped",
+        "links": [
+          "BATCH"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "002.pdf",
+        "relation": "partial",
+        "links": [
+          "P00002"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "003.jpg",
+        "relation": "late",
+        "links": [
+          "P00003"
+        ],
+        "defect": null,
+        "amount": [
+          "P00003"
+        ],
+        "dated": []
+      },
+      {
+        "name": "004.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "005.pdf",
+        "relation": "single",
+        "links": [
+          "P00005"
+        ],
+        "defect": null,
+        "amount": [
+          "P00005"
+        ],
+        "dated": [
+          "P00005"
+        ]
+      },
+      {
+        "name": "006.pdf",
+        "relation": "single",
+        "links": [
+          "P00006"
+        ],
+        "defect": null,
+        "amount": [
+          "P00006"
+        ],
+        "dated": [
+          "P00006"
+        ]
+      },
+      {
+        "name": "007.pdf",
+        "relation": "grouped",
+        "links": [
+          "BATCH"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "008.pdf",
+        "relation": "tds",
+        "links": [
+          "P00008"
+        ],
+        "defect": "D01",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "009.pdf",
+        "relation": "single",
+        "links": [
+          "P00009"
+        ],
+        "defect": null,
+        "amount": [
+          "P00009"
+        ],
+        "dated": [
+          "P00009"
+        ]
+      },
+      {
+        "name": "010.pdf",
+        "relation": "single",
+        "links": [
+          "P00010"
+        ],
+        "defect": null,
+        "amount": [
+          "P00010"
+        ],
+        "dated": [
+          "P00010"
+        ]
+      },
+      {
+        "name": "011.pdf",
+        "relation": "single",
+        "links": [
+          "P00011"
+        ],
+        "defect": null,
+        "amount": [
+          "P00011"
+        ],
+        "dated": [
+          "P00011"
+        ]
+      },
+      {
+        "name": "012.pdf",
+        "relation": "single",
+        "links": [
+          "P00012"
+        ],
+        "defect": "D02",
+        "amount": [
+          "P00012"
+        ],
+        "dated": [
+          "P00012"
+        ]
+      },
+      {
+        "name": "013.jpg",
+        "relation": "tds",
+        "links": [
+          "P00013"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "014.pdf",
+        "relation": "single",
+        "links": [
+          "P00014"
+        ],
+        "defect": null,
+        "amount": [
+          "P00014"
+        ],
+        "dated": [
+          "P00014"
+        ]
+      },
+      {
+        "name": "015.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00015"
+        ],
+        "defect": null,
+        "amount": [
+          "P00015",
+          "X00015"
+        ],
+        "dated": [
+          "P00015",
+          "X00015"
+        ]
+      },
+      {
+        "name": "016.pdf",
+        "relation": "single",
+        "links": [
+          "P00016"
+        ],
+        "defect": "D03",
+        "amount": [
+          "P00016"
+        ],
+        "dated": [
+          "P00016"
+        ]
+      },
+      {
+        "name": "017.pdf",
+        "relation": "single",
+        "links": [
+          "P00017"
+        ],
+        "defect": null,
+        "amount": [
+          "P00017"
+        ],
+        "dated": [
+          "P00017"
+        ]
+      },
+      {
+        "name": "018.pdf",
+        "relation": "late",
+        "links": [
+          "P00018"
+        ],
+        "defect": null,
+        "amount": [
+          "P00018"
+        ],
+        "dated": []
+      },
+      {
+        "name": "019.pdf",
+        "relation": "late",
+        "links": [
+          "P00019"
+        ],
+        "defect": null,
+        "amount": [
+          "P00019"
+        ],
+        "dated": []
+      },
+      {
+        "name": "020.pdf",
+        "relation": "single",
+        "links": [
+          "P00020"
+        ],
+        "defect": "D04",
+        "amount": [
+          "P00020"
+        ],
+        "dated": [
+          "P00020"
+        ]
+      },
+      {
+        "name": "021.pdf",
+        "relation": "single",
+        "links": [
+          "P00021"
+        ],
+        "defect": null,
+        "amount": [
+          "P00021"
+        ],
+        "dated": [
+          "P00021"
+        ]
+      },
+      {
+        "name": "022.pdf",
+        "relation": "partial",
+        "links": [
+          "P00022"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "023.jpg",
+        "relation": "tds",
+        "links": [
+          "P00023"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "024.pdf",
+        "relation": "single",
+        "links": [
+          "P00024"
+        ],
+        "defect": "D05",
+        "amount": [
+          "P00024"
+        ],
+        "dated": [
+          "P00024"
+        ]
+      },
+      {
+        "name": "025.pdf",
+        "relation": "single",
+        "links": [
+          "P00025"
+        ],
+        "defect": null,
+        "amount": [
+          "P00025"
+        ],
+        "dated": [
+          "P00025"
+        ]
+      },
+      {
+        "name": "026.pdf",
+        "relation": "single",
+        "links": [
+          "P00026"
+        ],
+        "defect": null,
+        "amount": [
+          "P00026"
+        ],
+        "dated": [
+          "P00026"
+        ]
+      },
+      {
+        "name": "027.pdf",
+        "relation": "tds",
+        "links": [
+          "P00027"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "028.pdf",
+        "relation": "single",
+        "links": [
+          "P00028"
+        ],
+        "defect": "D06",
+        "amount": [
+          "P00028"
+        ],
+        "dated": [
+          "P00028"
+        ]
+      },
+      {
+        "name": "029.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00029"
+        ],
+        "defect": null,
+        "amount": [
+          "P00029",
+          "X00029"
+        ],
+        "dated": [
+          "P00029",
+          "X00029"
+        ]
+      },
+      {
+        "name": "030.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00030"
+        ],
+        "defect": null,
+        "amount": [
+          "X00030",
+          "P00030"
+        ],
+        "dated": [
+          "X00030",
+          "P00030"
+        ]
+      },
+      {
+        "name": "031.pdf",
+        "relation": "single",
+        "links": [
+          "P00031"
+        ],
+        "defect": null,
+        "amount": [
+          "P00031"
+        ],
+        "dated": [
+          "P00031"
+        ]
+      },
+      {
+        "name": "032.pdf",
+        "relation": "single",
+        "links": [
+          "P00032"
+        ],
+        "defect": "D07",
+        "amount": [
+          "P00032"
+        ],
+        "dated": [
+          "P00032"
+        ]
+      },
+      {
+        "name": "033.jpg",
+        "relation": "single",
+        "links": [
+          "P00033"
+        ],
+        "defect": null,
+        "amount": [
+          "P00033"
+        ],
+        "dated": [
+          "P00033"
+        ]
+      },
+      {
+        "name": "034.pdf",
+        "relation": "late",
+        "links": [
+          "P00034"
+        ],
+        "defect": null,
+        "amount": [
+          "P00034"
+        ],
+        "dated": []
+      },
+      {
+        "name": "035.pdf",
+        "relation": "single",
+        "links": [
+          "P00035"
+        ],
+        "defect": null,
+        "amount": [
+          "P00035"
+        ],
+        "dated": [
+          "P00035"
+        ]
+      },
+      {
+        "name": "036.pdf",
+        "relation": "single",
+        "links": [
+          "P00036"
+        ],
+        "defect": "D08",
+        "amount": [
+          "P00036"
+        ],
+        "dated": [
+          "P00036"
+        ]
+      },
+      {
+        "name": "037.pdf",
+        "relation": "single",
+        "links": [
+          "P00037"
+        ],
+        "defect": null,
+        "amount": [
+          "P00037"
+        ],
+        "dated": [
+          "P00037"
+        ]
+      },
+      {
+        "name": "038.pdf",
+        "relation": "single",
+        "links": [
+          "P00038"
+        ],
+        "defect": null,
+        "amount": [
+          "P00038"
+        ],
+        "dated": [
+          "P00038"
+        ]
+      },
+      {
+        "name": "039.pdf",
+        "relation": "single",
+        "links": [
+          "P00039"
+        ],
+        "defect": null,
+        "amount": [
+          "P00039"
+        ],
+        "dated": [
+          "P00039"
+        ]
+      },
+      {
+        "name": "040.pdf",
+        "relation": "single",
+        "links": [
+          "P00040"
+        ],
+        "defect": "D09",
+        "amount": [
+          "P00040"
+        ],
+        "dated": [
+          "P00040"
+        ]
+      },
+      {
+        "name": "041.pdf",
+        "relation": "single",
+        "links": [
+          "P00041"
+        ],
+        "defect": null,
+        "amount": [
+          "P00041"
+        ],
+        "dated": [
+          "P00041"
+        ]
+      },
+      {
+        "name": "042.pdf",
+        "relation": "single",
+        "links": [
+          "P00042"
+        ],
+        "defect": null,
+        "amount": [
+          "P00042"
+        ],
+        "dated": [
+          "P00042"
+        ]
+      },
+      {
+        "name": "043.jpg",
+        "relation": "single",
+        "links": [
+          "P00043"
+        ],
+        "defect": null,
+        "amount": [
+          "P00043"
+        ],
+        "dated": [
+          "P00043"
+        ]
+      },
+      {
+        "name": "044.pdf",
+        "relation": "single",
+        "links": [
+          "P00044"
+        ],
+        "defect": "D10",
+        "amount": [
+          "P00044"
+        ],
+        "dated": [
+          "P00044"
+        ]
+      },
+      {
+        "name": "045.pdf",
+        "relation": "single",
+        "links": [
+          "P00045"
+        ],
+        "defect": null,
+        "amount": [
+          "P00045"
+        ],
+        "dated": [
+          "P00045"
+        ]
+      },
+      {
+        "name": "046.pdf",
+        "relation": "single",
+        "links": [
+          "P00046"
+        ],
+        "defect": null,
+        "amount": [
+          "P00046"
+        ],
+        "dated": [
+          "P00046"
+        ]
+      },
+      {
+        "name": "047.pdf",
+        "relation": "partial",
+        "links": [
+          "P00047"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "048.pdf",
+        "relation": "single",
+        "links": [
+          "P00048"
+        ],
+        "defect": "D01",
+        "amount": [
+          "P00048"
+        ],
+        "dated": [
+          "P00048"
+        ]
+      },
+      {
+        "name": "049.pdf",
+        "relation": "single",
+        "links": [
+          "P00049"
+        ],
+        "defect": null,
+        "amount": [
+          "P00049"
+        ],
+        "dated": [
+          "P00049"
+        ]
+      },
+      {
+        "name": "050.pdf",
+        "relation": "single",
+        "links": [
+          "P00050"
+        ],
+        "defect": null,
+        "amount": [
+          "P00050"
+        ],
+        "dated": [
+          "P00050"
+        ]
+      },
+      {
+        "name": "051.pdf",
+        "relation": "single",
+        "links": [
+          "P00051"
+        ],
+        "defect": null,
+        "amount": [
+          "P00051"
+        ],
+        "dated": [
+          "P00051"
+        ]
+      },
+      {
+        "name": "052.pdf",
+        "relation": "single",
+        "links": [
+          "P00052"
+        ],
+        "defect": "D02",
+        "amount": [
+          "P00052"
+        ],
+        "dated": [
+          "P00052"
+        ]
+      },
+      {
+        "name": "053.jpg",
+        "relation": "single",
+        "links": [
+          "P00053"
+        ],
+        "defect": null,
+        "amount": [
+          "P00091",
+          "P00053"
+        ],
+        "dated": [
+          "P00091",
+          "P00053"
+        ]
+      },
+      {
+        "name": "054.pdf",
+        "relation": "single",
+        "links": [
+          "P00054"
+        ],
+        "defect": null,
+        "amount": [
+          "P00054"
+        ],
+        "dated": [
+          "P00054"
+        ]
+      },
+      {
+        "name": "055.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00055"
+        ],
+        "defect": null,
+        "amount": [
+          "P00055",
+          "X00055"
+        ],
+        "dated": [
+          "P00055",
+          "X00055"
+        ]
+      },
+      {
+        "name": "056.pdf",
+        "relation": "late",
+        "links": [
+          "P00056"
+        ],
+        "defect": "D03",
+        "amount": [
+          "P00056"
+        ],
+        "dated": []
+      },
+      {
+        "name": "057.pdf",
+        "relation": "single",
+        "links": [
+          "P00057"
+        ],
+        "defect": null,
+        "amount": [
+          "P00057"
+        ],
+        "dated": [
+          "P00057"
+        ]
+      },
+      {
+        "name": "058.pdf",
+        "relation": "single",
+        "links": [
+          "P00058"
+        ],
+        "defect": null,
+        "amount": [
+          "P00058"
+        ],
+        "dated": [
+          "P00058"
+        ]
+      },
+      {
+        "name": "059.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "060.pdf",
+        "relation": "single",
+        "links": [
+          "P00060"
+        ],
+        "defect": "D04",
+        "amount": [
+          "P00060"
+        ],
+        "dated": [
+          "P00060"
+        ]
+      },
+      {
+        "name": "061.pdf",
+        "relation": "late",
+        "links": [
+          "P00061"
+        ],
+        "defect": null,
+        "amount": [
+          "P00061"
+        ],
+        "dated": []
+      },
+      {
+        "name": "062.pdf",
+        "relation": "single",
+        "links": [
+          "P00062"
+        ],
+        "defect": null,
+        "amount": [
+          "P00062"
+        ],
+        "dated": [
+          "P00062"
+        ]
+      },
+      {
+        "name": "063.jpg",
+        "relation": "single",
+        "links": [
+          "P00063"
+        ],
+        "defect": null,
+        "amount": [
+          "P00063"
+        ],
+        "dated": [
+          "P00063"
+        ]
+      },
+      {
+        "name": "064.pdf",
+        "relation": "late",
+        "links": [
+          "P00064"
+        ],
+        "defect": "D05",
+        "amount": [
+          "P00064"
+        ],
+        "dated": []
+      },
+      {
+        "name": "065.pdf",
+        "relation": "single",
+        "links": [
+          "P00065"
+        ],
+        "defect": null,
+        "amount": [
+          "P00065"
+        ],
+        "dated": [
+          "P00065"
+        ]
+      },
+      {
+        "name": "066.pdf",
+        "relation": "partial",
+        "links": [
+          "P00066"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "067.pdf",
+        "relation": "single",
+        "links": [
+          "P00067"
+        ],
+        "defect": null,
+        "amount": [
+          "P00067"
+        ],
+        "dated": [
+          "P00067"
+        ]
+      },
+      {
+        "name": "068.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00068"
+        ],
+        "defect": "D06",
+        "amount": [
+          "P00068",
+          "X00068"
+        ],
+        "dated": [
+          "P00068",
+          "X00068"
+        ]
+      },
+      {
+        "name": "069.pdf",
+        "relation": "partial",
+        "links": [
+          "P00069"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "070.pdf",
+        "relation": "single",
+        "links": [
+          "P00070"
+        ],
+        "defect": null,
+        "amount": [
+          "P00070"
+        ],
+        "dated": [
+          "P00070"
+        ]
+      },
+      {
+        "name": "071.pdf",
+        "relation": "single",
+        "links": [
+          "P00071"
+        ],
+        "defect": null,
+        "amount": [
+          "P00071"
+        ],
+        "dated": [
+          "P00071"
+        ]
+      },
+      {
+        "name": "072.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00072"
+        ],
+        "defect": "D07",
+        "amount": [
+          "X00072",
+          "P00072"
+        ],
+        "dated": [
+          "X00072",
+          "P00072"
+        ]
+      },
+      {
+        "name": "073.jpg",
+        "relation": "single",
+        "links": [
+          "P00073"
+        ],
+        "defect": null,
+        "amount": [
+          "P00073"
+        ],
+        "dated": [
+          "P00073"
+        ]
+      },
+      {
+        "name": "074.pdf",
+        "relation": "single",
+        "links": [
+          "P00074"
+        ],
+        "defect": null,
+        "amount": [
+          "P00074"
+        ],
+        "dated": [
+          "P00074"
+        ]
+      },
+      {
+        "name": "075.pdf",
+        "relation": "single",
+        "links": [
+          "P00075"
+        ],
+        "defect": null,
+        "amount": [
+          "P00075"
+        ],
+        "dated": [
+          "P00075"
+        ]
+      },
+      {
+        "name": "076.pdf",
+        "relation": "single",
+        "links": [
+          "P00076"
+        ],
+        "defect": "D08",
+        "amount": [
+          "P00076"
+        ],
+        "dated": [
+          "P00076"
+        ]
+      },
+      {
+        "name": "077.pdf",
+        "relation": "ambiguous",
+        "links": [
+          "P00077"
+        ],
+        "defect": null,
+        "amount": [
+          "X00077",
+          "P00077"
+        ],
+        "dated": [
+          "X00077",
+          "P00077"
+        ]
+      },
+      {
+        "name": "078.pdf",
+        "relation": "single",
+        "links": [
+          "P00078"
+        ],
+        "defect": null,
+        "amount": [
+          "P00078"
+        ],
+        "dated": [
+          "P00078"
+        ]
+      },
+      {
+        "name": "079.pdf",
+        "relation": "single",
+        "links": [
+          "P00079"
+        ],
+        "defect": null,
+        "amount": [
+          "P00079"
+        ],
+        "dated": [
+          "P00079"
+        ]
+      },
+      {
+        "name": "080.pdf",
+        "relation": "single",
+        "links": [
+          "P00080"
+        ],
+        "defect": "D09",
+        "amount": [
+          "P00080"
+        ],
+        "dated": [
+          "P00080"
+        ]
+      },
+      {
+        "name": "081.pdf",
+        "relation": "single",
+        "links": [
+          "P00081"
+        ],
+        "defect": null,
+        "amount": [
+          "P00081"
+        ],
+        "dated": [
+          "P00081"
+        ]
+      },
+      {
+        "name": "082.pdf",
+        "relation": "single",
+        "links": [
+          "P00082"
+        ],
+        "defect": null,
+        "amount": [
+          "P00082"
+        ],
+        "dated": [
+          "P00082"
+        ]
+      },
+      {
+        "name": "083.jpg",
+        "relation": "single",
+        "links": [
+          "P00083"
+        ],
+        "defect": null,
+        "amount": [
+          "P00083"
+        ],
+        "dated": [
+          "P00083"
+        ]
+      },
+      {
+        "name": "084.pdf",
+        "relation": "single",
+        "links": [
+          "P00084"
+        ],
+        "defect": "D10",
+        "amount": [
+          "P00084"
+        ],
+        "dated": [
+          "P00084"
+        ]
+      },
+      {
+        "name": "085.pdf",
+        "relation": "single",
+        "links": [
+          "P00085"
+        ],
+        "defect": null,
+        "amount": [
+          "P00085"
+        ],
+        "dated": [
+          "P00085"
+        ]
+      },
+      {
+        "name": "086.pdf",
+        "relation": "single",
+        "links": [
+          "P00086"
+        ],
+        "defect": null,
+        "amount": [
+          "P00086"
+        ],
+        "dated": [
+          "P00086"
+        ]
+      },
+      {
+        "name": "087.pdf",
+        "relation": "single",
+        "links": [
+          "P00087"
+        ],
+        "defect": null,
+        "amount": [
+          "P00087"
+        ],
+        "dated": [
+          "P00087"
+        ]
+      },
+      {
+        "name": "088.pdf",
+        "relation": "tds",
+        "links": [
+          "P00088"
+        ],
+        "defect": "D01",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "089.pdf",
+        "relation": "single",
+        "links": [
+          "P00089"
+        ],
+        "defect": null,
+        "amount": [
+          "P00089"
+        ],
+        "dated": [
+          "P00089"
+        ]
+      },
+      {
+        "name": "090.pdf",
+        "relation": "single",
+        "links": [
+          "P00090"
+        ],
+        "defect": null,
+        "amount": [
+          "P00090"
+        ],
+        "dated": [
+          "P00090"
+        ]
+      },
+      {
+        "name": "091.pdf",
+        "relation": "single",
+        "links": [
+          "P00091"
+        ],
+        "defect": null,
+        "amount": [
+          "P00091",
+          "P00053"
+        ],
+        "dated": [
+          "P00091"
+        ]
+      },
+      {
+        "name": "092.pdf",
+        "relation": "late",
+        "links": [
+          "P00092"
+        ],
+        "defect": "D02",
+        "amount": [
+          "P00092"
+        ],
+        "dated": []
+      },
+      {
+        "name": "093.jpg",
+        "relation": "single",
+        "links": [
+          "P00093"
+        ],
+        "defect": null,
+        "amount": [
+          "P00093"
+        ],
+        "dated": [
+          "P00093"
+        ]
+      },
+      {
+        "name": "094.pdf",
+        "relation": "late",
+        "links": [
+          "P00094"
+        ],
+        "defect": null,
+        "amount": [
+          "P00094"
+        ],
+        "dated": []
+      },
+      {
+        "name": "095.pdf",
+        "relation": "single",
+        "links": [
+          "P00095"
+        ],
+        "defect": null,
+        "amount": [
+          "P00095"
+        ],
+        "dated": [
+          "P00095"
+        ]
+      },
+      {
+        "name": "096.pdf",
+        "relation": "missing",
+        "links": [],
+        "defect": "D03",
+        "amount": [],
+        "dated": []
+      },
+      {
+        "name": "097.pdf",
+        "relation": "late",
+        "links": [
+          "P00097"
+        ],
+        "defect": null,
+        "amount": [
+          "P00097"
+        ],
+        "dated": []
+      },
+      {
+        "name": "098.pdf",
+        "relation": "single",
+        "links": [
+          "P00098"
+        ],
+        "defect": null,
+        "amount": [
+          "P00098"
+        ],
+        "dated": [
+          "P00098"
+        ]
+      },
+      {
+        "name": "099.pdf",
+        "relation": "partial",
+        "links": [
+          "P00099"
+        ],
+        "defect": null,
+        "amount": [],
+        "dated": []
+      }
+    ]
+  }
+}

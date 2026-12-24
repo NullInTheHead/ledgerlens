@@ -1,0 +1,1032 @@
+{
+  "dev": {
+    "settlement": {
+      "all": {
+        "Rules": {
+          "n": 120,
+          "linked": 113,
+          "proposed": 68,
+          "correct": 68,
+          "wrong": 0,
+          "exact": 75
+        },
+        "Local": {
+          "n": 120,
+          "linked": 113,
+          "proposed": 68,
+          "correct": 68,
+          "wrong": 0,
+          "exact": 75
+        },
+        "amount_first": {
+          "n": 120,
+          "linked": 113,
+          "proposed": 92,
+          "correct": 89,
+          "wrong": 3,
+          "exact": 96
+        },
+        "amount_unique": {
+          "n": 120,
+          "linked": 113,
+          "proposed": 81,
+          "correct": 81,
+          "wrong": 0,
+          "exact": 88
+        },
+        "dated_first": {
+          "n": 120,
+          "linked": 113,
+          "proposed": 87,
+          "correct": 84,
+          "wrong": 3,
+          "exact": 91
+        },
+        "dated_unique": {
+          "n": 120,
+          "linked": 113,
+          "proposed": 76,
+          "correct": 76,
+          "wrong": 0,
+          "exact": 83
+        }
+      },
+      "single": {
+        "Rules": {
+          "n": 76,
+          "linked": 76,
+          "proposed": 62,
+          "correct": 62,
+          "wrong": 0,
+          "exact": 62
+        },
+        "Local": {
+          "n": 76,
+          "linked": 76,
+          "proposed": 62,
+          "correct": 62,
+          "wrong": 0,
+          "exact": 62
+        },
+        "amount_first": {
+          "n": 76,
+          "linked": 76,
+          "proposed": 76,
+          "correct": 76,
+          "wrong": 0,
+          "exact": 76
+        },
+        "amount_unique": {
+          "n": 76,
+          "linked": 76,
+          "proposed": 76,
+          "correct": 76,
+          "wrong": 0,
+          "exact": 76
+        },
+        "dated_first": {
+          "n": 76,
+          "linked": 76,
+          "proposed": 76,
+          "correct": 76,
+          "wrong": 0,
+          "exact": 76
+        },
+        "dated_unique": {
+          "n": 76,
+          "linked": 76,
+          "proposed": 76,
+          "correct": 76,
+          "wrong": 0,
+          "exact": 76
+        }
+      },
+      "ambiguous": {
+        "Rules": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 11,
+          "correct": 8,
+          "wrong": 3,
+          "exact": 8
+        },
+        "amount_unique": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 11,
+          "correct": 8,
+          "wrong": 3,
+          "exact": 8
+        },
+        "dated_unique": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "partial": {
+        "Rules": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_unique": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "grouped": {
+        "Rules": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_unique": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "tds": {
+        "Rules": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 6,
+          "correct": 6,
+          "wrong": 0,
+          "exact": 6
+        },
+        "Local": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 6,
+          "correct": 6,
+          "wrong": 0,
+          "exact": 6
+        },
+        "amount_first": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_unique": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "late": {
+        "Rules": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 5,
+          "correct": 5,
+          "wrong": 0,
+          "exact": 5
+        },
+        "amount_unique": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 5,
+          "correct": 5,
+          "wrong": 0,
+          "exact": 5
+        },
+        "dated_first": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "missing": {
+        "Rules": {
+          "n": 7,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 7
+        },
+        "Local": {
+          "n": 7,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 7
+        },
+        "amount_first": {
+          "n": 7,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 7
+        },
+        "amount_unique": {
+          "n": 7,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 7
+        },
+        "dated_first": {
+          "n": 7,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 7
+        },
+        "dated_unique": {
+          "n": 7,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 7
+        }
+      },
+      "tied_amounts": {
+        "Rules": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 11,
+          "correct": 8,
+          "wrong": 3,
+          "exact": 8
+        },
+        "amount_unique": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 11,
+          "correct": 8,
+          "wrong": 3,
+          "exact": 8
+        },
+        "dated_unique": {
+          "n": 11,
+          "linked": 11,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      }
+    },
+    "any_finding": {
+      "clean": {
+        "n": 92,
+        "Rules": 9,
+        "Local": 9
+      },
+      "D01": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D02": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D03": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D04": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D05": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D06": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D07": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D08": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D09": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D10": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      }
+    },
+    "wrong_amount_or_date": {
+      "Rules": 0,
+      "Local": 0
+    }
+  },
+  "test": {
+    "settlement": {
+      "all": {
+        "Rules": {
+          "n": 100,
+          "linked": 97,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        },
+        "Local": {
+          "n": 100,
+          "linked": 97,
+          "proposed": 55,
+          "correct": 55,
+          "wrong": 0,
+          "exact": 58
+        },
+        "amount_first": {
+          "n": 100,
+          "linked": 97,
+          "proposed": 84,
+          "correct": 80,
+          "wrong": 4,
+          "exact": 83
+        },
+        "amount_unique": {
+          "n": 100,
+          "linked": 97,
+          "proposed": 74,
+          "correct": 74,
+          "wrong": 0,
+          "exact": 77
+        },
+        "dated_first": {
+          "n": 100,
+          "linked": 97,
+          "proposed": 74,
+          "correct": 70,
+          "wrong": 4,
+          "exact": 73
+        },
+        "dated_unique": {
+          "n": 100,
+          "linked": 97,
+          "proposed": 65,
+          "correct": 65,
+          "wrong": 0,
+          "exact": 68
+        }
+      },
+      "single": {
+        "Rules": {
+          "n": 66,
+          "linked": 66,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 66,
+          "linked": 66,
+          "proposed": 50,
+          "correct": 50,
+          "wrong": 0,
+          "exact": 50
+        },
+        "amount_first": {
+          "n": 66,
+          "linked": 66,
+          "proposed": 66,
+          "correct": 65,
+          "wrong": 1,
+          "exact": 65
+        },
+        "amount_unique": {
+          "n": 66,
+          "linked": 66,
+          "proposed": 64,
+          "correct": 64,
+          "wrong": 0,
+          "exact": 64
+        },
+        "dated_first": {
+          "n": 66,
+          "linked": 66,
+          "proposed": 66,
+          "correct": 65,
+          "wrong": 1,
+          "exact": 65
+        },
+        "dated_unique": {
+          "n": 66,
+          "linked": 66,
+          "proposed": 65,
+          "correct": 65,
+          "wrong": 0,
+          "exact": 65
+        }
+      },
+      "ambiguous": {
+        "Rules": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 8,
+          "correct": 5,
+          "wrong": 3,
+          "exact": 5
+        },
+        "amount_unique": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 8,
+          "correct": 5,
+          "wrong": 3,
+          "exact": 5
+        },
+        "dated_unique": {
+          "n": 8,
+          "linked": 8,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "partial": {
+        "Rules": {
+          "n": 6,
+          "linked": 6,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 6,
+          "linked": 6,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 6,
+          "linked": 6,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_unique": {
+          "n": 6,
+          "linked": 6,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 6,
+          "linked": 6,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 6,
+          "linked": 6,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "grouped": {
+        "Rules": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_unique": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 2,
+          "linked": 2,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "tds": {
+        "Rules": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 5,
+          "correct": 5,
+          "wrong": 0,
+          "exact": 5
+        },
+        "amount_first": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_unique": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 5,
+          "linked": 5,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "late": {
+        "Rules": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "amount_first": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 10,
+          "correct": 10,
+          "wrong": 0,
+          "exact": 10
+        },
+        "amount_unique": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 10,
+          "correct": 10,
+          "wrong": 0,
+          "exact": 10
+        },
+        "dated_first": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_unique": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        }
+      },
+      "missing": {
+        "Rules": {
+          "n": 3,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        },
+        "Local": {
+          "n": 3,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        },
+        "amount_first": {
+          "n": 3,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        },
+        "amount_unique": {
+          "n": 3,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        },
+        "dated_first": {
+          "n": 3,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        },
+        "dated_unique": {
+          "n": 3,
+          "linked": 0,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 3
+        }
+      },
+      "tied_amounts": {
+        "Rules": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "Local": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 2,
+          "correct": 2,
+          "wrong": 0,
+          "exact": 2
+        },
+        "amount_first": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 10,
+          "correct": 6,
+          "wrong": 4,
+          "exact": 6
+        },
+        "amount_unique": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 0,
+          "correct": 0,
+          "wrong": 0,
+          "exact": 0
+        },
+        "dated_first": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 10,
+          "correct": 6,
+          "wrong": 4,
+          "exact": 6
+        },
+        "dated_unique": {
+          "n": 10,
+          "linked": 10,
+          "proposed": 1,
+          "correct": 1,
+          "wrong": 0,
+          "exact": 1
+        }
+      }
+    },
+    "any_finding": {
+      "clean": {
+        "n": 77,
+        "Rules": 77,
+        "Local": 5
+      },
+      "D01": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D02": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D03": {
+        "n": 3,
+        "Rules": 3,
+        "Local": 3
+      },
+      "D04": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D05": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D06": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D07": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D08": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D09": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      },
+      "D10": {
+        "n": 2,
+        "Rules": 2,
+        "Local": 2
+      }
+    },
+    "wrong_amount_or_date": {
+      "Rules": 100,
+      "Local": 0
+    }
+  }
+}
