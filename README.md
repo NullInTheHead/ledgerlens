@@ -1,6 +1,6 @@
 # LedgerLens
 
-**[Open the interactive demo](https://huggingface.co/spaces/NullInTheHead/ledgerlens)** · [Full-screen preview](https://nullinthehead-ledgerlens.static.hf.space/) · [Run locally](#start-the-review-desk-with-docker-compose)
+**[Open the interactive demo](https://huggingface.co/spaces/NullInTheHead/ledgerlens)** · [Eight-page report](docs/technical-report.pdf) · [Full-screen preview](https://nullinthehead-ledgerlens.static.hf.space/) · [Run locally](#start-the-review-desk-with-docker-compose)
 
 Try **Skewed scan**, select **Total** to locate the source, inspect the grouped debit and record a decision. View your edits in **History**. The preview uses 26 precomputed synthetic development invoices. Decisions live only in this browser tab until reset or reload. Use the local app for uploads, live OCR and persistent review history.
 
@@ -60,6 +60,8 @@ Open [localhost:8764](http://127.0.0.1:8764/). The first launch can take time wh
 
 Use only trusted synthetic examples. Run on loopback. There is no authentication, encryption or production sandbox. Inputs, cached OCR and reviewer edits remain in the ignored local data directory. The application displays a simulation of accounting checks. It cannot authenticate suppliers, assess tax compliance or certify that a payment settled an invoice.
 
+For a folder of synthetic invoices and a matching CSV statement, follow the [batch intake guide](docs/intake.md). It describes the three supported statement formats, how to inspect a run and what happens when a file is rejected. Folder intake has a separate decoder deadline. The upload endpoint uses the in-process reader.
+
 ## How a decision is made
 
 1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each parsed header and total retains a page, bounding box and source quote.
@@ -67,6 +69,10 @@ Use only trusted synthetic examples. Run on loopback. There is no authentication
 3. **Validate** against seventeen checks, including duplicate suspicion, per-line arithmetic, totals, supplier identifier format and support in the source. The rate list, state subset, date and tolerances in [policy.json](ledgerlens/policy.json) are simulation parameters.
 4. **Match** against debits within 90 days. Show contributions from amount, reference, supplier and timing. Exact amounts alone cannot pass. Ambiguous, partial and grouped payments go to review.
 5. **Route** to proposed acceptance or review. The UI uses the quality gate. SQLite stores the initial evidence and append-only review actions. Corrected values are logged separately and do not rerun the policy.
+
+### A matching failure worth reproducing
+
+When two debits had the same amount, choosing the first could pick the wrong supplier. In the frozen test set, four of ten such ties produced a wrong amount-only selection. The simpler rule of accepting only unique amounts was competitive. [Matching diagnostics](docs/diagnostics.md) break down the alternatives by payment type and describe a later fix for contradictory supplier names. The local desk now blanks disputed headers before matching and requires the reviewer to resolve them before approval. The original study figures stay frozen.
 
 ## Verify the results
 
@@ -83,6 +89,7 @@ python -m ledgerlens.llm_comparison --check
 python -m ledgerlens.gemini_report --check
 python -m ledgerlens.header_report --check
 python -m ledgerlens.public_report --check
+python -m ledgerlens.diagnostics --check
 ```
 
 ## Reproduce the experiments
@@ -133,6 +140,10 @@ renamed fields. Nineteen requests succeeded. The last returned HTTP 503 and coun
 as six misses. Twelve documents passed validation, compared with eight from exact labels.
 This is a small extraction experiment. The [protocol](docs/gemini.md) keeps hosted inference
 separate from the local review desk.
+
+## Full-invoice routing
+
+The [separate routing experiment](docs/routing.md) compares human review, rules, local Qwen, hosted Gemini and several fallback policies. Its [registered protocol](reports/routing/protocol.md) fixes 20 synthetic development invoices and 100 test invoices, with deterministic line-item parsing and bank matching. Inspect [the experiment folder](reports/routing/) for the available artifacts. Only a published run manifest and corresponding results support claims about these policies. The excerpt scores above do not measure end-to-end routing.
 
 ## Run a disposable Docker session
 

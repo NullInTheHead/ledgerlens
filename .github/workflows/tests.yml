@@ -32,3 +32,6 @@ jobs:
         run: python -m ledgerlens.public_report --check
       - name: Verify validation, bank matching and counterparty controls
         run: python -m ledgerlens.diagnostics --check
+      - name: Reproduce routing decisions after the development freeze
+        if: ${{ hashFiles('reports/routing/freeze.json') != '' }}
+        run: python -m ledgerlens.routing --check
