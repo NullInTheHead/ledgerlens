@@ -68,7 +68,10 @@ def test_malformed_corrections_do_not_append_a_review(api, edits):
 
 
 def test_corrupt_pdf_does_not_enter_queue(api):
+    from pathlib import Path
+
     assert api.post("/upload", files={"file": ("corrupt.pdf", b"%PDF invalid")}).status_code == 422
+    assert not Path("data/uploads").exists()
     assert len(api.get("/queue").json()) == 1
 
 
@@ -88,3 +91,37 @@ def test_health_checks_seeded_database_without_exposing_details(api, tmp_path, m
 def test_browser_does_not_cache_evidence(api):
     for path in ("/queue", "/image/1/0", "/audit/1"):
         assert api.get(path).headers["Cache-Control"] == "no-store"
+
+
+def test_same_bytes_reopen_history_without_overwriting_the_source(api, monkeypatch):
+    from pathlib import Path
+
+    original = Path("demo.pdf").read_bytes()
+    monkeypatch.setattr(web, "read_case", lambda *_: pytest.fail("parsed same bytes twice"))
+    upload = {"file": ("copy.pdf", original)}
+    assert api.post("/upload", files=upload).json() == {
+        "id": 1,
+        "existing": True,
+        "reviewed": False,
+    }
+    action = dict(
+        actor="Reviewer", action="Escalated", opened=datetime.now(timezone.utc).isoformat()
+    )
+    assert api.post("/review/1", json=action).status_code == 200
+    assert api.post("/upload", files=upload).json()["reviewed"]
+    assert len(api.get("/queue").json()) == 1
+    assert len(api.get("/audit/1").json()) == 2
+    assert not Path("data/uploads").exists()
+
+
+def test_reissued_invoice_checked_against_existing_extractions(api):
+    before = api.get("/queue").json()[0]
+    inv = generate(0, random.Random(42), "dev", [])
+    new_bytes = render(inv, 0, extra="Reissued copy")
+    result = api.post("/upload", files={"file": ("reissued.pdf", new_bytes)})
+    assert result.json() == {"id": 2, "existing": False, "reviewed": False}
+    cases = {row["id"]: row for row in api.get("/queue").json()}
+    assert cases[1] == before
+    assert cases[2]["decision"] == "REVIEW"
+    assert "R_DUPLICATE_SUSPECT" in cases[2]["reasons"]
+    assert api.get("/image/2/0").content.startswith(b"\x89PNG")

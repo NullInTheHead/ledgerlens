@@ -33,28 +33,35 @@ def dataset(split, root=Path("data"), allow_test=False):
     return records, bank
 
 
-def analyze(paths, bank, cache=None):
-    cases = []
-    for path in paths:
+def read_case(path, blob, cache=None):
+    start = perf_counter()
+    doc = ingest(blob, cache)
+    read_time = perf_counter() - start
+    case = dict(path=str(path), doc=doc, read_time=read_time)
+    for backend in ["rules", "local"]:
         start = perf_counter()
-        doc = ingest(path.read_bytes(), cache)
-        read_time = perf_counter() - start
-        case = dict(path=str(path), doc=doc, read_time=read_time)
-        for backend in ["rules", "local"]:
-            start = perf_counter()
-            extraction = extract(doc, backend)
-            case[backend] = dict(result=extraction, seconds=perf_counter() - start)
-        cases.append(case)
+        extraction = extract(doc, backend)
+        case[backend] = dict(result=extraction, seconds=perf_counter() - start)
+    return case
+
+
+def assess(cases, bank, history=()):
+    """Prior desk entries are evidence for new uploads. Their own decisions stay frozen."""
     for backend in ["rules", "local"]:
         invoices = [case[backend]["result"].invoice for case in cases]
+        peers = [*history, *invoices]
         for index, case in enumerate(cases):
             start = perf_counter()
             candidate = case[backend]
-            proposal = match(invoices[index], bank, invoices)
-            findings = validate(candidate["result"], case["doc"], invoices[:index])
+            proposal = match(invoices[index], bank, peers)
+            findings = validate(candidate["result"], case["doc"], peers[: len(history) + index])
             candidate.update(proposal=proposal, findings=findings)
             candidate["seconds"] += perf_counter() - start
     return cases
+
+
+def analyze(paths, bank, cache=None):
+    return assess([read_case(path, path.read_bytes(), cache) for path in paths], bank)
 
 
 def route(case, policy="Fallback", quality=CONFIG["quality"]):

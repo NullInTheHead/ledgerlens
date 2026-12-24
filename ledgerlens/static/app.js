@@ -74,6 +74,7 @@ function showPage(index,span){
 }
 async function openDocument(d){
   current=d;
+  notice();
   opened=new Date().toISOString();
   $('#source').style.visibility='visible';
   $('nav .active')?.classList.remove('active');
@@ -120,6 +121,7 @@ async function openDocument(d){
   });
   if(d.outcome){
     const audit=await request('/audit/'+d.id);
+    if (current!==d) return;
     panel.append(node('h3','Review history'));
     for (const event of audit){
       const data=JSON.parse(event.payload);
@@ -174,9 +176,10 @@ $('.upload input').onchange=async e=>{
   notice('Reading locally…');
   try{
     const r=await request('/upload',{method:'POST',body:data});
-    $('#mode').value='Shadow';$('#reason').value='';$('#search').value='';
+    $('#mode').value=r.reviewed?'History':'Shadow';
+    $('#reason').value='';$('#search').value='';
     await refresh(r.id);
-    notice();
+    if(r.existing)notice(r.reviewed?'Already reviewed. Showing the recorded decision.':'Already in the inbox. Showing the original.');
   }catch(e){notice(e.message);}
   finally{e.target.value='';}
 };

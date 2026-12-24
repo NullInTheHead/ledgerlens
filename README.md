@@ -52,7 +52,7 @@ Open [localhost:8764](http://127.0.0.1:8764/). The first launch can take time wh
 * Select **INV-2303**. Click Total to highlight OCR evidence on the skewed scan. Compare the read quality with the failed table checks.
 * Search **INV-2314**. Compare the two records, then filter for duplicate suspects to isolate the later invoice.
 * Choose **Shadow** to include proposed acceptances. Search **INV-2301**, inspect the matched debit and approve the synthetic invoice. The **History** filter shows the recorded action. Alt+1 through Alt+4 select duplicate, escalate, reject and approve.
-* Add a locally generated PDF, JPEG or PNG from the development set, up to 6 MB. New uploads are scored individually against the demo statement. They lack the batch's cross-document checks.
+* Add a locally generated PDF, JPEG or PNG from the development set, up to 6 MB. New uploads are checked against the demo statement and previous extractions for duplicates and grouped debits. An identical file opens its existing record, even after review. Later uploads never rewrite earlier proposals.
 
 Use only trusted synthetic examples. Run on loopback. There is no authentication, encryption or production sandbox. Inputs, cached OCR and reviewer edits remain in the ignored local data directory. The application displays a simulation of accounting checks. It cannot authenticate suppliers, assess tax compliance or certify that a payment settled an invoice.
 

@@ -17,7 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .extract import page_image
 from .models import CONFIG, Invoice
-from .pipeline import analyze, dataset, route
+from .pipeline import analyze, assess, dataset, read_case, route
 from .synthetic import digest
 
 ROOT = Path(__file__).parent
@@ -170,16 +170,46 @@ def upload(file: UploadFile):
         raise HTTPException(413)
     if not blob.startswith((b"%PDF", b"\x89PNG", b"\xff\xd8")):
         raise HTTPException(415)
-    path = Path("data/uploads") / digest(blob)
-    path.parent.mkdir(exist_ok=True)
-    path.write_bytes(blob)
+    sha = digest(blob)
+    path = Path("data/uploads") / sha
+    with db() as con:
+        previous = existing(con, sha)
+        if previous:
+            return previous
+
     _, bank = dataset("dev")
     try:
-        case = analyze([path], bank, Path("data/cache"))[0]
+        case = read_case(path, blob)
     except Exception as exc:
         raise HTTPException(422, "Unable to read document") from exc
+
+    # OCR runs outside this short transaction. Two uploads that finish together
+    # must still see each other before deciding whether to propose a match.
     with db() as con:
-        return {"id": store(con, case)}
+        con.execute("BEGIN IMMEDIATE")
+        previous = existing(con, sha)
+        if previous:
+            return previous
+        history = [
+            Invoice.model_validate(json.loads(row["evidence"])["result"]["invoice"])
+            for row in con.execute("SELECT evidence FROM documents ORDER BY id")
+        ]
+        assess([case], bank, history)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(blob)
+        return {"id": store(con, case), "existing": False, "reviewed": False}
+
+
+def existing(con, sha):
+    row = con.execute(
+        """SELECT id, EXISTS(
+            SELECT 1 FROM audit WHERE doc=d.id AND actor!='LedgerLens'
+        ) AS reviewed FROM documents d WHERE sha=?""",
+        (sha,),
+    ).fetchone()
+    if row:
+        return {"id": row["id"], "existing": True, "reviewed": bool(row["reviewed"])}
+    return None
 
 
 class Action(BaseModel):
