@@ -2,10 +2,13 @@
 
 import io
 import json
+import logging
 import sqlite3
+import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
@@ -16,12 +19,15 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .extract import Extraction, page_image
+from .ingestion import Rejection, desk_run, parse, prepared_case
 from .models import CONFIG, Invoice
 from .pipeline import assess, dataset, read_case, route
 from .synthetic import LABELS, digest
 
 ROOT = Path(__file__).parent
 DB = Path("data/review.sqlite")
+DECODE_TIMEOUT = 60
+LOGGER = logging.getLogger(__name__)
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -36,7 +42,12 @@ async def local_only(request: Request, call_next):
         and origin != "http://" + request.headers.get("host", "")
     ):
         return Response(status_code=403)
-    if int(request.headers.get("content-length", 0)) > 6_100_000:
+    try:
+        size = int(request.headers.get("content-length", 0))
+    except ValueError:
+        return Response(status_code=400)
+    if not 0 <= size <= 6_100_000:
+        LOGGER.warning("Request rejected (size)")
         return Response(status_code=413)
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = (
@@ -67,7 +78,7 @@ def event(con, key, actor, action, payload):
     )
 
 
-def store(con, case):
+def store(con, case, *, run=None):
     d = route(case, "Quality gate")
     doc = case["doc"]
     evidence = jsonable_encoder(
@@ -77,6 +88,8 @@ def store(con, case):
             "quality": doc.quality,
             "pages": doc.pages,
             "config": CONFIG,
+            "run": run,
+            "document_sha": doc.sha,
         }
     )
     row = con.execute(
@@ -125,10 +138,11 @@ def seed():
     paths = [p for p, _ in records[:26]]
     cases = [read_case(p, p.read_bytes(), Path("data/cache")) for p in paths]
     assess_for_desk(cases, bank)
+    run = desk_run("seed", bank)
     with db() as con:
         con.executescript((ROOT / "schema.sql").read_text())
         for case in cases:
-            store(con, case)
+            store(con, case, run=run)
 
 
 def get(con, key):
@@ -192,42 +206,66 @@ def preview(key: int, page: int):
     blob = Path(row["path"]).read_bytes()
     if digest(blob) != row["sha"]:
         raise HTTPException(409, "Source changed")
+    path = Path(row["path"])
+    if path.name == "original":
+        cached = path.parent / f"page-{page + 1}.png"
+        if cached.is_file():
+            return Response(cached.read_bytes(), media_type="image/png")
     stream = io.BytesIO()
     page_image(blob, page).save(stream, format="PNG")
     return Response(stream.getvalue(), media_type="image/png")
+
+
+def refused(code, status, message):
+    # Never include raw exception text, filenames, paths or invoice content.
+    LOGGER.warning("Upload rejected (%s)", code)
+    raise HTTPException(status, message)
 
 
 @app.post("/upload")
 def upload(file: UploadFile):
     blob = file.file.read(6_000_001)
     if not 0 < len(blob) <= 6_000_000:
-        raise HTTPException(413)
+        refused("size", 413, "Use a non-empty document up to 6 MB.")
     if not blob.startswith((b"%PDF", b"\x89PNG", b"\xff\xd8")):
-        raise HTTPException(415)
+        refused("type", 415, "Expected a PDF, PNG or JPEG.")
     sha = digest(blob)
-    path = Path("data/uploads") / sha
     with db() as con:
         previous = existing(con, sha)
         if previous:
             return previous
 
     _, bank = dataset("dev")
-    try:
-        case = read_case(path, blob)
-    except Exception as exc:
-        raise HTTPException(422, "Unable to read document") from exc
-
-    # OCR runs outside this short transaction. Two uploads that finish together
-    # must still see each other before deciding whether to propose a match.
-    with db() as con:
-        con.execute("BEGIN IMMEDIATE")
-        previous = existing(con, sha)
-        if previous:
-            return previous
-        assess_for_desk([case], bank, history_for_desk(con))
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(blob)
-        return {"id": store(con, case), "existing": False, "reviewed": False}
+    target = Path("data/uploads") / sha
+    run = desk_run("upload", bank, DECODE_TIMEOUT)
+    with tempfile.TemporaryDirectory(dir=DB.parent) as name:
+        folder = Path(name)
+        (folder / "original").write_bytes(blob)
+        start = perf_counter()
+        try:
+            doc = parse(folder, DECODE_TIMEOUT)
+        except Rejection as exc:
+            if str(exc) == "decode_timeout":
+                refused("timeout", 422, "Reading the document exceeded the time limit.")
+            refused("document", 422, "Unable to read this document.")
+        if doc.sha != sha:
+            refused("digest", 422, "Uploaded source changed.")
+        case = prepared_case(doc, target / "original", perf_counter() - start)
+        # Decode outside the transaction. A simultaneous duplicate can still win the race.
+        with db() as con:
+            con.execute("BEGIN IMMEDIATE")
+            previous = existing(con, sha)
+            if previous:
+                return previous
+            assess_for_desk([case], bank, history_for_desk(con))
+            target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            if target.exists() or target.is_symlink():
+                refused("existing_source", 409, "An untracked source needs local inspection.")
+            for path in folder.iterdir():
+                path.chmod(0o400)
+            key = store(con, case, run=run)
+            folder.rename(target)
+            return {"id": key, "existing": False, "reviewed": False}
 
 
 def existing(con, sha):

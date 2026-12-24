@@ -97,7 +97,7 @@ def test_same_bytes_reopen_history_without_overwriting_the_source(api, monkeypat
     from pathlib import Path
 
     original = Path("demo.pdf").read_bytes()
-    monkeypatch.setattr(web, "read_case", lambda *_: pytest.fail("parsed same bytes twice"))
+    monkeypatch.setattr(web, "parse", lambda *_: pytest.fail("parsed same bytes twice"))
     upload = {"file": ("copy.pdf", original)}
     assert api.post("/upload", files=upload).json() == {
         "id": 1,
@@ -160,3 +160,40 @@ def test_disputed_header_cannot_prefill_or_approve(api, key, label, value, corre
     payload = json.loads(api.get("/audit/2").json()[-1]["payload"])
     assert payload["before"][key] is None
     assert str(payload["after"][key]) == correction
+
+
+def test_web_timeout_discards_staging_and_does_not_log_document(api, monkeypatch, caplog):
+    from pathlib import Path
+
+    monkeypatch.setattr(web, "DECODE_TIMEOUT", 0.001)
+    response = api.post("/upload", files={"file": ("private.pdf", b"%PDF-private-sentinel")})
+    assert response.status_code == 422
+    assert "time limit" in response.json()["detail"]
+    assert "Upload rejected (timeout)" in caplog.text
+    assert "private" not in caplog.text
+    assert not list(Path("data").glob("tmp*"))
+    assert not Path("data/uploads").exists()
+    assert len(api.get("/queue").json()) == 1
+
+
+def test_upload_persists_evidence_and_reuses_bounded_render(api, monkeypatch):
+    from pathlib import Path
+
+    from ledgerlens.synthetic import digest
+
+    inv = generate(1, random.Random(52), "dev", [])
+    data = render(inv, 0)
+    result = api.post("/upload", files={"file": ("../invoice.pdf", data)}).json()
+    assert result["id"] == 2
+    q = next(row for row in api.get("/queue").json() if row["id"] == 2)
+    assert q["document_sha"] == digest(data)
+    assert q["run"]["origin"] == "upload"
+    assert q["run"]["timeout_seconds"] == 60
+    assert q["run"]["model_calls"] == 0
+    assert len(q["run"]["sources"]["web"]) == len(q["run"]["config_sha"]) == 64
+    folder = Path("data/uploads") / digest(data)
+    assert (folder / "document.json").is_file()
+    assert (folder / "original").read_bytes() == data
+    assert not Path("invoice.pdf").exists()
+    monkeypatch.setattr(web, "page_image", lambda *_: pytest.fail("render repeated"))
+    assert api.get("/image/2/0").content == (folder / "page-1.png").read_bytes()

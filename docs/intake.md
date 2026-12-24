@@ -33,7 +33,7 @@ Direction can be DR, CR, debit or credit. INR amounts accept plain digits and up
 ## Boundaries and failures
 
 * A batch may contain up to 32 entries, 32,000,000 input bytes and 2,000 accepted bank rows. Each regular file is limited to 6,000,000 bytes. The importer rejects symbolic links and special files. A file's signature or statement headers determine its type.
-* Each PDF, PNG or JPEG runs in a separate decoder process. The timeout covers Python startup, PDF decoding, OCR and rendering. It defaults to 60 seconds, with an upper bound of 300. The existing parser enforces up to five unlocked PDF pages and a 12-megapixel image limit. A timeout terminates the child and discards staged evidence. This is process isolation with a deadline, not a full security sandbox. The timeout does not cover classification, matching or database writes.
+* Each PDF, PNG or JPEG runs in a separate decoder process. The timeout covers Python startup, PDF decoding, OCR and rendering. It defaults to 60 seconds, with an upper bound of 300. The existing parser enforces up to five unlocked PDF pages and a 12-megapixel image limit. A timeout terminates the child and discards staged evidence. This isolates the decoder and limits its runtime. The application still requires a trusted local environment. The timeout does not cover classification, matching or database writes.
 * Exit 0 indicates a successful batch, including already-seen files. Exit 1 means a rejected input. Any rejection except an exact duplicate disables automatic matching for the entire batch. Valid invoices still enter the desk for review. Exit 2 means the command could not run, such as a missing development vocabulary, an invalid folder or an unavailable database.
 * Output includes a run ID, counts and rejection codes keyed by one-based position in filename order. It excludes names, paths, values and source text. The transaction count is the number in scope, including previously stored statements repeated in this batch.
 
@@ -63,3 +63,10 @@ python -m pytest tests/test_bank_csv.py tests/test_intake.py tests/test_review_r
 ```
 
 The tests use isolated temporary databases. They cover misnamed files, immutable evidence, repeat imports after a review, invalid CSV rows, a real child-process deadline, mixed valid and rejected batches, and individual review reasons. Image metadata tests use deterministic OCR spans to avoid requiring model execution. The separate pipeline suite contains a real skewed OCR check.
+
+
+## Local web uploads
+
+New browser uploads use the same isolated PDF and OCR decoder with a 60-second deadline. The temporary directory is discarded on failure. Rejections log a fixed reason code without including names, locations or document text. A successful upload saves the original, page images, positions and reading quality under a content digest. Opening its preview reuses the saved PNG. Documents stored by older versions and generated seed records continue to use the original preview path.
+
+Newly seeded and uploaded records include the policy digest, source file digests, package versions, classifier details, statement digest and a Git revision when available. A container without Git still records source digests. The local classifier uses no language model prompt. Imported records link to a batch run with the corresponding metadata. Earlier audit entries are preserved. The deadline covers decoding, OCR and initial rendering. Classification and matching are measured separately.

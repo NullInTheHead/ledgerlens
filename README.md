@@ -60,7 +60,7 @@ Open [localhost:8764](http://127.0.0.1:8764/). The first launch can take time wh
 
 Use only trusted synthetic examples. Run on loopback. There is no authentication, encryption or production sandbox. Inputs, cached OCR and reviewer edits remain in the ignored local data directory. The application displays a simulation of accounting checks. It cannot authenticate suppliers, assess tax compliance or certify that a payment settled an invoice.
 
-For a folder of synthetic invoices and a matching CSV statement, follow the [batch intake guide](docs/intake.md). It describes the three supported statement formats, how to inspect a run and what happens when a file is rejected. Folder intake has a separate decoder deadline. The upload endpoint uses the in-process reader.
+For a folder of synthetic invoices and a matching CSV statement, follow the [batch intake guide](docs/intake.md). It describes the three supported statement formats, how to inspect a run and what happens when a file is rejected. Browser uploads and folder imports run the decoder in a separate process with a 60-second default deadline.
 
 ## How a decision is made
 
