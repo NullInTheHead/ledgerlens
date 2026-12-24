@@ -1,5 +1,9 @@
 # LedgerLens
 
+**[Open the interactive demo](https://huggingface.co/spaces/NullInTheHead/ledgerlens)** · [Full-screen preview](https://nullinthehead-ledgerlens.static.hf.space/) · [Run locally](#start-the-review-desk-with-docker-compose)
+
+Try **Skewed scan**, select **Total** to locate the source, inspect the grouped debit and record a decision. View your edits in **History**. The preview uses 26 precomputed synthetic development invoices. Decisions live only in this browser tab until reset or reload. Use the local app for uploads, live OCR and persistent review history.
+
 [![tests](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml)
 
 [![container](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml)
