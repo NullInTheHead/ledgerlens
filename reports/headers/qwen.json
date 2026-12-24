@@ -1,0 +1,645 @@
+{
+  "fingerprint": "76fe43207af80133c763f169ee279240981091573458d49da1891f0d7a473af1",
+  "rows": [
+    {
+      "id": "S21",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 17.381,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S22",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 4,\n  \"supplier\": 3,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 16.944,
+      "prompt_tokens": 190,
+      "output_tokens": 45
+    },
+    {
+      "id": "S23",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 22.665,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S24",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 16.581,
+      "prompt_tokens": 180,
+      "output_tokens": 45
+    },
+    {
+      "id": "S25",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 4,\n  \"supplier\": 2,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 26.58,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S26",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 7,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 27.504,
+      "prompt_tokens": 192,
+      "output_tokens": 45
+    },
+    {
+      "id": "S27",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 20.018,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S28",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 27.48,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S29",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 2,\n  \"subtotal\": 1,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 22.921,
+      "prompt_tokens": 173,
+      "output_tokens": 45
+    },
+    {
+      "id": "S30",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 4,\n  \"subtotal\": 3,\n  \"tax\": 6,\n  \"total\": 1\n}",
+      "error": null,
+      "seconds": 19.627,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S31",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 4,\n  \"subtotal\": 3,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 16.752,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S32",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 7,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 12.229,
+      "prompt_tokens": 192,
+      "output_tokens": 45
+    },
+    {
+      "id": "S33",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 10.461,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S34",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.098,
+      "prompt_tokens": 177,
+      "output_tokens": 45
+    },
+    {
+      "id": "S35",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 4,\n  \"supplier\": 2,\n  \"subtotal\": 3,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.735,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S36",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.677,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S37",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 13.054,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S38",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 10.116,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S39",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 3,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 7.938,
+      "prompt_tokens": 180,
+      "output_tokens": 45
+    },
+    {
+      "id": "S40",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 1,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 6.555,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S41",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 8.926,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S42",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 3,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 8.776,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S43",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 9.662,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S44",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 7.659,
+      "prompt_tokens": 181,
+      "output_tokens": 45
+    },
+    {
+      "id": "S45",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.422,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S46",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 5,\n  \"subtotal\": 4,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 8.218,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S47",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.255,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S48",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 10.557,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S49",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 8.204,
+      "prompt_tokens": 173,
+      "output_tokens": 45
+    },
+    {
+      "id": "S50",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 8.204,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S51",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 8.431,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S52",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 0,\n  \"supplier\": 2,\n  \"subtotal\": 3,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 8.113,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S53",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 11.841,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S54",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.594,
+      "prompt_tokens": 177,
+      "output_tokens": 45
+    },
+    {
+      "id": "S55",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.617,
+      "prompt_tokens": 192,
+      "output_tokens": 45
+    },
+    {
+      "id": "S56",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 10.114,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S57",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 6.434,
+      "prompt_tokens": 192,
+      "output_tokens": 45
+    },
+    {
+      "id": "S58",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 8,\n  \"tax\": 9,\n  \"total\": 1\n}",
+      "error": null,
+      "seconds": 7.624,
+      "prompt_tokens": 244,
+      "output_tokens": 45
+    },
+    {
+      "id": "S59",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 2,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 6.139,
+      "prompt_tokens": 179,
+      "output_tokens": 45
+    },
+    {
+      "id": "S60",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 7,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 6.417,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S61",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 4,\n  \"subtotal\": 2,\n  \"tax\": 3,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 6.787,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S62",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 6,\n  \"subtotal\": 2, \"tax\": 3, \"total\": 4\n}",
+      "error": null,
+      "seconds": 9.981,
+      "prompt_tokens": 194,
+      "output_tokens": 44
+    },
+    {
+      "id": "S63",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 2,\n  \"subtotal\": 9,\n  \"tax\": 5,\n  \"total\": 1\n}",
+      "error": null,
+      "seconds": 10.964,
+      "prompt_tokens": 242,
+      "output_tokens": 45
+    },
+    {
+      "id": "S64",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 4,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 8.39,
+      "prompt_tokens": 179,
+      "output_tokens": 45
+    },
+    {
+      "id": "S65",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 2,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 11.504,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S66",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 9.274,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S67",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 13.182,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S68",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 4,\n  \"supplier\": 2,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 11.492,
+      "prompt_tokens": 244,
+      "output_tokens": 45
+    },
+    {
+      "id": "S69",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 4,\n  \"supplier\": 2,\n  \"subtotal\": 2,\n  \"tax\": 3,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 6.011,
+      "prompt_tokens": 173,
+      "output_tokens": 45
+    },
+    {
+      "id": "S70",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 6.625,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S71",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 6.422,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S72",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 4,\n  \"subtotal\": 2,\n  \"tax\": 3,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 6.407,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S73",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 10.645,
+      "prompt_tokens": 244,
+      "output_tokens": 45
+    },
+    {
+      "id": "S74",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 8.669,
+      "prompt_tokens": 176,
+      "output_tokens": 45
+    },
+    {
+      "id": "S75",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 11.505,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S76",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 34.632,
+      "prompt_tokens": 190,
+      "output_tokens": 45
+    },
+    {
+      "id": "S77",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 0,\n  \"supplier\": 2,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 51.454,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S78",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 7,\n  \"tax\": 8,\n  \"total\": 9\n}",
+      "error": null,
+      "seconds": 34.929,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S79",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 4,\n  \"subtotal\": 2,\n  \"tax\": 2,\n  \"total\": 2\n}",
+      "error": null,
+      "seconds": 19.145,
+      "prompt_tokens": 180,
+      "output_tokens": 45
+    },
+    {
+      "id": "S80",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 23.515,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S81",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 4,\n  \"supplier\": 5,\n  \"subtotal\": 6,\n  \"tax\": 1,\n  \"total\": 2\n}",
+      "error": null,
+      "seconds": 16.805,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S82",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 0,\n  \"supplier\": 2,\n  \"subtotal\": 4, \"tax\": 3, \"total\": 4\n}",
+      "error": null,
+      "seconds": 17.843,
+      "prompt_tokens": 190,
+      "output_tokens": 44
+    },
+    {
+      "id": "S83",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 7,\n  \"tax\": 8,\n  \"total\": 9\n}",
+      "error": null,
+      "seconds": 21.901,
+      "prompt_tokens": 244,
+      "output_tokens": 45
+    },
+    {
+      "id": "S84",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 3,\n  \"supplier\": 4,\n  \"subtotal\": 5,\n  \"tax\": 6,\n  \"total\": 7\n}",
+      "error": null,
+      "seconds": 16.452,
+      "prompt_tokens": 179,
+      "output_tokens": 45
+    },
+    {
+      "id": "S85",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 21.985,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S86",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 3,\n  \"subtotal\": 2,\n  \"tax\": 4,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 17.574,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S87",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 3,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 22.729,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S88",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 2,\n  \"subtotal\": 3,\n  \"tax\": 3,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 20.826,
+      "prompt_tokens": 245,
+      "output_tokens": 45
+    },
+    {
+      "id": "S89",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 15.342,
+      "prompt_tokens": 173,
+      "output_tokens": 45
+    },
+    {
+      "id": "S90",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 6,\n  \"tax\": 7,\n  \"total\": 8\n}",
+      "error": null,
+      "seconds": 15.883,
+      "prompt_tokens": 192,
+      "output_tokens": 45
+    },
+    {
+      "id": "S91",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 3,\n  \"tax\": 4,\n  \"total\": 5\n}",
+      "error": null,
+      "seconds": 19.886,
+      "prompt_tokens": 190,
+      "output_tokens": 45
+    },
+    {
+      "id": "S92",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 6,\n  \"tax\": 7,\n  \"total\": 8\n}",
+      "error": null,
+      "seconds": 20.741,
+      "prompt_tokens": 191,
+      "output_tokens": 45
+    },
+    {
+      "id": "S93",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 38.309,
+      "prompt_tokens": 242,
+      "output_tokens": 45
+    },
+    {
+      "id": "S94",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 17.318,
+      "prompt_tokens": 175,
+      "output_tokens": 45
+    },
+    {
+      "id": "S95",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 19.146,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S96",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 18.38,
+      "prompt_tokens": 194,
+      "output_tokens": 45
+    },
+    {
+      "id": "S97",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 0,\n  \"supplier\": 2,\n  \"subtotal\": 2,\n  \"tax\": 3,\n  \"total\": 4\n}",
+      "error": null,
+      "seconds": 21.606,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    },
+    {
+      "id": "S98",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 4,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 28.62,
+      "prompt_tokens": 242,
+      "output_tokens": 45
+    },
+    {
+      "id": "S99",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 5,\n  \"supplier\": 4,\n  \"subtotal\": 1,\n  \"tax\": 2,\n  \"total\": 3\n}",
+      "error": null,
+      "seconds": 32.859,
+      "prompt_tokens": 180,
+      "output_tokens": 45
+    },
+    {
+      "id": "S100",
+      "raw": "{\n  \"number\": 1,\n  \"issued\": 2,\n  \"supplier\": 3,\n  \"subtotal\": 4,\n  \"tax\": 5,\n  \"total\": 6\n}",
+      "error": null,
+      "seconds": 24.378,
+      "prompt_tokens": 193,
+      "output_tokens": 45
+    }
+  ]
+}
