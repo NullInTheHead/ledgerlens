@@ -28,7 +28,8 @@ root = Path("reports/routing")
 rows = json.loads((root / "test.json").read_text())["rows"]
 answers = json.loads((root / "test-readings.json").read_text())
 offline = {
-    name for name, reading in answers.items()
+    name
+    for name, reading in answers.items()
     if reading["gemini"]["attempts"][-1].get("error") == "HTTP 503"
 }
 responded = [r for r in rows["R2"] if r["id"] not in offline]
