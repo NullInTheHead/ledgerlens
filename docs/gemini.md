@@ -38,3 +38,28 @@ Run `python -m ledgerlens.gemini_report --check` to recompute the table offline.
 key is needed for verification. The hosted route identified all 24 aliased positions on
 these four examples. This is an observation on deliberately chosen cases. It does not
 establish that sending a real invoice to a hosted model would be appropriate.
+
+## Extending the comparison to 100 excerpts
+
+The follow-up uses S21–S100, sixteen new cases per condition. Their issue dates
+run backwards from September 30, 2026 to keep every date unique and earlier than
+the fixed decoy due date. The four missing fields rotate equally often. The
+prompt, six output fields, decoding budget and validation checks stay frozen.
+The models see the same excerpts. We report the 80 new cases separately, then
+pool them with S01–S20, retaining the S20 failure. These remain synthetic text
+excerpts, separate from the frozen 100-invoice settlement study.
+
+Generate the follow-up locally with the original weights and llama.cpp binary.
+
+```sh
+python -m ledgerlens.llm_challenge --run-local --model gemma --extension
+python -m ledgerlens.llm_challenge --run-local --model qwen --extension
+```
+
+For the hosted follow-up, send at most one generation per new case. Count an
+unavailable service (HTTP 5xx), transport failure, truncated output or malformed
+answer as a miss. Save outcomes before continuing. Stop on quota, authorization or
+request errors and leave unattempted cases pending. Never infer their results.
+A combined hosted score requires all 100 outcomes. Report per-condition field
+accuracy, exact documents, proposals and unsafe proposals alongside the rules
+baseline. Use the original Wilson intervals for document-level counts.

@@ -7,7 +7,7 @@ import random
 import re
 import time
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -96,21 +96,24 @@ class Example:
 
 def fixture(index: int) -> Example:
     """Use fresh supplier IDs, amounts, dates and permutations for every stress case."""
+    if not 0 <= index < 100:
+        raise ValueError("Expected a synthetic example index in [0, 100)")
     rng = random.Random(SEED + index)
     kind = KINDS[index % len(KINDS)]
     prefix = f"27FAKEX{8000 + index}Q1Z"
     amount = rng.randint(10_000, 400_000)
     tax = (amount * 18 + 50) // 100
+    day = index if index < 20 else 19 - index
     values = {
         "number": f"BL-{rng.randint(11000, 99999)}",
-        "issued": date(2026, 10, 1 + index).isoformat(),
+        "issued": (date(2026, 10, 1) + timedelta(days=day)).isoformat(),
         "supplier": prefix + check_digit(prefix),
         "subtotal": money(amount),
         "tax": money(tax),
         "total": money(amount + tax + (500 if kind == "bad_sum" else 0)),
     }
     if kind == "missing":
-        del values[("tax", "supplier", "issued", "total")[index // len(KINDS)]]
+        del values[("tax", "supplier", "issued", "total")[(index // len(KINDS)) % 4]]
     labels = ALIASES if kind == "aliases" else LABELS
     lines = [(k, f"{labels[k]}: {v}") for k, v in values.items()]
     if kind == "decoys":
@@ -130,6 +133,12 @@ def fixture(index: int) -> Example:
         [text for _, text in lines],
         {k: indices.get(k, 0) for k in LABELS},
     )
+
+
+def challenge(extension=False):
+    """The first twenty examples are frozen. The follow-up has its own cache."""
+    indices = range(20, 100) if extension else range(20)
+    return [fixture(i) for i in indices]
 
 
 def _unique(pairs):
@@ -243,8 +252,8 @@ def fingerprint(items, model=GEMMA):
     return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
 
 
-def run(server, gguf, lock, model=GEMMA):
-    items = [fixture(i) for i in range(20)]
+def run(server, gguf, lock, model=GEMMA, *, extension=False):
+    items = challenge(extension)
     cache = model.cache / fingerprint(items, model)
     cache.mkdir(parents=True, exist_ok=True)
     with gguf.open("rb") as f:
@@ -286,10 +295,11 @@ def run(server, gguf, lock, model=GEMMA):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-local", action="store_true", required=True)
+    parser.add_argument("--extension", action="store_true", help="Run S21–S100 only")
     parser.add_argument("--server", type=Path, default=SERVER)
     parser.add_argument("--gguf", type=Path)
     parser.add_argument("--model", choices=MODELS, default="gemma")
     parser.add_argument("--lock", type=Path, default=Path("data/llm.lock"))
     args = parser.parse_args()
     chosen = MODELS[args.model]
-    run(args.server, args.gguf or chosen.gguf, args.lock, chosen)
+    run(args.server, args.gguf or chosen.gguf, args.lock, chosen, extension=args.extension)

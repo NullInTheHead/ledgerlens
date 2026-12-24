@@ -181,3 +181,20 @@ def test_followup_rejects_model_substitution():
     assert "| Qwen2.5 1.5B | 120/120 | 20/20" in report
     with pytest.raises(ValueError, match="configuration changed"):
         comparison(first, first)
+
+
+def test_follow_up_has_unique_cases_and_balanced_missing_fields():
+    from collections import Counter
+
+    from ledgerlens.llm_challenge import KINDS, challenge, exact, reasons
+
+    first, followup = challenge(), challenge(extension=True)
+    assert [x.key for x in first + followup] == [f"S{i:02}" for i in range(1, 101)]
+    assert len({x.prompt() for x in first + followup}) == 100
+    assert Counter(x.kind for x in followup) == dict.fromkeys(KINDS, 16)
+    missing = Counter(k for x in followup for k, v in x.truth.items() if not v)
+    assert missing == dict.fromkeys(("tax", "supplier", "issued", "total"), 4)
+    for x in followup:
+        assert len(x.lines) <= 9
+        assert bool(reasons(x.lines, x.truth)) == (x.kind in {"missing", "bad_sum"})
+        assert (exact(x.lines) == x.truth) == (x.kind != "aliases")
