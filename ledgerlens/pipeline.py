@@ -54,9 +54,15 @@ def assess(cases, bank, history=()):
             start = perf_counter()
             candidate = case[backend]
             proposal = match(invoices[index], bank, peers)
+            if trace := case.get("trace"):
+                matched = perf_counter()
             findings = validate(candidate["result"], case["doc"], peers[: len(history) + index])
             candidate.update(proposal=proposal, findings=findings)
-            candidate["seconds"] += perf_counter() - start
+            end = perf_counter()
+            candidate["seconds"] += end - start
+            if trace:
+                trace.record(backend + ".match", start, matched)
+                trace.record(backend + ".validate", matched, end)
     return cases
 
 

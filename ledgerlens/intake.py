@@ -34,6 +34,7 @@ class Staged:
     payments: list[Payment]
     doc: Document | None = None
     seconds: float = 0.0
+    started_at: float = 0.0
 
     @property
     def destination(self):
@@ -73,7 +74,7 @@ def stage(position, root, blob, timeout):
             doc = parse(folder, timeout)
             if doc.sha != sha:
                 raise Rejection("source_mismatch")
-            return Staged(position, sha, folder, kind, [], doc, perf_counter() - start)
+            return Staged(position, sha, folder, kind, [], doc, perf_counter() - start, start)
     kind, payments = statement(blob)
     return Staged(position, sha, folder, kind, payments)
 
@@ -142,7 +143,10 @@ def save_batch(con, ready, rejections, run_info):
     if invoices and not any(Path("data/dev").glob("*.json")):
         raise ValueError("Missing development vocabulary")
     cases = [
-        prepared_case(item.doc, item.destination / "original", item.seconds) for item in invoices
+        prepared_case(
+            item.doc, item.destination / "original", item.seconds, started_at=item.started_at
+        )
+        for item in invoices
     ]
     history = web.history_for_desk(con)
     # An incomplete batch cannot establish uniqueness. Fail closed even if another

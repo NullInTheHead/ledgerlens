@@ -28,6 +28,7 @@ jobs:
           python -c "import json; assert len(json.load(open('inbox.json'))) == 26"
           curl -fsS http://127.0.0.1:8764/image/1/0 -o preview.png
           test -s preview.png
+          curl -fsS http://127.0.0.1:8764/trace/1 -o initial.json
           curl -fsS http://127.0.0.1:8764/review/1 \
             -H 'Content-Type: application/json' \
             -d '{"action":"Escalated","actor":"Smoke test","opened":"2026-01-01T00:00:00Z"}'
@@ -35,11 +36,17 @@ jobs:
         run: |
           docker compose up --force-recreate --wait --wait-timeout 90
           curl -fsS http://127.0.0.1:8764/audit/1 -o audit.json
+          curl -fsS http://127.0.0.1:8764/trace/1 -o final.json
           python - <<'PY'
           import json
           events = json.load(open("audit.json"))
           assert len(events) == 2
           assert events[-1]["actor"] == "Smoke test"
+          initial, final = json.load(open("initial.json")), json.load(open("final.json"))
+          assert initial["source"] == "seed" and initial["review"] is None
+          assert len(initial["trace"]["spans"]) == 8
+          assert initial["trace"] == final["trace"] and final["review"] == "Escalated"
+          assert "Smoke test" not in json.dumps(final)
           assert events[-1]["action"] == "Escalated"
           PY
       - if: always()

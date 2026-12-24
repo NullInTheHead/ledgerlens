@@ -11,6 +11,7 @@ from time import perf_counter
 from .extract import Document, extract
 from .models import CONFIG
 from .synthetic import digest
+from .tracing import Recorder
 
 ROOT = Path(__file__).resolve().parent
 
@@ -60,6 +61,7 @@ def provenance(timeout):
         revision = None
     modules = (
         "ingestion",
+        "tracing",
         "intake",
         "intake_page",
         "bank_csv",
@@ -85,12 +87,16 @@ def provenance(timeout):
     return revision, digest(json.dumps(CONFIG, sort_keys=True).encode()), json.dumps(info)
 
 
-def prepared_case(doc, path, read_time):
+def prepared_case(doc, path, read_time, *, started_at):
+    trace = Recorder(started_at, read_time)
     case = {"doc": doc, "path": str(path), "read_time": read_time}
+    case["trace"] = trace
     for backend in ("local", "rules"):
         start = perf_counter()
         result = extract(doc, backend)
-        case[backend] = {"result": result, "seconds": perf_counter() - start}
+        end = perf_counter()
+        trace.record(backend + ".extract", start, end)
+        case[backend] = {"result": result, "seconds": end - start}
     return case
 
 

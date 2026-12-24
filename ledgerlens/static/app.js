@@ -87,7 +87,15 @@ async function openDocument(d){
   showPage(0);
   const head=node('div','','title');
   head.append(node('h2',i.number||'Missing number'),node('span',d.outcome|| (d.reasons.length?'Needs review':'Proposed'),d.reasons.length?'badge risk':'badge'));
-  panel.append(head,node('p',(i.supplier||'Unknown supplier')+'  ·  '+fmt(i.total),'sub'));
+  const summary=node('div','','summary');
+  const traceButton=node('button','View trace','view-trace');
+  if(typeof showTrace==='function')traceButton.onclick=()=>showTrace(d.id);
+  else {
+    traceButton.textContent='About traces';
+    traceButton.onclick=()=>notice('Run LedgerLens locally to inspect live stage timings and export a redacted trace.');
+  }
+  summary.append(node('span',(i.supplier||'Unknown supplier')+'  ·  '+fmt(i.total)),traceButton);
+  panel.append(head,summary);
   if(d.reasons.length){
     const reasons=node('div','','issue');
     reasons.append(node('strong',d.reasons.map(title).join(' · ')));
@@ -175,6 +183,7 @@ document.querySelectorAll('#actions button').forEach((b,n)=>{
   b.onclick=()=>act(actions[n]);
 });
 document.onkeydown=e=>{
+  if($('#journey').open)return;
   if(e.altKey && /^Digit[1-4]$/.test(e.code)){
     e.preventDefault();
     act(actions[+e.code.slice(-1)-1]);
@@ -196,3 +205,107 @@ $('.upload input').onchange=async e=>{
   finally{e.target.value='';}
 };
 refresh().catch(e=>notice(e.message));
+
+const stages = {
+  'read':'Read document',
+  'rules.extract':'Extract · exact labels',
+  'local.extract':'Extract · classifier',
+  'rules.match':'Match · exact labels',
+  'rules.validate':'Validate · exact labels',
+  'local.match':'Match · classifier',
+  'local.validate':'Validate · classifier',
+  'route':'Quality gate'
+};
+const origins = {seed:'Demo batch · cache enabled', upload:'Local upload', batch:'Folder import', legacy:'Earlier record'};
+const duration = us => us<1000 ? us+' µs' : us<1e6 ? (us/1000).toFixed(2)+' ms' : (us/1e6).toFixed(2)+' s';
+const countLabel = (n, word) => n+' '+word+(n===1?'':'s');
+
+function timingChart(trace){
+  const chart=node('section','','chart');
+  const head=node('div','','title');
+  const controls=node('div','','chart-switch');
+  const active=node('button','Active work'), elapsed=node('button','Elapsed');
+  controls.append(active,elapsed);
+  head.append(node('h3','Stage timings'),controls);
+  const rows=node('div','');
+  const note=node('p','','trace-note');
+  chart.append(head,rows,note);
+  const total=trace.spans.reduce((sum,s)=>sum+s.duration_us,0);
+  function draw(wall){
+    active.setAttribute('aria-pressed',String(!wall));
+    elapsed.setAttribute('aria-pressed',String(wall));
+    rows.replaceChildren();
+    const scale=Math.max(1,wall?trace.elapsed_us:total);
+    for (const span of trace.spans){
+      const row=node('div','','span-row');
+      const track=node('div','','track');
+      const bar=node('div','',span.name.startsWith('rules.')?'rules-bar':'local-bar');
+      bar.style.width=(100*span.duration_us/scale)+'%';
+      bar.style.left=(wall?100*span.offset_us/scale:0)+'%';
+      track.append(bar);
+      row.append(node('span',stages[span.name]),track,node('span',duration(span.duration_us)));
+      rows.append(row);
+    }
+    note.textContent=wall
+      ? 'From the start of reading to the routing decision. Gaps include batch work on other documents and unmeasured setup.'
+      : 'Bars show each stage’s share of active work. Exact labels provide a comparison. The quality gate uses the classifier.';
+  }
+  active.onclick=()=>draw(false);
+  elapsed.onclick=()=>draw(true);
+  draw(false);
+  return chart;
+}
+
+function renderTrace(data, key, body){
+  const t=data.trace;
+  const context=node('p',origins[data.source]+'  ·  '+data.mode+'  ·  '+countLabel(data.pages,'page'),'trace-context');
+  const stats=node('div','','trace-stats');
+  const metrics=t
+    ? [['Active work',duration(t.spans.reduce((sum,s)=>sum+s.duration_us,0))],['Elapsed',duration(t.elapsed_us)]]
+    : [['Policy time',duration(data.policy_us)]];
+  metrics.push(['Decision',data.decision==='REVIEW'?'Needs review':'Proposed']);
+  for (const [label,value] of metrics){
+    const card=node('div','');
+    card.append(node('small',label),node('strong',value));
+    stats.append(card);
+  }
+  body.replaceChildren(context,stats);
+  if(t) body.append(timingChart(t));
+  else body.append(node('p','This record predates tracing. Only the policy total was recorded. Add a new synthetic invoice to inspect individual stages.','evidence'));
+  const outcome=node('div','','trace-outcome');
+  const items=[
+    ['Source evidence',countLabel(data.fields,'field')+' · '+countLabel(data.conflicts,'conflict')],
+    ['Bank match',title(data.match)+' · '+countLabel(data.candidates,'candidate')],
+    ['Checks',countLabel(data.findings,'finding')+' · '+countLabel(data.reasons,'review reason')],
+    ['Human review',(data.review||'Pending')+(data.review_us==null?'':' · '+duration(data.review_us)+' since open')]
+  ];
+  for(const [name,value] of items){
+    const row=node('div','');
+    row.append(node('span',name), node('strong',value));
+    outcome.append(row);
+  }
+  body.append(outcome);
+  const bottom=node('div','','trace-bottom');
+  const info=node('div','');
+  if(t)info.append(node('code',t.trace_id));
+  info.append(node('p','No invoice values, file paths or reviewer names.','trace-note'));
+  const link=node('a','Save JSON');
+  link.href='/trace/'+key;
+  link.download='ledgerlens-trace.json';
+  bottom.append(info,link);
+  body.append(bottom);
+}
+
+$('#close-trace').onclick=()=>$('#journey').close();
+let traceRequest=0;
+async function showTrace(key){
+  const token=++traceRequest, dialog=$('#journey'), body=$('#trace-body');
+  body.textContent='Loading trace…';
+  dialog.showModal();
+  try{
+    const data=await request('/trace/'+key);
+    if(dialog.open && token===traceRequest)renderTrace(data,key,body);
+  }catch{
+    if(token===traceRequest)body.textContent='Trace unavailable. Close and try again.';
+  }
+}

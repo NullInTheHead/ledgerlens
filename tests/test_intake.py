@@ -49,6 +49,8 @@ def test_import_immutable_original_and_replay(inbox, monkeypatch):
     assert json.loads((source / "document.json").read_text())["spans"]
     assert web.queue()[0]["proposal"]["status"] == "MATCHED_HIGH"
     assert web.queue()[0]["decision"] == "PROPOSE"
+    assert web.journey(1).source == "batch"
+    assert len(web.journey(1).trace.spans) == 8
     with web.db() as con:
         web.event(con, 1, "Example", "Approved", {"test": True})
         run = json.loads(con.execute("SELECT provenance FROM intake_runs").fetchone()[0])

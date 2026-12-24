@@ -197,3 +197,79 @@ def test_upload_persists_evidence_and_reuses_bounded_render(api, monkeypatch):
     assert not Path("invoice.pdf").exists()
     monkeypatch.setattr(web, "page_image", lambda *_: pytest.fail("render repeated"))
     assert api.get("/image/2/0").content == (folder / "page-1.png").read_bytes()
+
+
+def test_legacy_trace_keeps_only_actual_total(api):
+    result = api.get("/trace/1")
+    assert result.status_code == 200
+    assert result.headers["Cache-Control"] == "no-store"
+    assert result.json()["trace"] is None
+    assert result.json()["policy_us"] >= 0
+    assert api.get("/trace/99").status_code == 404
+
+
+def test_trace_links_review_without_exposing_evidence(api):
+    import json
+    from pathlib import Path
+
+    from ledgerlens.synthetic import digest
+
+    payload = render(generate(1, random.Random(52), "dev", []), 0)
+    upload = {"file": ("my-secret-source.pdf", payload)}
+    key = api.post("/upload", files=upload).json()["id"]
+    path = f"/trace/{key}"
+    initial = api.get(path).json()
+    trace = initial["trace"]
+    assert initial["source"] == "upload"
+    assert initial["review"] is None
+    assert [s["name"] for s in trace["spans"]] == [
+        "read",
+        "local.extract",
+        "rules.extract",
+        "rules.match",
+        "rules.validate",
+        "local.match",
+        "local.validate",
+        "route",
+    ]
+    assert len({s["span_id"] for s in trace["spans"]} | {trace["root_id"]}) == 9
+    stop = 0
+    for span in trace["spans"]:
+        assert stop <= span["offset_us"]
+        stop = span["offset_us"] + span["duration_us"]
+    assert stop <= trace["elapsed_us"]
+    action = dict(
+        actor="private-reviewer",
+        action="Rejected",
+        opened=(datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat(),
+        edits={"supplier": "private-supplier"},
+    )
+    assert api.post(f"/review/{key}", json=action).status_code == 200
+    assert api.post("/upload", files=upload).json()["existing"]
+    response = api.get(path)
+    updated = response.json()
+    assert updated["trace"] == trace
+    assert updated["review"] == "Rejected"
+    assert updated["review_us"] >= 1_000_000
+    row = next(d for d in api.get("/queue").json() if d["id"] == key)
+    assert "trace" not in row
+    for secret in [
+        row["result"]["invoice"]["supplier"],
+        row["result"]["invoice"]["number"],
+        digest(payload),
+        "private-reviewer",
+        "private-supplier",
+        "my-secret-source",
+        str(Path.cwd()),
+        "config_sha",
+        "narration",
+        "payload",
+    ]:
+        assert secret not in response.text
+    with web.db() as con:
+        evidence = json.loads(web.get(con, key)["evidence"])
+        evidence["trace"]["spans"][0]["quote"] = "private-source"
+        con.execute("UPDATE documents SET evidence=? WHERE id=?", (json.dumps(evidence), key))
+    bad = api.get(path)
+    assert bad.status_code == 409
+    assert "private-source" not in bad.text

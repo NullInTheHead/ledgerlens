@@ -18,11 +18,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .extract import Extraction, page_image
+from .extract import Extraction, ingest, page_image
 from .ingestion import Rejection, desk_run, parse, prepared_case
 from .models import CONFIG, Invoice
-from .pipeline import assess, dataset, read_case, route
+from .pipeline import assess, dataset, route
 from .synthetic import LABELS, digest
+from .tracing import Journey, project
 
 ROOT = Path(__file__).parent
 DB = Path("data/review.sqlite")
@@ -79,7 +80,11 @@ def event(con, key, actor, action, payload):
 
 
 def store(con, case, *, run=None):
+    start = perf_counter()
     d = route(case, "Quality gate")
+    if trace := case.get("trace"):
+        trace.record("route", start, perf_counter())
+        d["trace"] = trace.finish()
     doc = case["doc"]
     evidence = jsonable_encoder(
         {
@@ -136,7 +141,11 @@ def assess_for_desk(cases, bank, history=()):
 def seed():
     records, bank = dataset("dev")
     paths = [p for p, _ in records[:26]]
-    cases = [read_case(p, p.read_bytes(), Path("data/cache")) for p in paths]
+    cases = []
+    for path in paths:
+        start = perf_counter()
+        doc = ingest(path.read_bytes(), Path("data/cache"))
+        cases.append(prepared_case(doc, path, perf_counter() - start, started_at=start))
     assess_for_desk(cases, bank)
     run = desk_run("seed", bank)
     with db() as con:
@@ -184,6 +193,7 @@ def queue():
         out = []
         for row in rows:
             payload = json.loads(row["evidence"])
+            payload.pop("trace", None)
             clear_conflicts(payload["result"])
             out.append(dict(id=row["id"], outcome=row["outcome"], **payload))
     return sorted(
@@ -195,6 +205,21 @@ def queue():
             r["id"],
         ),
     )
+
+
+@app.get("/trace/{key}", response_model=Journey)
+def journey(key: int):
+    with db() as con:
+        row = get(con, key)
+        action = con.execute(
+            "SELECT action, payload FROM audit WHERE doc=? AND actor!='LedgerLens' "
+            "ORDER BY id DESC LIMIT 1",
+            (key,),
+        ).fetchone()
+        try:
+            return project(json.loads(row["evidence"]), action)
+        except (ValueError, TypeError, KeyError, OverflowError, AttributeError):
+            raise HTTPException(409, "Trace unavailable for this record") from None
 
 
 @app.get("/image/{key}/{page}")
@@ -250,7 +275,7 @@ def upload(file: UploadFile):
             refused("document", 422, "Unable to read this document.")
         if doc.sha != sha:
             refused("digest", 422, "Uploaded source changed.")
-        case = prepared_case(doc, target / "original", perf_counter() - start)
+        case = prepared_case(doc, target / "original", perf_counter() - start, started_at=start)
         # Decode outside the transaction. A simultaneous duplicate can still win the race.
         with db() as con:
             con.execute("BEGIN IMMEDIATE")

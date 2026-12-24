@@ -64,6 +64,10 @@ Use only trusted synthetic examples. Run on loopback. There is no authentication
 
 For a folder of synthetic invoices and a matching CSV statement, follow the [batch intake guide](docs/intake.md). It describes the three supported statement formats, how to inspect a run and what happens when a file is rejected. Browser uploads and folder imports run the decoder in a separate process with a 60-second default deadline.
 
+## Inspect a document trace
+
+Select **View trace** beside a supplier in the local desk. Switch from **Active work** to **Elapsed** to see where a batch spent time between processing stages. Use **Save JSON** for a redacted snapshot. The [trace guide](docs/tracing.md) explains timing boundaries, privacy and compatibility with existing records.
+
 ## How a decision is made
 
 1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each parsed header and total retains a page, bounding box and source quote.
