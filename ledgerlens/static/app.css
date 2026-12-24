@@ -90,3 +90,7 @@ footer input{width:100%;margin-bottom:8px}
   .trace-bottom{flex-wrap:wrap}
   .trace-outcome>div{font-size:12px}
 }
+
+body[data-readonly] :is(footer,.upload){display:none}
+body[data-readonly] header small{display:block}
+body[data-readonly] .fields input{background:#f1f6f3;cursor:pointer}

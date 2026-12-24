@@ -60,9 +60,13 @@ Open [localhost:8764](http://127.0.0.1:8764/). The first launch can take time wh
 * Choose **Shadow** to include proposed acceptances. Search **INV-2301**, inspect the matched debit and approve the synthetic invoice. The **History** filter shows the recorded action. Alt+1 through Alt+4 select duplicate, escalate, reject and approve.
 * Add a locally generated PDF, JPEG or PNG from the development set, up to 6 MB. New uploads are checked against the demo statement and previous extractions for duplicates and grouped debits. An identical file opens its existing record, even after review. Later uploads never rewrite earlier proposals.
 
-Use only trusted synthetic examples. Run on loopback. There is no authentication, encryption or production sandbox. Inputs, cached OCR and reviewer edits remain in the ignored local data directory. The application displays a simulation of accounting checks. It cannot authenticate suppliers, assess tax compliance or certify that a payment settled an invoice.
+Use only trusted synthetic examples. Run on loopback. The standard desk has no authentication, encryption or production sandbox. Inputs, cached OCR and reviewer edits remain in the ignored local data directory. The application displays a simulation of accounting checks. It cannot authenticate suppliers, assess tax compliance or certify that a payment settled an invoice.
 
 For a folder of synthetic invoices and a matching CSV statement, follow the [batch intake guide](docs/intake.md). It describes the three supported statement formats, how to inspect a run and what happens when a file is rejected. Browser uploads and folder imports run the decoder in a separate process with a 60-second default deadline.
+
+## Show a read-only preview
+
+For a local walkthrough, run `python -m ledgerlens.preview` and choose a temporary passphrase at the hidden prompt. The [preview](docs/preview.md) serves three fresh synthetic invoices on loopback. Every asset requires authentication. The preview cannot open your existing desk, receive uploads or record reviews.
 
 ## Inspect a document trace
 

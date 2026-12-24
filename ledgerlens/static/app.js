@@ -7,6 +7,15 @@ const node = (tag, text, cls='') => {
   el.className = cls;
   return el;
 };
+const readOnly=document.body.hasAttribute('data-readonly');
+if(readOnly){
+  const mode=$('#mode');
+  mode.options[1].value='Shadow';
+  mode.options[1].text='All';
+  mode.value='Shadow';
+  mode.lastElementChild.remove();
+  $('.upload input').disabled=true;
+}
 let cases = [], current, opened, page = 0;
 const fields = {number:'Invoice number',issued:'Issue date',supplier:'Supplier',gstin:'Supplier GSTIN',cgst:'CGST',sgst:'SGST',igst:'IGST',total:'Total'};
 const money = ['total','cgst','sgst','igst'];
@@ -121,7 +130,7 @@ async function openDocument(d){
       input.classList.add('disputed');
     }
     input.defaultValue=input.value;
-    input.readOnly=!!d.outcome;
+    input.readOnly=readOnly||!!d.outcome;
     input.onfocus=()=>{
       const span=d.result.sources[field];
       showPage(span?.page??page,span);
@@ -153,7 +162,7 @@ async function openDocument(d){
   }
 }
 async function act(action){
-  if(!current||current.outcome)return;
+  if(readOnly||!current||current.outcome)return;
   const edits={};
   for(const input of document.querySelectorAll('.fields input')){
     if(input.value===input.defaultValue) continue;
@@ -204,6 +213,10 @@ $('.upload input').onchange=async e=>{
   }catch(e){notice(e.message);}
   finally{e.target.value='';}
 };
+if(readOnly){
+  $('.upload').remove();
+  $('footer').replaceChildren();
+}
 refresh().catch(e=>notice(e.message));
 
 const stages = {
@@ -277,7 +290,7 @@ function renderTrace(data, key, body){
     ['Source evidence',countLabel(data.fields,'field')+' · '+countLabel(data.conflicts,'conflict')],
     ['Bank match',title(data.match)+' · '+countLabel(data.candidates,'candidate')],
     ['Checks',countLabel(data.findings,'finding')+' · '+countLabel(data.reasons,'review reason')],
-    ['Human review',(data.review||'Pending')+(data.review_us==null?'':' · '+duration(data.review_us)+' since open')]
+    ['Human review',(data.review||(readOnly?'Disabled in preview':'Pending'))+(data.review_us==null?'':' · '+duration(data.review_us)+' since open')]
   ];
   for(const [name,value] of items){
     const row=node('div','');
