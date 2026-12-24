@@ -17,7 +17,24 @@ The report also measures OCR coverage on 100 Indonesian receipts.
 
 [Three-minute captioned walkthrough](docs/demo.mp4) · [Analysis](docs/results.md) · [Protocol](docs/protocol.md) · [Development report](reports/dev/20261223T141215Z/report.md) · [Frozen test report](reports/test/20261223T141426Z/report.md)
 
-## Run the review desk
+## Start the review desk with Docker Compose
+
+```sh
+docker compose up --build --wait
+```
+
+Open [the review desk](http://127.0.0.1:8764/). The image seeds 26 synthetic
+invoices. The first build downloads dependencies. The application runs locally
+as an unprivileged user with a read-only root filesystem and a writable data
+volume. No account, API key or external database is required.
+
+Run `docker compose down` to stop. The named volume keeps decisions, synthetic
+documents and uploads across container replacement. A later image build does
+not overwrite existing fixtures. Use a separate Compose project name for a fresh
+demo. The [Linux smoke test](.github/workflows/container.yml) creates a decision,
+replaces the container and checks the audit history.
+
+## Run the review desk with Python
 
 Tested on macOS with Python 3.13. Install the dependencies once. Local processing uses the ONNX models packaged with RapidOCR. No API key is required.
 
@@ -99,7 +116,7 @@ as six misses. Twelve documents passed validation, compared with eight from exac
 This is a small extraction experiment. The [protocol](docs/gemini.md) keeps hosted inference
 separate from the local review desk.
 
-## Run locally with Docker
+## Run a disposable Docker session
 
 Docker needs network access while building the image to install dependencies. Only application code, pinned requirements and fixture manifests enter the build. The build regenerates synthetic examples and seeds the demo as an unprivileged user. Do not mount personal documents into this container.
 
@@ -110,4 +127,4 @@ docker run --rm --name ledgerlens-demo -p 127.0.0.1:8764:8764 ledgerlens:demo
 
 Visit [the loopback review desk](http://127.0.0.1:8764/). The process listens on the container interface to allow Docker port forwarding. Keep the host mapping bound to 127.0.0.1. The container has no public authentication layer. Closing the process removes the container, including any reviews entered during that session. The native Python option preserves the local database.
 
-The [container smoke test](.github/workflows/container.yml) builds a Linux image on GitHub Actions, waits for a healthy service and checks all 26 inbox records. The development Mac had no Docker installation, so the ARM image remains untested.
+Container checks run on Linux x86-64. The ARM image remains untested.

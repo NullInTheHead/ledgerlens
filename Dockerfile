@@ -12,5 +12,5 @@ USER reviewer
 RUN python -m ledgerlens.synthetic && python -m ledgerlens.web
 EXPOSE 8764
 HEALTHCHECK --interval=10s --timeout=4s --start-period=30s --retries=4 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8764/queue', timeout=3).read()"
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8764/health', timeout=3).read()"
 CMD ["python", "-m", "uvicorn", "ledgerlens.web:app", "--host", "0.0.0.0", "--port", "8764"]

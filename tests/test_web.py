@@ -70,3 +70,21 @@ def test_malformed_corrections_do_not_append_a_review(api, edits):
 def test_corrupt_pdf_does_not_enter_queue(api):
     assert api.post("/upload", files={"file": ("corrupt.pdf", b"%PDF invalid")}).status_code == 422
     assert len(api.get("/queue").json()) == 1
+
+
+def test_health_checks_seeded_database_without_exposing_details(api, tmp_path, monkeypatch):
+    result = api.get("/health")
+    assert result.status_code == 200
+    assert result.json() == {"status": "ready"}
+    assert result.headers["Cache-Control"] == "no-store"
+    path = tmp_path / "empty.sqlite"
+    monkeypatch.setattr(web, "DB", path)
+    assert api.get("/health").status_code == 503
+    assert not path.exists()
+    path.touch()
+    assert api.get("/health").status_code == 503
+
+
+def test_browser_does_not_cache_evidence(api):
+    for path in ("/queue", "/image/1/0", "/audit/1"):
+        assert api.get(path).headers["Cache-Control"] == "no-store"

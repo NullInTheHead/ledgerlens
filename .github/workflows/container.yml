@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - Dockerfile
+      - compose.yaml
       - .dockerignore
       - .github/workflows/container.yml
       - ledgerlens/**
@@ -19,17 +20,29 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
-      - run: docker build -t ledgerlens:demo .
-      - name: Check the synthetic inbox over loopback
+      - name: Build and start the local review desk
+        run: docker compose up --build --wait --wait-timeout 90
+      - name: Review one synthetic invoice
         run: |
-          docker run -d --name demo -p 127.0.0.1:8764:8764 ledgerlens:demo
-          trap 'docker logs demo; docker rm -f demo' EXIT
-          for attempt in {1..30}; do
-            status=$(docker inspect -f '{{.State.Health.Status}}' demo)
-            if [ "$status" = healthy ]; then break; fi
-            if [ "$status" = unhealthy ]; then exit 1; fi
-            sleep 3
-          done
-          test "$status" = healthy
           curl -fsS http://127.0.0.1:8764/queue -o inbox.json
           python -c "import json; assert len(json.load(open('inbox.json'))) == 26"
+          curl -fsS http://127.0.0.1:8764/image/1/0 -o preview.png
+          test -s preview.png
+          curl -fsS http://127.0.0.1:8764/review/1 \
+            -H 'Content-Type: application/json' \
+            -d '{"action":"Escalated","actor":"Smoke test","opened":"2026-01-01T00:00:00Z"}'
+      - name: Verify the decision and audit trail after replacing the container
+        run: |
+          docker compose up --force-recreate --wait --wait-timeout 90
+          curl -fsS http://127.0.0.1:8764/audit/1 -o audit.json
+          python - <<'PY'
+          import json
+          events = json.load(open("audit.json"))
+          assert len(events) == 2
+          assert events[-1]["actor"] == "Smoke test"
+          assert events[-1]["action"] == "Escalated"
+          PY
+      - if: always()
+        run: |
+          docker compose logs --tail 40
+          docker compose down --volumes

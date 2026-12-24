@@ -44,6 +44,8 @@ async def local_only(request: Request, call_next):
         "frame-ancestors 'none'"
     )
     response.headers["X-Content-Type-Options"] = "nosniff"
+    if not request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 
@@ -106,6 +108,20 @@ def get(con, key):
 @app.get("/")
 def index():
     return FileResponse(ROOT / "static/index.html")
+
+
+@app.get("/health")
+def health():
+    """Probe both tables without returning invoice details or creating a database."""
+    try:
+        if DB.is_file():
+            with db() as con:
+                row = con.execute("SELECT 1 FROM documents d JOIN audit a ON a.doc=d.id LIMIT 1")
+                if row.fetchone():
+                    return {"status": "ready"}
+    except sqlite3.Error:
+        pass
+    raise HTTPException(503, "Review desk unavailable")
 
 
 @app.get("/queue")

@@ -1,0 +1,17 @@
+services:
+  desk:
+    build: .
+    ports:
+      - "127.0.0.1:8764:8764"
+    volumes:
+      - review:/srv/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  review:
