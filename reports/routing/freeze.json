@@ -1,0 +1,116 @@
+{
+  "timestamp": "2026-12-24T12:16:34+00:00",
+  "git": "a74d7ffeafd4bd63df90a15a39e254a7cd20d80d",
+  "cohort": "e48bca97c50f2c5941dfdea61ad089227415cc9873861ce0e0d0a0ec00c08ba1",
+  "code": {
+    "ledgerlens/route_models.py": "61164af03394358bac16f75112e2b46539670c0b62b0ac50ae82433f15c50176",
+    "ledgerlens/route_eval.py": "26888843951b9eaa1d8dc6e83c0311e97d0429d0fd9cfa99a43f568bb14cea8d",
+    "ledgerlens/route_data.py": "9b240a4716fa8cfa1ee5ce40ccbc82e507336fef6dc220ac51b524df15580dd0",
+    "ledgerlens/models.py": "e0c7ff3f27cdb3e5dff091cf60cd9b40a099ae897240a9e7e481c443e8278e15",
+    "ledgerlens/policy.json": "274a40abb02665b69b2a6e1878e1e3aa5309dc7379bf096ec1a94199924d2344",
+    "ledgerlens/decide.py": "285cd8cb367f061146ca12256cceab44432f87a158d3ee1eb6dcebea9a2ec5cf",
+    "ledgerlens/synthetic.py": "b87651fffe620e174e57aa03c94ec6e22f126dadac5e24f91e7a1f30d10ec5df",
+    "ledgerlens/extract.py": "509de86b672b2e544687ac91b331f80fa1d6aafc31a00fe6791051c073e69b5a",
+    "ledgerlens/evaluate.py": "fe05ba3266717abe2251d95d5eeb620383acfcb282fa01031e07df3237cd76bf",
+    "reports/routing/protocol.md": "7c3bd072f603f0636dcd72647bb817dc2b8aed2089eef9f1ac7c0b01b1cc331a"
+  },
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.13.1",
+  "models": [
+    "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "gemini-3.5-flash-lite"
+  ],
+  "resamples": 10000,
+  "seed": 120,
+  "splits": {
+    "dev": [
+      20,
+      824571
+    ],
+    "test": [
+      100,
+      824572
+    ]
+  },
+  "thresholds": {
+    "quality": 0.99,
+    "margin": 0.2
+  },
+  "sweep": [
+    {
+      "quality": 0,
+      "margin": 0.05,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0,
+      "margin": 0.1,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0,
+      "margin": 0.2,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.88,
+      "margin": 0.05,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.88,
+      "margin": 0.1,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.88,
+      "margin": 0.2,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.95,
+      "margin": 0.05,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.95,
+      "margin": 0.1,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.95,
+      "margin": 0.2,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.99,
+      "margin": 0.05,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.99,
+      "margin": 0.1,
+      "n": 7,
+      "errors": 0
+    },
+    {
+      "quality": 0.99,
+      "margin": 0.2,
+      "n": 7,
+      "errors": 0
+    }
+  ],
+  "readings": "061cbe0b0235dfdb8b4ce1a1ddc5b6109dd1b3dc086add7c0437c4d6b22639c1",
+  "results": "0d60efcb786817b412cecbc82f19a6490cd9c75278f1b6a14276c8da59e08617"
+}
