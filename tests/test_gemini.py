@@ -78,3 +78,38 @@ def test_first_attempt_counts_an_unanswered_request_as_review():
     saved["rejections"][0]["id"] = "S01"
     with pytest.raises(ValueError, match="one outcome"):
         first_pass(saved)
+
+
+def test_follow_up_preserves_service_failures_and_stops_for_quota(tmp_path, monkeypatch):
+    seen = []
+
+    def mock(item, key):
+        seen.append(item.key)
+        if item.key == "S21":
+            raise gemini.Rejected("unavailable", 503)
+        if len(seen) == 3:
+            raise gemini.Rejected("quota", 429)
+        return response(item)
+
+    monkeypatch.setattr(gemini, "request", mock)
+    monkeypatch.setattr(gemini.time, "sleep", lambda _: None)
+    with pytest.raises(gemini.Rejected, match="quota"):
+        gemini.run("test", tmp_path, extension=True)
+    assert seen == ["S21", "S22", "S23"]
+    out = gemini.run("test", tmp_path, extension=True)
+    saved = json.loads(out.read_text())
+    assert seen[3:] == [fixture(i).key for i in range(22, 100)]
+    assert len(saved["rows"]) == 79
+    assert saved["rejections"] == [{"id": "S21", "status": 503}]
+    assert not (out.parent / "S20.json").exists()
+
+
+def test_persistent_service_outage_pauses_new_cases(tmp_path, monkeypatch):
+    def unavailable(item, key):
+        raise gemini.Rejected("unavailable", 503)
+
+    monkeypatch.setattr(gemini, "request", unavailable)
+    monkeypatch.setattr(gemini.time, "sleep", lambda _: None)
+    with pytest.raises(gemini.Rejected, match="consecutive"):
+        gemini.run("test", tmp_path, extension=True)
+    assert len(list(tmp_path.glob("*/S*.json"))) == 3

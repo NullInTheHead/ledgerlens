@@ -63,3 +63,14 @@ request errors and leave unattempted cases pending. Never infer their results.
 A combined hosted score requires all 100 outcomes. Report per-condition field
 accuracy, exact documents, proposals and unsafe proposals alongside the rules
 baseline. Use the original Wilson intervals for document-level counts.
+
+```sh
+python -m ledgerlens.gemini --run-synthetic --extension
+```
+
+The opt-in hosted command reads `GEMINI_API_KEY` from the environment.
+It writes under a separate configuration fingerprint, leaves the first 20
+records alone, and pauses on three consecutive HTTP 5xx responses. Repeating
+the command resumes at the next missing case. Review the service status or
+quota before doing so. The default 20-case command still stops at any HTTP
+rejection.

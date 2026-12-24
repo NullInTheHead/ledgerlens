@@ -1,4 +1,4 @@
-"""Optional Gemini experiment. The only inputs are the twenty generated text fixtures."""
+"""Optional Gemini experiment. The only inputs are generated text fixtures."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ import time
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
 
-from .llm_challenge import SCHEMA, TASK, fingerprint, fixture, infer
+from .llm_challenge import SCHEMA, TASK, challenge, fingerprint, infer
 from .llm_runtime import exclusive
 
 MODEL_ID = "gemini-3.5-flash-lite"
@@ -42,7 +42,11 @@ def payload(item):
 
 
 class Rejected(RuntimeError):
-    """No generation was returned. Stop the run rather than exhaust a quota."""
+    """Stop on quota or client errors. Keep service failures as distinct outcomes."""
+
+    def __init__(self, message, status=None):
+        self.status = status
+        super().__init__(message)
 
 
 def request(item, key):
@@ -57,7 +61,7 @@ def request(item, key):
         result = connection.getresponse()
         if result.status != 200:
             # Do not log provider errors, credentials, or request headers.
-            raise Rejected(f"Gemini returned HTTP {result.status}. Stopping without retry.")
+            raise Rejected(f"Gemini returned HTTP {result.status}. No retry.", result.status)
         return json.loads(result.read(65536))
     finally:
         connection.close()
@@ -95,36 +99,57 @@ def record(item, key):
     return row
 
 
-def run(key, root=Path("data/gemini")):
+def run(key, root=Path("data/gemini"), *, extension=False):
     if not key:
         raise ValueError("Set GEMINI_API_KEY for the opt-in run")
-    items = [fixture(i) for i in range(20)]
+    items = challenge(extension)
     digest = fingerprint(items, Gemini)
     folder = root / digest
     folder.mkdir(parents=True, exist_ok=True)
-    rows = []
+    rows, rejections = [], []
     with exclusive(folder / "run.lock"):
-        for item in items:
+        failures = 0
+        for index, item in enumerate(items):
             path = folder / f"{item.key}.json"
-            if not path.exists():
-                if rows:
+            fresh = not path.exists()
+            if fresh:
+                if rows or rejections:
                     time.sleep(6.2)
-                row = record(item, key)
+                try:
+                    row = record(item, key)
+                except Rejected as exc:
+                    if not extension or not exc.status or not 500 <= exc.status < 600:
+                        raise
+                    row = {"id": item.key, "status": exc.status}
                 temp = path.with_suffix(".tmp")
                 temp.write_text(json.dumps(row))
                 temp.replace(path)
                 print(item.key, "recorded", flush=True)
-            rows.append(json.loads(path.read_text()))
+            row = json.loads(path.read_text())
+            if row["id"] != item.key:
+                raise ValueError("Case ID differs from its checkpoint")
+            if "status" in row:
+                rejections.append(row)
+                failures += 1
+                if fresh and failures >= 3 and index + 1 < len(items):
+                    raise Rejected("Three consecutive service failures. Pause the run.")
+            else:
+                failures = 0
+                rows.append(row)
         output = folder / "predictions.json"
-        output.write_text(json.dumps({"fingerprint": digest, "rows": rows}, indent=2) + "\n")
+        saved = {"fingerprint": digest, "rows": rows}
+        if extension:
+            saved["rejections"] = rejections
+        output.write_text(json.dumps(saved, indent=2) + "\n")
     return output
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-synthetic", action="store_true", required=True)
-    parser.parse_args()
+    parser.add_argument("--extension", action="store_true", help="Run S21–S100 only")
+    args = parser.parse_args()
     try:
-        print(run(os.getenv("GEMINI_API_KEY")))
+        print(run(os.getenv("GEMINI_API_KEY"), extension=args.extension))
     except Rejected as exc:
         raise SystemExit(str(exc)) from None
