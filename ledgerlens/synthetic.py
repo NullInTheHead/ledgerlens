@@ -254,10 +254,11 @@ def scan(blob, kind):
     return out.getvalue()
 
 
-def build(split, root=Path("data"), n=None):
+def build(split, root=Path("data"), n=None, *, seed=None):
     if split not in ("dev", "test"):
         raise ValueError(split)
-    rng = random.Random(709 if split == "dev" else 810)
+    default_seed = 709 if split == "dev" else 810
+    rng = random.Random(default_seed if seed is None else seed)
     folder = root / split
     folder.mkdir(parents=True, exist_ok=True)
     labels = []
