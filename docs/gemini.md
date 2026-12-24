@@ -77,8 +77,8 @@ rejection.
 
 ### Offline replay
 
-Use `python -m ledgerlens.header_report --check` once the follow-up has
-been published. Each model's complete 80-case prediction file lives in
+Use `python -m ledgerlens.header_report --check` to verify the
+[published results](../reports/headers/report.md). Each completed batch lives in
 `reports/headers/` under the model name (`gemini.json`, `gemma.json`,
 `qwen.json`). To rebuild, copy the corresponding completed
 `predictions.json` from its configuration-specific cache and run

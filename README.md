@@ -77,6 +77,7 @@ python -m ledgerlens.check_reports
 python -m ledgerlens.llm_report --check
 python -m ledgerlens.llm_comparison --check
 python -m ledgerlens.gemini_report --check
+python -m ledgerlens.header_report --check
 python -m ledgerlens.public_report --check
 ```
 
@@ -109,7 +110,20 @@ python -m ledgerlens.llm_report --predictions data/llm/*/predictions.json
 
 ## Hosted comparison
 
-The [Gemini 3.5 Flash-Lite follow-up](reports/gemini/report.md) used only the same
+The [100-excerpt comparison](reports/headers/report.md) tests whether a hosted
+model helps when invoice labels change. Gemini recovered **576 of 600**
+positions, including 120/120 under renamed labels. Exact labels recovered
+480/600. Four service failures count as 24 misses. The validator proposed
+60 excerpts with Gemini and 40 with exact labels. No unsafe proposal was
+observed in either group. The interval for Gemini still extends to 6%.
+
+Checking exact labels first would have saved **40 of 100 hosted calls**
+while preserving the same proposals in an offline replay. The experiment
+sent all 100 synthetic cases, including those the rules could handle. These
+are generated text excerpts with five repeated patterns. They measure field
+selection separately from the PDF, OCR and bank matching evaluation.
+
+The [initial Gemini 3.5 Flash-Lite follow-up](reports/gemini/report.md) used only the same
 20 synthetic text excerpts. It recovered 114 of 120 field positions, including all 24
 renamed fields. Nineteen requests succeeded. The last returned HTTP 503 and counts
 as six misses. Twelve documents passed validation, compared with eight from exact labels.
