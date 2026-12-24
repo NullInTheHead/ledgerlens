@@ -1,0 +1,89 @@
+{
+  "backend": "MicroInfer Qwen2.5-0.5B-Instruct INT8",
+  "prompt_sha": "5385a01c0309718f3871da394637ee6b6881ea36bef16597709c811aeb886d1f",
+  "timeout": 20,
+  "deadline": 90,
+  "max_attempts": 4,
+  "attempts": 4,
+  "token_cap": 40,
+  "rows": [
+    {
+      "fixture": "000",
+      "attempts": [
+        {
+          "status": "schema",
+          "duration_ms": 19821,
+          "prompt_tokens": 204,
+          "generated_tokens": 34
+        }
+      ],
+      "status": "schema",
+      "correct": {
+        "number": false,
+        "issued": false
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_MODEL_DISAGREE",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR",
+        "R_VALIDATION_WARN"
+      ]
+    },
+    {
+      "fixture": "001",
+      "attempts": [
+        {
+          "status": "schema",
+          "duration_ms": 19676,
+          "prompt_tokens": 213,
+          "generated_tokens": 34
+        }
+      ],
+      "status": "schema",
+      "correct": {
+        "number": false,
+        "issued": false
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_MODEL_DISAGREE",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR",
+        "R_VALIDATION_WARN"
+      ]
+    },
+    {
+      "fixture": "002",
+      "attempts": [
+        {
+          "status": "timeout",
+          "duration_ms": 20033,
+          "prompt_tokens": null,
+          "generated_tokens": null
+        },
+        {
+          "status": "schema",
+          "duration_ms": 19619,
+          "prompt_tokens": 296,
+          "generated_tokens": 34
+        }
+      ],
+      "status": "schema",
+      "correct": {
+        "number": false,
+        "issued": false
+      },
+      "decision": "REVIEW",
+      "reasons": [
+        "R_MISSING_FIELD",
+        "R_MODEL_DISAGREE",
+        "R_NO_MATCH",
+        "R_VALIDATION_ERROR",
+        "R_VALIDATION_WARN"
+      ]
+    }
+  ]
+}

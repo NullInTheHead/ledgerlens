@@ -68,6 +68,8 @@ For a folder of synthetic invoices and a matching CSV statement, follow the [bat
 
 Select **View trace** beside a supplier in the local desk. Switch from **Active work** to **Elapsed** to see where a batch spent time between processing stages. Use **Save JSON** for a redacted snapshot. The [trace guide](docs/tracing.md) explains timing boundaries, privacy and compatibility with existing records.
 
+The [optional MicroInfer reader](docs/microinfer.md) exercises local C++ inference, bounded retries and source checks on three synthetic development documents. It runs separately from the desk and never changes the published benchmarks.
+
 ## How a decision is made
 
 1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each parsed header and total retains a page, bounding box and source quote.
