@@ -1,6 +1,6 @@
 # LedgerLens
 
-**[Open the interactive demo](https://huggingface.co/spaces/NullInTheHead/ledgerlens)** · [Eight-page report](docs/technical-report.pdf) · [Full-screen preview](https://nullinthehead-ledgerlens.static.hf.space/) · [Run locally](#start-the-review-desk-with-docker-compose)
+**[Open the interactive demo](https://huggingface.co/spaces/NullInTheHead/ledgerlens)** · [Nine-page report](docs/technical-report.pdf) · [Full-screen preview](https://nullinthehead-ledgerlens.static.hf.space/) · [Run locally](#start-the-review-desk-with-docker-compose)
 
 Try **Skewed scan**, select **Total** to locate the source, inspect the grouped debit and record a decision. View your edits in **History**. The preview uses 26 precomputed synthetic development invoices. Decisions live only in this browser tab until reset or reload. Use the local app for uploads, live OCR and persistent review history.
 
@@ -11,6 +11,8 @@ Try **Skewed scan**, select **Total** to locate the source, inspect the grouped 
 **Which invoices can safely skip manual review?** LedgerLens reads invoices on a laptop, checks their arithmetic and looks for matching debits. A reviewer can inspect the original evidence, correct values and leave a decision in an append-only audit trail. The review desk and settlement benchmark use synthetic invoices and transactions. The software never pays or posts anything.
 
 On a frozen set of 100 synthetic invoices from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29%–47%). No unsafe proposals were observed among those 38. The sample is small enough that a true error rate around **7.9%** remains plausible under the rule of three. Real-world accuracy and review time are unknown.
+
+**Did a local model save hosted calls?** In a [second, full-invoice study](reports/routing/report.md), Qwen escalated all 100 invoices. Gemini alone and all four fallback policies proposed the same 21 invoices. Adding a local pass raised estimated mean processing time from 7.67 to 16.95 seconds. These are separate cohorts, so the 38 and 21 proposals cannot establish a ranking between models.
 
 A [separate test on public documents](reports/public/report.md) found a large layout
 effect. An experimental context classifier scored **94.7% exact-span F1** on held-out
@@ -66,7 +68,7 @@ For a folder of synthetic invoices and a matching CSV statement, follow the [bat
 
 1. **Read** the PDF text layer and bounding boxes. Fall back to RapidOCR on image pages. Each parsed header and total retains a page, bounding box and source quote.
 2. **Assign labels** with exact development headers or a character TF-IDF nearest-neighbour classifier. Parse amounts as integer paise. Keep absent fields null. The classifier only learns header vocabulary. Table parsing is deterministic.
-3. **Validate** against seventeen checks, including duplicate suspicion, per-line arithmetic, totals, supplier identifier format and support in the source. The rate list, state subset, date and tolerances in [policy.json](ledgerlens/policy.json) are simulation parameters.
+3. **Validate** against [seventeen checks](docs/validation.md), including duplicate suspicion, per-line arithmetic, totals, supplier identifier format and support in the source. The rate list, state subset, date and tolerances in [policy.json](ledgerlens/policy.json) are simulation parameters.
 4. **Match** against debits within 90 days. Show contributions from amount, reference, supplier and timing. Exact amounts alone cannot pass. Ambiguous, partial and grouped payments go to review.
 5. **Route** to proposed acceptance or review. The UI uses the quality gate. SQLite stores the initial evidence and append-only review actions. Corrected values are logged separately and do not rerun the policy.
 
@@ -90,6 +92,7 @@ python -m ledgerlens.gemini_report --check
 python -m ledgerlens.header_report --check
 python -m ledgerlens.public_report --check
 python -m ledgerlens.diagnostics --check
+python -m ledgerlens.routing --check
 ```
 
 ## Reproduce the experiments
@@ -143,7 +146,13 @@ separate from the local review desk.
 
 ## Full-invoice routing
 
-The [separate routing experiment](docs/routing.md) compares human review, rules, local Qwen, hosted Gemini and several fallback policies. Its [registered protocol](reports/routing/protocol.md) fixes 20 synthetic development invoices and 100 test invoices, with deterministic line-item parsing and bank matching. Inspect [the experiment folder](reports/routing/) for the available artifacts. Only a published run manifest and corresponding results support claims about these policies. The excerpt scores above do not measure end-to-end routing.
+The [registered protocol](reports/routing/protocol.md) fixes 20 synthetic development invoices and 100 held-out invoices. The [development freeze](reports/routing/freeze.json) preceded the [single test run](reports/routing/run.json). Every route shares a deterministic item parser and simulated bank matcher.
+
+![Coverage and hosted requests under eight routes](reports/routing/routing.svg)
+
+**21 proposals, 79 reviews.** Gemini matched every critical field on 85 test invoices. Of the 15 misses, 12 were HTTP 503s and three involved the total. Of the 85 correct readings, 32 had a high-confidence debit link. Other checks kept 11 of those in review. Coverage was 21% (95% interval 13–30%). With zero unsafe proposals in 21, the approximate upper error bound is still 14.3%.
+
+**No request savings.** R4 used 100 hosted requests, just like R2. Both offline methods proposed zero invoices, so an error comparison at equal positive coverage was impossible. Every eligible pair of Qwen readings contained an error, leaving no correct cases for a confidence ranking. [Results and intervals](reports/routing/report.md) · [Offline reproduction and analysis](docs/routing.md)
 
 ## Run a disposable Docker session
 

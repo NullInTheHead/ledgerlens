@@ -2,7 +2,7 @@
 
 A reference and a matching amount once outweighed an explicit supplier contradiction. A controlled invoice that needed review became a proposed match when its invoice number appeared beside another supplier in the bank memo. Both offline extractors reproduced the problem. [The matcher change](https://github.com/NullInTheHead/ledgerlens/commit/49b049f) makes a conflicting counterparty a veto even if the score exceeds the threshold. The same control now stays in review.
 
-[Full counts and controls](../reports/diagnostics/report.md) · [Saved prediction analysis](../reports/diagnostics/metrics.json) · [Reproduction code](../ledgerlens/diagnostics.py)
+[Limits of all 17 validation rules](validation.md) · [Full counts and controls](../reports/diagnostics/report.md) · [Saved prediction analysis](../reports/diagnostics/metrics.json) · [Reproduction code](../ledgerlens/diagnostics.py)
 
 ## How often did the original matcher link the correct payment?
 
