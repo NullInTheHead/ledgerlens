@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 450" role="img">
+<title>Proposal coverage and hosted requests per invoice with 95% intervals</title>
+<rect width="930" height="450" rx="14" fill="#102232"/>
+<g font-family="system-ui,sans-serif" fill="#e8f2f7" font-size="14">
+<text x="24" y="34" font-size="18" font-weight="600">Synthetic test · 100 invoices</text>
+<text x="280" y="69" font-weight="600">Proposal coverage</text>
+<path d="M280 84v300" stroke="#385063"/>
+<text x="280" y="403" text-anchor="middle">0.0%</text>
+<path d="M380.0 84v300" stroke="#385063"/>
+<text x="380.0" y="403" text-anchor="middle">50.0%</text>
+<path d="M480 84v300" stroke="#385063"/>
+<text x="480" y="403" text-anchor="middle">100.0%</text>
+<text x="620" y="69" font-weight="600">Requests per invoice</text>
+<path d="M620 84v300" stroke="#385063"/>
+<text x="620" y="403" text-anchor="middle">0.00</text>
+<path d="M720.0 84v300" stroke="#385063"/>
+<text x="720.0" y="403" text-anchor="middle">0.50</text>
+<path d="M820 84v300" stroke="#385063"/>
+<text x="820" y="403" text-anchor="middle">1.00</text>
+<text x="24" y="104">R0 · Human review</text>
+<path d="M280.0 99H280.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="280.0" cy="99" r="5" fill="#53ddc4"/>
+<text x="502" y="104" fill="#53ddc4">0.0%</text>
+<path d="M620.0 99H620.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="620.0" cy="99" r="5" fill="#ffbf71"/>
+<text x="842" y="104" fill="#ffbf71">0.00</text>
+<text x="24" y="142">R1 · Exact labels</text>
+<path d="M280.0 137H280.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="280.0" cy="137" r="5" fill="#53ddc4"/>
+<text x="502" y="142" fill="#53ddc4">0.0%</text>
+<path d="M620.0 137H620.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="620.0" cy="137" r="5" fill="#ffbf71"/>
+<text x="842" y="142" fill="#ffbf71">0.00</text>
+<text x="24" y="180">R2 · Gemini</text>
+<path d="M306.0 175H340.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="322.0" cy="175" r="5" fill="#53ddc4"/>
+<text x="502" y="180" fill="#53ddc4">21.0%</text>
+<path d="M820.0 175H820.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="820.0" cy="175" r="5" fill="#ffbf71"/>
+<text x="842" y="180" fill="#ffbf71">1.00</text>
+<text x="24" y="218">R3 · Qwen</text>
+<path d="M280.0 213H280.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="280.0" cy="213" r="5" fill="#53ddc4"/>
+<text x="502" y="218" fill="#53ddc4">0.0%</text>
+<path d="M620.0 213H620.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="620.0" cy="213" r="5" fill="#ffbf71"/>
+<text x="842" y="218" fill="#ffbf71">0.00</text>
+<text x="24" y="256">R4 · Validation fallback</text>
+<path d="M306.0 251H340.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="322.0" cy="251" r="5" fill="#53ddc4"/>
+<text x="502" y="256" fill="#53ddc4">21.0%</text>
+<path d="M820.0 251H820.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="820.0" cy="251" r="5" fill="#ffbf71"/>
+<text x="842" y="256" fill="#ffbf71">1.00</text>
+<text x="24" y="294">R5 · Plus disagreement</text>
+<path d="M306.0 289H340.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="322.0" cy="289" r="5" fill="#53ddc4"/>
+<text x="502" y="294" fill="#53ddc4">21.0%</text>
+<path d="M820.0 289H820.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="820.0" cy="289" r="5" fill="#ffbf71"/>
+<text x="842" y="294" fill="#ffbf71">1.00</text>
+<text x="24" y="332">R6 · Tuned on development</text>
+<path d="M306.0 327H340.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="322.0" cy="327" r="5" fill="#53ddc4"/>
+<text x="502" y="332" fill="#53ddc4">21.0%</text>
+<path d="M820.0 327H820.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="820.0" cy="327" r="5" fill="#ffbf71"/>
+<text x="842" y="332" fill="#ffbf71">1.00</text>
+<text x="24" y="370">Rules then Gemini</text>
+<path d="M306.0 365H340.0" stroke="#53ddc4" stroke-width="4"/>
+<circle cx="322.0" cy="365" r="5" fill="#53ddc4"/>
+<text x="502" y="370" fill="#53ddc4">21.0%</text>
+<path d="M820.0 365H820.0" stroke="#ffbf71" stroke-width="4"/>
+<circle cx="820.0" cy="365" r="5" fill="#ffbf71"/>
+<text x="842" y="370" fill="#ffbf71">1.00</text>
+<text x="24" y="433">Bars show paired document bootstrap 95% intervals.</text>
+</g></svg>
