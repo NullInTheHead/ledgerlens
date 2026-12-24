@@ -1,23 +1,30 @@
 # LedgerLens
 
-**[Open the interactive demo](https://huggingface.co/spaces/NullInTheHead/ledgerlens)** · [Ten-page report](docs/technical-report.pdf) · [Full-screen preview](https://nullinthehead-ledgerlens.static.hf.space/) · [Run locally](#start-the-review-desk-with-docker-compose)
+A matching amount is a clue. It can still be the wrong debit. LedgerLens lets a reviewer trace extracted invoice fields back to the original page, check the arithmetic and decide which bank transaction fits.
 
-Try **Skewed scan**, select **Total** to locate the source, inspect the grouped debit and record a decision. View your edits in **History**. The preview uses 26 precomputed synthetic development invoices. Decisions live only in this browser tab until reset or reload. Use the local app for uploads, live OCR and persistent review history.
+[**Try the review desk**](https://huggingface.co/spaces/NullInTheHead/ledgerlens) · [Captioned walkthrough](docs/demo.mp4) · [Technical report](docs/technical-report.pdf) · [Portfolio case study](https://nullinthehead.github.io/DA-Portfolio/projects/ledgerlens/)
 
-[![tests](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml)
+[![tests](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/tests.yml) [![container](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml)
 
-[![container](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml/badge.svg)](https://github.com/NullInTheHead/ledgerlens/actions/workflows/container.yml)
+## Follow one invoice
 
-**Which invoices can safely skip manual review?** LedgerLens reads invoices on a laptop, checks their arithmetic and looks for matching debits. A reviewer can inspect the original evidence, correct values and leave a decision in an append-only audit trail. The review desk and settlement benchmark use synthetic invoices and transactions. The software never pays or posts anything.
+Open **Skewed scan**, select **Total** and inspect the highlighted source. Check the proposed debit, record a decision and open **History**. The software never initiates a payment.
 
-On a frozen set of 100 synthetic invoices from unseen suppliers and layouts, the local classifier proposed **38 for acceptance** (95% bootstrap interval 29%–47%). No unsafe proposals were observed among those 38. The sample is small enough that a true error rate around **7.9%** remains plausible under the rule of three. Real-world accuracy and review time are unknown.
+| Where to run it | What you can do |
+|---|---|
+| [Public preview](https://nullinthehead-ledgerlens.static.hf.space/) | Review 26 precomputed synthetic invoices. Changes stay in the tab until reset or reload. |
+| [Local desk](#start-the-review-desk-with-docker-compose) | Upload a document, run OCR and retain the review history in SQLite. [Python setup](#run-the-review-desk-with-python) is also available. |
+| [Read-only preview](docs/preview.md) | Show three temporary synthetic examples behind a local password, with editing and uploads disabled. |
 
-**Did a local model save hosted calls?** In a [second, full-invoice study](reports/routing/report.md), Qwen escalated all 100 invoices. Gemini alone and all four fallback policies proposed the same 21 invoices. Adding a local pass raised estimated mean processing time from 7.67 to 16.95 seconds. These are separate cohorts, so the 38 and 21 proposals cannot establish a ranking between models.
+## When does it ask for help?
 
-A [separate test on public documents](reports/public/report.md) found a large layout
-effect. An experimental context classifier scored **94.7% exact-span F1** on held-out
-documents from familiar layouts and **5.1%** when entire invoice layouts were unseen.
-The report also measures OCR coverage on 100 Indonesian receipts.
+On a [frozen set of 100 synthetic invoices](reports/test/20261223T141426Z/report.md) from unseen suppliers and layouts, the classifier proposed **38 for acceptance** and routed **62 to review**. The 95% bootstrap interval for coverage was 29%–47%. No unsafe proposals were observed among those 38. The approximate upper risk bound is still 7.9% by the rule of three. Real-world accuracy and review time are unknown.
+
+In a [separate full-invoice study](reports/routing/report.md), the fallback policy escalated all 100 documents. Gemini alone and all four fallback policies proposed the same 21 invoices. Twelve hosted requests failed. Adding Qwen raised estimated mean processing time from 7.67 to 16.95 seconds. Different cohorts prevent a direct comparison with the 38 proposals above.
+
+The [public layout study](reports/public/report.md) found that exact-span F1 for an experimental classifier dropped from **94.7%** on familiar layouts to **5.1%** on unseen layouts. A [native MicroInfer experiment](reports/microinfer/report.md) recovered number and date on 20/20 additional single-page development PDFs. Exact-label rules did equally well and every case still required review.
+
+[Decision rules](#how-a-decision-is-made) · [Trace a document](docs/tracing.md) · [Verify the results](#verify-the-results)
 
 ![Synthetic invoice with the selected total highlighted, validation findings and bank evidence](docs/review.png)
 
