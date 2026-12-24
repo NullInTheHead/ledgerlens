@@ -30,3 +30,5 @@ jobs:
         run: python -m ledgerlens.header_report --check
       - name: Check held-out layouts and public OCR results offline
         run: python -m ledgerlens.public_report --check
+      - name: Verify validation, bank matching and counterparty controls
+        run: python -m ledgerlens.diagnostics --check

@@ -50,12 +50,16 @@ class Rejected(RuntimeError):
 
 
 def request(item, key):
+    return send(payload(item), key)
+
+
+def send(body, key):
     connection = HTTPSConnection(HOST, timeout=60)
     try:
         connection.request(
             "POST",
             ENDPOINT,
-            json.dumps(payload(item)).encode(),
+            json.dumps(body).encode(),
             {"x-goog-api-key": key, "Content-Type": "application/json"},
         )
         result = connection.getresponse()

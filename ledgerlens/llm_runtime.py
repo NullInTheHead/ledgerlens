@@ -58,7 +58,7 @@ def exclusive(path: Path, timeout=900):
 
 
 @contextmanager
-def runtime(server: Path, gguf: Path, log: Path, settings=SETTINGS):
+def runtime(server: Path, gguf: Path, log: Path, settings=SETTINGS, *, context=512):
     """Keep the model alive for one small batch, then always terminate the process."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -77,7 +77,7 @@ def runtime(server: Path, gguf: Path, log: Path, settings=SETTINGS):
         "--threads-batch",
         "1",
         "--ctx-size",
-        "512",
+        str(context),
         "--parallel",
         "1",
         "--host",
