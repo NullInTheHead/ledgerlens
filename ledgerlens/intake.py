@@ -17,8 +17,7 @@ from time import perf_counter
 from . import web
 from .bank_csv import MAX_ROWS, StatementError, statement
 from .extract import Document, extract
-from .models import CONFIG, Invoice, Payment
-from .pipeline import assess
+from .models import CONFIG, Payment
 from .synthetic import digest
 
 ROOT = Path(__file__).resolve().parent
@@ -223,16 +222,13 @@ def save_batch(con, ready, rejections, run_info):
             case[backend] = {"result": result, "seconds": perf_counter() - start}
         cases.append(case)
 
-    history = [
-        Invoice.model_validate(json.loads(r["evidence"])["result"]["invoice"])
-        for r in con.execute("SELECT evidence FROM documents ORDER BY id")
-    ]
+    history = web.history_for_desk(con)
     # An incomplete batch cannot establish uniqueness. Fail closed even if another
     # statement has an attractive candidate. Duplicate bytes do not lose evidence.
     incomplete = any(
         code not in {"already_in_desk", "duplicate_file"} for code in rejections.values()
     )
-    assess(cases, [] if incomplete else list(bank.values()), history)
+    web.assess_for_desk(cases, [] if incomplete else list(bank.values()), history)
     for item in candidates:
         publish(item)
     documents = {item.sha: web.store(con, case) for item, case in zip(invoices, cases, strict=True)}

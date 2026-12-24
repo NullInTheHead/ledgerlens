@@ -92,6 +92,14 @@ async function openDocument(d){
     const reasons=node('div','','issue');
     reasons.append(node('strong',d.reasons.map(title).join(' · ')));
     d.findings.forEach(f=>reasons.append(node('div',f.code+' · '+f.message)));
+    if(d.result.conflicts.length){
+      const disputed=d.result.conflicts.map(k=>fields[k]||title(k)).join(', ');
+      reasons.append(node('strong','Check the original document · '+disputed));
+      const editable=d.result.conflicts.every(k=>Object.hasOwn(fields,k));
+      reasons.append(node('div',editable
+        ? 'Conflicting fields are blank. Verify and enter each value before approval.'
+        : 'A conflict needs a separate review. Escalate this invoice.'));
+    }
     panel.append(reasons);
   }
   panel.append(node('h3','Extracted fields'),node('p','Select a field to locate its source. Amounts in INR.','sub'));
@@ -100,6 +108,10 @@ async function openDocument(d){
     const wrap=node('label',label), input=node('input','');
     input.name=field;
     input.value=i[field]==null?'':money.includes(field)?(i[field]/100).toFixed(2):i[field];
+    if(d.result.conflicts.includes(field)){
+      input.placeholder='Verify source';
+      input.classList.add('disputed');
+    }
     input.defaultValue=input.value;
     input.readOnly=!!d.outcome;
     input.onfocus=()=>{

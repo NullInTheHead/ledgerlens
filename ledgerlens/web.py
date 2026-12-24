@@ -15,10 +15,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .extract import page_image
+from .extract import Extraction, page_image
 from .models import CONFIG, Invoice
-from .pipeline import analyze, assess, dataset, read_case, route
-from .synthetic import digest
+from .pipeline import assess, dataset, read_case, route
+from .synthetic import LABELS, digest
 
 ROOT = Path(__file__).parent
 DB = Path("data/review.sqlite")
@@ -88,10 +88,43 @@ def store(con, case):
     return con.execute("SELECT id FROM documents WHERE sha=?", (doc.sha,)).fetchone()[0]
 
 
+EDITABLE = {"number", "issued", "supplier", "gstin", "total", "cgst", "sgst", "igst"}
+
+
+def clear_conflicts(result):
+    """Withhold disputed fields from matching and from display, including legacy records."""
+    for field in result["conflicts"]:
+        if field in LABELS:
+            result["invoice"][field] = None
+            result["sources"].pop(field, None)
+
+
+def history_for_desk(con):
+    history = []
+    for row in con.execute("SELECT evidence FROM documents ORDER BY id"):
+        result = json.loads(row["evidence"])["result"]
+        clear_conflicts(result)
+        history.append(Invoice.model_validate(result["invoice"]))
+    return history
+
+
+def assess_for_desk(cases, bank, history=()):
+    """Keep the raw extractor measurable in benchmarks. Never prefill conflicting headers."""
+    for case in cases:
+        for backend in ("rules", "local"):
+            result = case[backend]["result"]
+            if result.conflicts:
+                data = result.model_dump()
+                clear_conflicts(data)
+                case[backend]["result"] = Extraction.model_validate(data)
+    return assess(cases, bank, history)
+
+
 def seed():
     records, bank = dataset("dev")
     paths = [p for p, _ in records[:26]]
-    cases = analyze(paths, bank, Path("data/cache"))
+    cases = [read_case(p, p.read_bytes(), Path("data/cache")) for p in paths]
+    assess_for_desk(cases, bank)
     with db() as con:
         con.executescript((ROOT / "schema.sql").read_text())
         for case in cases:
@@ -137,6 +170,7 @@ def queue():
         out = []
         for row in rows:
             payload = json.loads(row["evidence"])
+            clear_conflicts(payload["result"])
             out.append(dict(id=row["id"], outcome=row["outcome"], **payload))
     return sorted(
         out,
@@ -190,11 +224,7 @@ def upload(file: UploadFile):
         previous = existing(con, sha)
         if previous:
             return previous
-        history = [
-            Invoice.model_validate(json.loads(row["evidence"])["result"]["invoice"])
-            for row in con.execute("SELECT evidence FROM documents ORDER BY id")
-        ]
-        assess([case], bank, history)
+        assess_for_desk([case], bank, history_for_desk(con))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(blob)
         return {"id": store(con, case), "existing": False, "reviewed": False}
@@ -236,11 +266,17 @@ def review(key: int, body: Action):
             "SELECT 1 FROM audit WHERE doc=? AND actor!='LedgerLens'", (key,)
         ).fetchone():
             raise HTTPException(409, "Already reviewed")
-        before = json.loads(row["evidence"])["result"]["invoice"]
-        if not set(body.edits) <= set(
-            ["number", "issued", "supplier", "gstin", "total", "cgst", "sgst", "igst"]
-        ):
+        result = json.loads(row["evidence"])["result"]
+        clear_conflicts(result)
+        before = result["invoice"]
+        if not set(body.edits) <= EDITABLE:
             raise HTTPException(422)
+        if body.action == "Approved":
+            conflicts = set(result["conflicts"])
+            if conflicts - EDITABLE:
+                raise HTTPException(422, "Unresolved document conflict. Escalate for review.")
+            if any(not body.edits.get(k, "").strip() for k in conflicts):
+                raise HTTPException(422, "Check the source and enter every disputed value first.")
         try:
             after = Invoice.model_validate(
                 before | {k: v or None for k, v in body.edits.items()}

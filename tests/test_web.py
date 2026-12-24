@@ -125,3 +125,38 @@ def test_reissued_invoice_checked_against_existing_extractions(api):
     assert cases[2]["decision"] == "REVIEW"
     assert "R_DUPLICATE_SUSPECT" in cases[2]["reasons"]
     assert api.get("/image/2/0").content.startswith(b"\x89PNG")
+
+
+@pytest.mark.parametrize(
+    ("key", "label", "value", "correction"),
+    [
+        ("number", "Invoice no", "INV-9999", "INV-2300"),
+        ("total", "Grand total", "99999.00", "123400"),
+        ("issued", "Invoice date", "2026-10-09", "2026-04-01"),
+        ("gstin", "Supplier GSTIN", "07DEMOX1001Q1Z8", "07DEMOX1000Q1Z2"),
+        ("cgst", "CGST", "99999.00", "0"),
+    ],
+)
+def test_disputed_header_cannot_prefill_or_approve(api, key, label, value, correction):
+    import json
+
+    inv = generate(0, random.Random(42), "dev", [])
+    raw = render(inv, 0, extra=f"{label}: {value}", hidden=True)
+    uploaded = api.post("/upload", files={"file": ("demo.pdf", raw)}).json()
+    invoice = next(row for row in api.get("/queue").json() if row["id"] == uploaded["id"])
+    assert invoice["decision"] == "REVIEW"
+    assert key in invoice["result"]["conflicts"]
+    assert invoice["result"]["invoice"][key] is None
+    assert key not in invoice["result"]["sources"]
+    if key == "total":
+        assert invoice["proposal"]["candidates"] == []
+    action = dict(
+        actor="Reviewer", action="Approved", opened=datetime.now(timezone.utc).isoformat()
+    )
+    for edits in ({}, {key: "  "}):
+        assert api.post("/review/2", json=action | {"edits": edits}).status_code == 422
+    assert len(api.get("/audit/2").json()) == 1
+    assert api.post("/review/2", json=action | {"edits": {key: correction}}).status_code == 200
+    payload = json.loads(api.get("/audit/2").json()[-1]["payload"])
+    assert payload["before"][key] is None
+    assert str(payload["after"][key]) == correction
